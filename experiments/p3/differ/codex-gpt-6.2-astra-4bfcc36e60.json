@@ -1,0 +1,177 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "arm": "differ"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:03:38.955816+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, purpose, merchant, division FROM expenses WHERE words_match_placeholder IS NULL\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, purpose, merchant, division FROM expenses WHERE words_match_placeholder IS NULL",
+      "error": "no such column: words_match_placeholder"
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id,e.cents,e.purpose,e.division FROM words JOIN expenses AS e ON e.id=words.rowid WHERE words MATCH 'puppet* OR mascot* OR ventriloquist OR kazoo* OR whoopee OR ukulele* OR taxiderm* OR yodel*' ORDER BY random() LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id,e.cents,e.purpose,e.division FROM words JOIN expenses AS e ON e.id=words.rowid WHERE words MATCH 'puppet* OR mascot* OR ventriloquist OR kazoo* OR whoopee OR ukulele* OR taxiderm* OR yodel*' ORDER BY random() LIMIT 25",
+      "rows": [
+        {
+          "id": 718133,
+          "cents": 124047,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "division": "ENVIRONMENT & ENERGY"
+        },
+        {
+          "id": 353285,
+          "cents": 94920,
+          "purpose": "PUPPETRY",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 254878,
+          "cents": 15051,
+          "purpose": "FOOD FOR HIGH 5 MASCOT",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 631244,
+          "cents": 128255,
+          "purpose": "CLEANING/REPAIR OF SPARKY MASCOT FOR PUB ED CNE EVENT",
+          "division": "FIRE SERVICES"
+        },
+        {
+          "id": 154896,
+          "cents": 14426,
+          "purpose": "STICKERS, PUPPETS",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 554903,
+          "cents": 43734,
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE",
+          "division": "ENVIRONMENT & ENERGY"
+        },
+        {
+          "id": 476071,
+          "cents": 1475,
+          "purpose": "SUPPLIES FOR BEADED MASK AND PUPPET MAKING WORKSHOP",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 489872,
+          "cents": 6666,
+          "purpose": "GLOVE PUPPET",
+          "division": "SENIOR SERVICES AND LONG-TERM CARE"
+        },
+        {
+          "id": 573104,
+          "cents": 1045,
+          "purpose": "DISH SOAP, PAINT BRUSHES, SOCKS FOR PUPPETS",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE"
+        },
+        {
+          "id": 322890,
+          "cents": 8136,
+          "purpose": "ENVELOPES, STICKERS, FINGER PUPPETS",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 660259,
+          "cents": 2711,
+          "purpose": "HAND PUPPET MAKING KIT",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 386122,
+          "cents": 6015,
+          "purpose": "COOKIES, FINGER PUPPETS, ERASERS",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 418505,
+          "cents": 33900,
+          "purpose": "MASCOT CLEANING",
+          "division": "FIRE SERVICES"
+        },
+        {
+          "id": 748092,
+          "cents": 12429,
+          "purpose": "WOODEN PUPPET THEATRE",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 413860,
+          "cents": 33900,
+          "purpose": "CLEANING",
+          "division": "FIRE SERVICES"
+        },
+        {
+          "id": 69087,
+          "cents": 3277,
+          "purpose": "PUPPET MATERIAL FOR 1812 PLAY",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE"
+        },
+        {
+          "id": 748082,
+          "cents": 3050,
+          "purpose": "6 PUPPET MAKING KITS",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 577034,
+          "cents": 37968,
+          "purpose": "SPADINA EXHIBIT CASES-FABRIC FOR REFURBISHING CASES - OCT 28, 2022",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE"
+        },
+        {
+          "id": 181054,
+          "cents": 4689,
+          "purpose": "TOYS FOR JUNIOR ADVENTURE CAMP-BRAIN QUEST,PUPPETS",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 412000,
+          "cents": 16018,
+          "purpose": "TOY TRUCKS, TISSUE, FINGER PUPPETS",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 684668,
+          "cents": 4453,
+          "purpose": "PUPPETS PIPE CLEANR",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 377307,
+          "cents": 7908,
+          "purpose": "HOCKEY PANTS FOR TIO MASCOTT",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 22663,
+          "cents": 3309,
+          "purpose": "STH UT.HNGS/ -supplies to make puppet stage",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 103149,
+          "cents": 22035,
+          "purpose": "PAYMENT FOR INHOUSE CAMP EVENT",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 776499,
+          "cents": 154825,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "division": "ENVIRONMENT & CLIMATE"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

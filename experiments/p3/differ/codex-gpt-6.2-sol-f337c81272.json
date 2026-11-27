@@ -1,0 +1,202 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "arm": "differ"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:03:25.913164+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id,cents,purpose,merchant,division FROM words JOIN expenses ON expenses.id=words.rowid WHERE words MATCH 'purpose:(puppet OR clown OR kazoo OR mannequin OR juggler OR ventriloquist OR whoopee OR piñata OR karaoke OR unicycle OR rubber NEAR duck)' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id,cents,purpose,merchant,division FROM words JOIN expenses ON expenses.id=words.rowid WHERE words MATCH 'purpose:(puppet OR clown OR kazoo OR mannequin OR juggler OR ventriloquist OR whoopee OR piñata OR karaoke OR unicycle OR rubber NEAR duck)' LIMIT 25",
+      "error": "ambiguous column name: purpose"
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id,e.cents,e.purpose,e.merchant,e.division FROM words JOIN expenses AS e ON e.id=words.rowid WHERE words MATCH 'purpose:(puppet OR clown OR kazoo OR mannequin OR juggler OR ventriloquist OR whoopee OR piñata OR karaoke OR unicycle OR NEAR(rubber duck, 2) OR foghorn OR yodel OR taxidermy OR wig)' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id,e.cents,e.purpose,e.merchant,e.division FROM words JOIN expenses AS e ON e.id=words.rowid WHERE words MATCH 'purpose:(puppet OR clown OR kazoo OR mannequin OR juggler OR ventriloquist OR whoopee OR piñata OR karaoke OR unicycle OR NEAR(rubber duck, 2) OR foghorn OR yodel OR taxidermy OR wig)' LIMIT 25",
+      "rows": [
+        {
+          "id": 17667,
+          "cents": 110000,
+          "purpose": "Karaoke machine, mike, speaker",
+          "merchant": "HOME KARAOKE",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE"
+        },
+        {
+          "id": 22663,
+          "cents": 3309,
+          "purpose": "STH UT.HNGS/ -supplies to make puppet stage",
+          "merchant": "THE HOME DEPOT #7114",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 25866,
+          "cents": 6377,
+          "purpose": "carnival supplies -pinata materials",
+          "merchant": "PARTY PACKAGERS",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 29365,
+          "cents": 2259,
+          "purpose": "puppet, books",
+          "merchant": "THE GRAVENHURST BOOK S",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 38647,
+          "cents": 5085,
+          "purpose": "WIG FOR BALLET RECITAL COSTUMES",
+          "merchant": "MALABAR LIMITED",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 38718,
+          "cents": 42547,
+          "purpose": "RES PGMS SUP: KARAOKE, BINGO, TRIVIA, QUIZ",
+          "merchant": "FLAGHOUSE INC.",
+          "division": "LONG TERM CARE HOMES"
+        },
+        {
+          "id": 43858,
+          "cents": 6778,
+          "purpose": "MICS FOR KARAOKE,PA SYSTEM",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 46114,
+          "cents": 4049,
+          "purpose": "PINATA, RIBBON FILLER",
+          "merchant": "PARTY PACKAGERS",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 64969,
+          "cents": 4788,
+          "purpose": "POTATO SACKS,BEAN BAGS TOSS, PINATA",
+          "merchant": "AMAZING PARTY   COSTUM",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 69087,
+          "cents": 3277,
+          "purpose": "PUPPET MATERIAL FOR 1812 PLAY",
+          "merchant": "A BUCK OR TWO #136",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE"
+        },
+        {
+          "id": 69089,
+          "cents": 564,
+          "purpose": "PUPPET MATERIALS FOR 1812 PLAY",
+          "merchant": "CDN TIRE STORE #00126",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE"
+        },
+        {
+          "id": 70163,
+          "cents": 7169,
+          "purpose": "KARAOKE PLAYER",
+          "merchant": "FUTURE SHOP #57",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 85744,
+          "cents": 4512,
+          "purpose": "PINATA AND EASTER TREATS",
+          "merchant": "WAL-MART # 3106",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 86474,
+          "cents": 23458,
+          "purpose": "KARAOKE SYSTEM FOR YOUTH LOUNGE",
+          "merchant": "TOYS R US #3564",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 99311,
+          "cents": 15000,
+          "purpose": "CLOWN VISIT FOR MARKDALE CAMP",
+          "merchant": "PAYPAL *KRM ENT CO",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 99313,
+          "cents": 15000,
+          "purpose": "CLOWN VISIT FOR MARKDALE CAMP",
+          "merchant": "PAYPAL *KRM ENT CO",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 105009,
+          "cents": 28250,
+          "purpose": "MANNEQUIN FOR CHRISTMAS DISPLAY",
+          "merchant": "GREEN TRADE CANADA",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 107153,
+          "cents": 5574,
+          "purpose": "PINATA CANDIES, END OF WEEK PRIZES",
+          "merchant": "PARTY CITY #2027",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 113929,
+          "cents": 51334,
+          "purpose": "KARAOKE MACHINE FOR RESIDENT PROGRAM",
+          "merchant": "KARAOKE CANADA.COM",
+          "division": "LONG TERM CARE HOMES"
+        },
+        {
+          "id": 114804,
+          "cents": 14125,
+          "purpose": "MANNEQUIN FOR CHRISTMAS DISPLAY",
+          "merchant": "GREEN TRADE CANADA",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 115238,
+          "cents": 11300,
+          "purpose": "TRANSPORT & SET-UP OF RENTAL- KARAOKE (AN- NOV 24)",
+          "merchant": "WEXLER PRODUCTIONS INC",
+          "division": "SHELTER & SUPPORTIVE HOUSING ADMINISTRATION"
+        },
+        {
+          "id": 115239,
+          "cents": 16950,
+          "purpose": "FULL SYSTEM KARAOKE RENTAL- ANNEX (NOV 24)",
+          "merchant": "WEXLER PRODUCTIONS INC",
+          "division": "SHELTER & SUPPORTIVE HOUSING ADMINISTRATION"
+        },
+        {
+          "id": 125112,
+          "cents": 3051,
+          "purpose": "MANNEQUIN CAPS/1 STAND",
+          "merchant": "APRES WRAP WARDROBE SE",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE"
+        },
+        {
+          "id": 126171,
+          "cents": 14134,
+          "purpose": "PORTABLE KARAOKE PLAYER FOR ANNEX PROGRAM",
+          "merchant": "BESTBUY.CA #898",
+          "division": "SHELTER, SUPPORT and HOUSING ADMINISTRATION"
+        },
+        {
+          "id": 129972,
+          "cents": 12995,
+          "purpose": "MANNEQUIN FOR FALL FLOWER SHOW",
+          "merchant": "GREEN TRADE CANADA",
+          "division": "PARKS, FORESTRY & RECREATION"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

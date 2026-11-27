@@ -1,0 +1,912 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "arm": "follow"
+  },
+  "snapshot_sha256": "fda686bcf8969f10a1b6c0e690156b482ce8f4345ede2a5caef3eb9e191a4de5",
+  "started_utc": "2026-11-27T23:33:49.412035+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose IS NOT NULL AND length(purpose) > 20 ORDER BY random() LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 335,
+          "output_tokens": 88
+        },
+        "cost_usd": 0.0089996
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose IS NOT NULL AND length(purpose) > 20 ORDER BY random() LIMIT 25",
+      "rows": [
+        {
+          "id": 567443,
+          "transaction_date": "2022-09-16 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "IDLEWOOD INN",
+          "purpose": "HOTEL CHARGES FOR CLIENTS",
+          "merchant_category": "Lodging - Hotels, Motels, Resorts - Not",
+          "cents": 42000
+        },
+        {
+          "id": 557472,
+          "transaction_date": "2022-08-26 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "GLOBE AND MAIL DIGITAL",
+          "purpose": "GLOBE AND MAIL DIGITAL SUBSCRIPTION",
+          "merchant_category": "Books, Periodicals, and Newspapers",
+          "cents": 3159
+        },
+        {
+          "id": 101290,
+          "transaction_date": "2013-07-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "RONA # 55130",
+          "purpose": "POTS FOR BIRTHDAY PARTY CRAFTS, SEEDS",
+          "merchant_category": "Hardware Stores",
+          "cents": 2235
+        },
+        {
+          "id": 678789,
+          "transaction_date": "2024-04-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SAN REMO BAKERY AND CA",
+          "purpose": "CAKE FOR MANAGEMENT MEETING",
+          "merchant_category": "Bakeries",
+          "cents": 7499
+        },
+        {
+          "id": 677107,
+          "transaction_date": "2024-04-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA YT3W95Z93",
+          "purpose": "MUSIC KEYBOARD FOR PRGRM",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 24859
+        },
+        {
+          "id": 602370,
+          "transaction_date": "2023-04-20 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TPH-SOP",
+          "purpose": "PRESENTATION AND PROMOTIONAL SUPPLIES",
+          "merchant_category": "Miscellaneous Publishing and Printing",
+          "cents": 9028
+        },
+        {
+          "id": 376291,
+          "transaction_date": "2019-01-15 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "BB-BLANC",
+          "purpose": "RENTAL OF AUDIO/VISUAL EQUIPMENT FOR UPCOMING PAYE LEARNING FORUM  FEBRUARY 26/19",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "cents": 153053
+        },
+        {
+          "id": 378489,
+          "transaction_date": "2019-02-14 00:00:00",
+          "division": "FACILITIES MANAGEMENT",
+          "merchant": "THE MASTER GROUP CRANF",
+          "purpose": "THERMOSTAT COVERS 4TH FLOOR",
+          "merchant_category": "Plumbing and Heating Equipment",
+          "cents": 37516
+        },
+        {
+          "id": 5861,
+          "transaction_date": "2011-02-03 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "NO.1 (FOR) SAFETY SUPL",
+          "purpose": "emergency service supplies",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "cents": 41245
+        },
+        {
+          "id": 369475,
+          "transaction_date": "2018-11-22 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "ENTRIPY CUSTOM CLOTHIN",
+          "purpose": "SAMPLES FOR WINTER JACKETS",
+          "merchant_category": "Men's and Women's Clothing Stores",
+          "cents": 33448
+        },
+        {
+          "id": 136597,
+          "transaction_date": "2014-06-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GREAT FOOD",
+          "purpose": "SNACKS FOR CHILDRENS PROGRAM",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 1200
+        },
+        {
+          "id": 491858,
+          "transaction_date": "2021-04-22 00:00:00",
+          "division": "FACILITIES MANAGEMENT",
+          "merchant": "SP   ECO CANADA",
+          "purpose": "PROFESSIONAL MEMBERSHIP DUES",
+          "merchant_category": "Educational Services",
+          "cents": 25990
+        },
+        {
+          "id": 120264,
+          "transaction_date": "2014-01-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #1137",
+          "purpose": "SUPPLIES FOR JR CHEF & SCIENCE FUN",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 3288
+        },
+        {
+          "id": 123248,
+          "transaction_date": "2014-02-14 00:00:00",
+          "division": "SHELTER, SUPPORT and HOUSING ADMINISTRATION",
+          "merchant": "TRANS CANADA STAMP INC",
+          "purpose": "4 NEW SELF-INKING STAMPS FOR FUNCTIONAL CODE_ADMIN",
+          "merchant_category": "Stamp and Coin Stores - Philatelic and N",
+          "cents": 15820
+        },
+        {
+          "id": 261853,
+          "transaction_date": "2017-01-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #692",
+          "purpose": "FOOD AND REFRESHMENTS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 30132
+        },
+        {
+          "id": 468295,
+          "transaction_date": "2020-09-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA M45AL1RL1",
+          "purpose": "IPAD STANDING TABLET MOUNT",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 12999
+        },
+        {
+          "id": 826354,
+          "transaction_date": "2026-03-12 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "WATER AND ICE NORTH AM",
+          "purpose": "2\" WATERCO DIAL VALVES",
+          "merchant_category": "Swimming Pools - Sales and Supplies",
+          "cents": 102708
+        },
+        {
+          "id": 235644,
+          "transaction_date": "2016-07-18 00:00:00",
+          "division": "FACILITIES MANAGEMENT DIVISON",
+          "merchant": "METAL SUPERMARKETS (NO",
+          "purpose": "STAINLESS STEEL SHEET",
+          "merchant_category": "Metal Service Centers and Offices",
+          "cents": 33561
+        },
+        {
+          "id": 646880,
+          "transaction_date": "2023-11-10 00:00:00",
+          "division": "CHILDRENS SERVICES",
+          "merchant": "TDSB PERMIT UNIT",
+          "purpose": "OPERATION PERMIT FOR DEC.27/2023",
+          "merchant_category": "Schools, Elementary and Secondary",
+          "cents": 128709
+        },
+        {
+          "id": 162133,
+          "transaction_date": "2014-12-15 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "RUNNALLS PLUMBING IND",
+          "purpose": "SMALL ENGINE SUCTION HOSES AND FITTINGS",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "cents": 45025
+        },
+        {
+          "id": 312386,
+          "transaction_date": "2017-12-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA #0986",
+          "purpose": "CHRISTMAS TREE SKIRTS, TISSUE PAPER FOR WRAPPING",
+          "merchant_category": "Discount Stores",
+          "cents": 3108
+        },
+        {
+          "id": 771646,
+          "transaction_date": "2025-06-20 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "BANNERMAN",
+          "purpose": "ON SITE BALL DIAMOND GROOMING TRAINING FOR STAFF",
+          "merchant_category": "Sporting Goods Stores",
+          "cents": 28250
+        },
+        {
+          "id": 779256,
+          "transaction_date": "2025-07-25 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "FRANKLIN EMPIRE INC. -",
+          "purpose": "FLUKE METER BATTERY - WO#1013036",
+          "merchant_category": "Electrical Parts and Equipment",
+          "cents": 33068
+        },
+        {
+          "id": 103008,
+          "transaction_date": "2013-07-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS TIM SUES 1352",
+          "purpose": "GROCERIES FOR SUMMER CAMPS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 5719
+        },
+        {
+          "id": 27379,
+          "transaction_date": "2011-07-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #1080",
+          "purpose": "Craft supplies - summer camps",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 1683
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:cake' ORDER BY e.cents DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4327,
+          "output_tokens": 108
+        },
+        "cost_usd": 0.07356800000000001
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:cake' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 759853,
+          "transaction_date": "2025-05-07 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "SOBEYS #659",
+          "purpose": "GROUND COFFEE, ASSORTED TEA BAGS, VEGETABLE TRAYS, FRUIT TRAYS, PASTRIES AND CAKE, AND 100 ASSORTED WRAPS FOR GUESTS AT",
+          "cents": 125511
+        },
+        {
+          "id": 848700,
+          "transaction_date": "2026-06-23 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "TRE MARI BAKERY",
+          "purpose": "FOOD - POTATOES, SALAD, CAKE",
+          "cents": 100084
+        },
+        {
+          "id": 373812,
+          "transaction_date": "2019-01-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BED BATH AND BEYOND #2",
+          "purpose": "KITCHEN SUPPLIES - PEELERS, CUTLERY, BAKING MATS, CAKE ROUND HOLDER, COLANDER",
+          "cents": 86137
+        },
+        {
+          "id": 434402,
+          "transaction_date": "2019-12-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DA HOUSE OF JERK",
+          "purpose": "CHICKEN, FRUIT PLATTER, CAKE FOR YOUTH PRGM",
+          "cents": 85000
+        },
+        {
+          "id": 693108,
+          "transaction_date": "2024-06-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SQ  THE ROBINSON'S PLA",
+          "purpose": "FEES FOR ONE CUSTOM CAKE, ART SUPPLIES AND CRAFT TABLES FOR CULTURAL HOTSPOT",
+          "cents": 84750
+        },
+        {
+          "id": 240004,
+          "transaction_date": "2016-06-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WMT SUPRCTR #1126",
+          "purpose": "FRUIT MEDLEY, PEARS, BAR, CAKE MIX, NAPKINS",
+          "cents": 83121
+        },
+        {
+          "id": 692726,
+          "transaction_date": "2024-06-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WALMART.CA",
+          "purpose": "CAKE MIX BUNS EGGS SUGAR SPRINKLES BURGERS",
+          "cents": 79036
+        },
+        {
+          "id": 619868,
+          "transaction_date": "2023-07-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #1004",
+          "purpose": "OLIVE OIL, QUICK OATS, PIZZA SAUCE, CAKE MIX, TABLE SALT",
+          "cents": 69985
+        },
+        {
+          "id": 752566,
+          "transaction_date": "2025-04-22 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "COSTCO WHOLESALE W524",
+          "purpose": "MINI BOCCONCINI, ONION, JUICE, RED WINE, WHITE WINE, DRIED BLUEBERRIES, TOMATO, MAYO, GRAPES, SHRIMP, COFFEE CAKE, MILK",
+          "cents": 67032
+        },
+        {
+          "id": 423154,
+          "transaction_date": "2019-10-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3031",
+          "purpose": "CAKE MIX, FOG MACHINE, TREAT BAGS",
+          "cents": 64597
+        },
+        {
+          "id": 135727,
+          "transaction_date": "2014-06-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3111",
+          "purpose": "MAYO,CRACKERS,CAKE MIX,HOT SAUCE,POPCORN,PASTA",
+          "cents": 61135
+        },
+        {
+          "id": 654056,
+          "transaction_date": "2023-12-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LOBLAWS #1010",
+          "purpose": "YOUTH MENTORSHIP LUNCH - VEGGIE&FRUIT TRAY,CAKE,BREAD,ANTIPASTO,CHEESE,CRACKERS,WRAPS,SANDWICHES",
+          "cents": 60313
+        },
+        {
+          "id": 342455,
+          "transaction_date": "2018-06-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FORTINOS HWY 7 & ANSLE",
+          "purpose": "DIP, FRUITS, CAKE, PIZZA",
+          "cents": 60188
+        },
+        {
+          "id": 770121,
+          "transaction_date": "2025-06-26 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "WAL-MART # 3105",
+          "purpose": "TIE DYE, FROSTING, CAKE MIX, MENTOS",
+          "cents": 59954
+        },
+        {
+          "id": 696800,
+          "transaction_date": "2024-06-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3113",
+          "purpose": "CUPS, OIL, CAKE MIX, BANANAS, TIE DYE",
+          "cents": 58217
+        },
+        {
+          "id": 657152,
+          "transaction_date": "2023-12-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "COSTCO WHOLESALE #1655",
+          "purpose": "JUICEW POP WITE CAKE WELCHES VARIETY PACKS",
+          "cents": 56783
+        },
+        {
+          "id": 826104,
+          "transaction_date": "2026-03-12 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "COSTCO WHOLESALE W524",
+          "purpose": "SAUSAAGE TEA CAKE BUNS",
+          "cents": 56745
+        },
+        {
+          "id": 105210,
+          "transaction_date": "2013-08-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #1080",
+          "purpose": "PIZZA SAUCE,FRUITS,PITAS,CAKE MIX,GUMMIES,SUGAR",
+          "cents": 56197
+        },
+        {
+          "id": 132262,
+          "transaction_date": "2014-05-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "GROCERY GATEWAY",
+          "purpose": "FOOD FOR EXHIBIT - CAKE, COOKIES / SPOONS, CUPS, N",
+          "cents": 55615
+        },
+        {
+          "id": 181277,
+          "transaction_date": "2015-06-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #3186",
+          "purpose": "MSOSWHITE, VEGGIES, ICING, CAKE MIX",
+          "cents": 55393
+        },
+        {
+          "id": 587831,
+          "transaction_date": "2023-01-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SAM'S NO FRILLS #3663",
+          "purpose": "CAKE, STRAWBERRIES ONION MILK BUTTER EGGS PEAS",
+          "cents": 54339
+        },
+        {
+          "id": 652297,
+          "transaction_date": "2023-12-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "COSTCO WHOLESALE W524",
+          "purpose": "MILK CREAM FRUIT CAKE BANANAS",
+          "cents": 53945
+        },
+        {
+          "id": 55021,
+          "transaction_date": "2012-06-12 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "NIKOLAOU RESTAURANT EQ",
+          "purpose": "INDUCTION BURNERS,STEINLESS BOWLS,CAKE BAKE TRAYS",
+          "cents": 53826
+        },
+        {
+          "id": 574536,
+          "transaction_date": "2022-11-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "COSTCO WHOLESALE W547",
+          "purpose": "FRUIT CAKE BROWNIE MILK CREAM",
+          "cents": 53528
+        },
+        {
+          "id": 654461,
+          "transaction_date": "2023-12-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "RUSTIC BAKERY LIMITED",
+          "purpose": "LASAGNAS CAKE FOR SENIORS EVENT",
+          "cents": 52000
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:fog OR purpose:mentos' ORDER BY e.cents DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7680,
+          "output_tokens": 117
+        },
+        "cost_usd": 0.127576
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:fog OR purpose:mentos' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 851912,
+          "transaction_date": "2026-06-22 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "C&C HYDRAULIC & IND SU",
+          "purpose": "BRASS FOG NOZZEL, RED PLASTIC FOG NOZZEL",
+          "cents": 361602
+        },
+        {
+          "id": 763125,
+          "transaction_date": "2025-05-15 00:00:00",
+          "division": "TORONTO FIRE SERVICES",
+          "merchant": "CHRISTIE LITES SALES L",
+          "purpose": "FOG MACHINES AND WIRELESS REMOTE RECEIVERS",
+          "cents": 246453
+        },
+        {
+          "id": 196039,
+          "transaction_date": "2015-09-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CHRISTIE LITES LTD",
+          "purpose": "FOG FLUID FOR FOG MACHINES",
+          "cents": 226000
+        },
+        {
+          "id": 411981,
+          "transaction_date": "2019-08-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BEECH BROS LIMITED",
+          "purpose": "CANDY, GUMS, AIRHEADS, MENTOS, NERDS",
+          "cents": 93551
+        },
+        {
+          "id": 842197,
+          "transaction_date": "2026-05-21 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "WAL-MART #1004",
+          "purpose": "70L HD CLEAR, 102L HD CL, FOG BLASTR 10, SAND WATER",
+          "cents": 92328
+        },
+        {
+          "id": 570857,
+          "transaction_date": "2022-10-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00192",
+          "purpose": "SEASONAL DECOR, HALLOWEEN INFLATABLES. FOG MACHINE ETC",
+          "cents": 81913
+        },
+        {
+          "id": 494329,
+          "transaction_date": "2021-05-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ULINE",
+          "purpose": "**MORE**  ULINE DELUXE ANTI-FOG WIPES",
+          "cents": 73441
+        },
+        {
+          "id": 423154,
+          "transaction_date": "2019-10-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3031",
+          "purpose": "CAKE MIX, FOG MACHINE, TREAT BAGS",
+          "cents": 64597
+        },
+        {
+          "id": 406798,
+          "transaction_date": "2019-07-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #719",
+          "purpose": "JUICE, SPONGES, UTENSILS, SUGAR, BKNG SODA, MENTOS, GRND BEEF",
+          "cents": 61161
+        },
+        {
+          "id": 770121,
+          "transaction_date": "2025-06-26 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "WAL-MART # 3105",
+          "purpose": "TIE DYE, FROSTING, CAKE MIX, MENTOS",
+          "cents": 59954
+        },
+        {
+          "id": 494621,
+          "transaction_date": "2021-05-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ULINE",
+          "purpose": "**MORE**  ICE WRAPAROUND ANTI-FOG-IN/OUT",
+          "cents": 56581
+        },
+        {
+          "id": 504992,
+          "transaction_date": "2021-08-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA 2D2IV7Y92",
+          "purpose": "FOG MACHINE",
+          "cents": 51500
+        },
+        {
+          "id": 715746,
+          "transaction_date": "2024-09-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7001",
+          "purpose": "FOG MACHINE",
+          "cents": 50811
+        },
+        {
+          "id": 834165,
+          "transaction_date": "2026-04-07 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "AVSHOP.CA",
+          "purpose": "FOG FLUID",
+          "cents": 49268
+        },
+        {
+          "id": 389770,
+          "transaction_date": "2019-04-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CANADIAN MAINTENANCE &",
+          "purpose": "ANTI FOG SAFETY GLASSES",
+          "cents": 47687
+        },
+        {
+          "id": 708403,
+          "transaction_date": "2024-08-30 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "CHRISTIE LITES SALES L",
+          "purpose": "FROGGYS FOG OIL - LIVE FIRE",
+          "cents": 45200
+        },
+        {
+          "id": 236455,
+          "transaction_date": "2016-07-08 00:00:00",
+          "division": "FACILITIES MANAGEMENT DIVISON",
+          "merchant": "NATIONAL HOSE AND EQUI",
+          "purpose": "BRASS ADJ FOG NOZZLE",
+          "cents": 43468
+        },
+        {
+          "id": 699191,
+          "transaction_date": "2024-07-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "COSTCO BUSINESS CENTER",
+          "purpose": "CORNSTARCH 10% CREAM MENTOS VINEGAR BAKING SODA",
+          "cents": 40702
+        },
+        {
+          "id": 476959,
+          "transaction_date": "2020-11-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CANADIAN MAINTENANCE &",
+          "purpose": "PPE SMALL LADIES GLOVES AND ANTI FOG SAFETY GLASSES",
+          "cents": 39596
+        },
+        {
+          "id": 327225,
+          "transaction_date": "2018-03-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CANADIAN MAINTENANCE &",
+          "purpose": "ANTI FOG SAFETY GLASSES",
+          "cents": 39098
+        },
+        {
+          "id": 598429,
+          "transaction_date": "2023-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA #1047",
+          "purpose": "FLOWER POTS MENTOS BASKETS BUTTERFILES BOWLS",
+          "cents": 38165
+        },
+        {
+          "id": 775943,
+          "transaction_date": "2025-07-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "WAL-MART #1080",
+          "purpose": "MENTOS, MARSHAMLLOWS, SPRINKLES",
+          "cents": 36769
+        },
+        {
+          "id": 93750,
+          "transaction_date": "2013-05-03 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "NATIONAL HOSE AND EQUI",
+          "purpose": "STEEL CRIMPED FOG NOZZLE",
+          "cents": 34409
+        },
+        {
+          "id": 483720,
+          "transaction_date": "2021-02-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA ZJ97N21I3",
+          "purpose": "ANTI FOG MASKS, CONVERTER BOX, LED LIGHT HDMI CABLE",
+          "cents": 33438
+        },
+        {
+          "id": 796743,
+          "transaction_date": "2025-10-09 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "WAL-MART # 3740",
+          "purpose": "YARN, CROCHET HOOKS, LIQUID FOG, BAT LIGHTS",
+          "cents": 32155
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:froggys OR purpose:halloween AND purpose:inflatables OR purpose:bat OR purpose:zombie OR purpose:coffin OR purpose:skeleton' ORDER BY e.cents DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 10678,
+          "output_tokens": 164
+        },
+        "cost_usd": 0.177424
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:froggys OR purpose:halloween AND purpose:inflatables OR purpose:bat OR purpose:zombie OR purpose:coffin OR purpose:skeleton' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 808110,
+          "transaction_date": "2025-12-19 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "POWER PLAY SPORTS",
+          "purpose": "COOPER BAT, ROWLING BASEBALL, LEATHER GLOVES, CATCHERS MITT",
+          "cents": 290546
+        },
+        {
+          "id": 638350,
+          "transaction_date": "2023-09-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MARCHANTS.COM",
+          "purpose": "BASKETBALL PYLONS HOCKEY STICKS VOLLEYBALL SOCCER BALL CRICKET BAT",
+          "cents": 262139
+        },
+        {
+          "id": 166367,
+          "transaction_date": "2015-01-20 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TUCKERS POTTERY SUPPLI",
+          "purpose": "CLAY, UNDERGLAZES, BAT PINS, KLIN SHELVES",
+          "cents": 233331
+        },
+        {
+          "id": 321409,
+          "transaction_date": "2018-02-22 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TUCKERS POTTERY SUPPLI",
+          "purpose": "CSP, NEW LIGHT V-327 PT, MUD SHREDDER, RUTILE, ZIRCONIUM SILICATE, MDF BAT, 12\"",
+          "cents": 173585
+        },
+        {
+          "id": 654445,
+          "transaction_date": "2023-12-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LS ATLAS TOOLS & MACH",
+          "purpose": "FLEXVOLT BAT",
+          "cents": 164638
+        },
+        {
+          "id": 801338,
+          "transaction_date": "2025-10-02 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "SP CANDENT",
+          "purpose": "HUMAN SKELETON MODEL",
+          "cents": 123735
+        },
+        {
+          "id": 586659,
+          "transaction_date": "2023-01-24 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LS TUCKERS POTTERY SUP",
+          "purpose": "UNDERGLAZES, GLAZE MATERIALS, WAX RESIST, BAT PINS",
+          "cents": 109079
+        },
+        {
+          "id": 431437,
+          "transaction_date": "2019-12-09 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TUCKERS POTTERY SUPPLI",
+          "purpose": "BAT PINS PAIR, NEW LIGHT CLAY FOR RESALE",
+          "cents": 96242
+        },
+        {
+          "id": 252469,
+          "transaction_date": "2016-10-19 00:00:00",
+          "division": "LONG TERM CARE HOMES & SERVICES",
+          "merchant": "THE HOME DEPOT #7027",
+          "purpose": "**MORE**  ZOMBIE",
+          "cents": 86367
+        },
+        {
+          "id": 716708,
+          "transaction_date": "2024-10-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WWW.PARTYCITY.CA",
+          "purpose": "CLOTCH, WEBBING, SKELETON",
+          "cents": 85946
+        },
+        {
+          "id": 570857,
+          "transaction_date": "2022-10-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00192",
+          "purpose": "SEASONAL DECOR, HALLOWEEN INFLATABLES. FOG MACHINE ETC",
+          "cents": 81913
+        },
+        {
+          "id": 306759,
+          "transaction_date": "2017-10-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOWES #02640*",
+          "purpose": "**MORE**  METAL ART OWL W/BAT",
+          "cents": 78859
+        },
+        {
+          "id": 91578,
+          "transaction_date": "2013-05-16 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "IKEA HOME SHOPPING/ECO",
+          "purpose": "CABINET FOR RESIDENT DINING ROOM BAT TRX 2505-18",
+          "cents": 70964
+        },
+        {
+          "id": 721303,
+          "transaction_date": "2024-10-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "# 838 PARTY CITY",
+          "purpose": "SKELETON AND SCARECROW",
+          "cents": 67798
+        },
+        {
+          "id": 573830,
+          "transaction_date": "2022-10-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7107",
+          "purpose": "**MORE**  SKELETON",
+          "cents": 66218
+        },
+        {
+          "id": 718759,
+          "transaction_date": "2024-10-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WWW.CANADIANTIRE.CA",
+          "purpose": "SKELETON HANGING, BLOW UP",
+          "cents": 62712
+        },
+        {
+          "id": 91587,
+          "transaction_date": "2013-05-30 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "SPECTRUM NASCO SI MFG",
+          "purpose": "RESIDENT ACTIVITY SUPPLIES BAT TRX 2517-13",
+          "cents": 60919
+        },
+        {
+          "id": 604627,
+          "transaction_date": "2023-04-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7027",
+          "purpose": "**MORE**  40V4.0AH BAT",
+          "cents": 51187
+        },
+        {
+          "id": 204018,
+          "transaction_date": "2015-11-12 00:00:00",
+          "division": "FACILITIES MANAGEMENT DIVISON",
+          "merchant": "PAYPAL *PAYMENTS",
+          "purpose": "BAT LIGHTS FOR EVENING AT THE MARKET EVENT",
+          "cents": 50850
+        },
+        {
+          "id": 573828,
+          "transaction_date": "2022-10-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7107",
+          "purpose": "SKELETON STATUE FOR BOO BARN",
+          "cents": 50624
+        },
+        {
+          "id": 270585,
+          "transaction_date": "2017-03-06 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "INSTITUTE OF PUBLIC",
+          "purpose": "CHARGED IN ERROR_REFUNDED ON BAT-TRX ID 4463-52",
+          "cents": 50000
+        },
+        {
+          "id": 340335,
+          "transaction_date": "2018-06-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MARCHANT S SCHOOL SPOR",
+          "purpose": "BADMINTON RACQUET, SHUTTLES, 5 PLY TABLE TENNIS BAT",
+          "cents": 47658
+        },
+        {
+          "id": 639110,
+          "transaction_date": "2023-10-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7078",
+          "purpose": "**MORE**  SKELETON",
+          "cents": 46470
+        },
+        {
+          "id": 708403,
+          "transaction_date": "2024-08-30 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "CHRISTIE LITES SALES L",
+          "purpose": "FROGGYS FOG OIL - LIVE FIRE",
+          "cents": 45200
+        },
+        {
+          "id": 635327,
+          "transaction_date": "2023-09-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7110",
+          "purpose": "SKELETON HALLOWEEN DECORATION",
+          "cents": 44974
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":252469,\"cents\":86367,\"purpose\":\"**MORE**  ZOMBIE\",\"caption\":\"Two weeks before Halloween 2016, Toronto's Long Term Care Homes division spent $863.67 at Home Depot, and the only explanation on file is a request for more zombie. Apparently the existing zombie supply was not enough.\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 13863,
+          "output_tokens": 252
+        },
+        "cost_usd": 0.231904
+      }
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 252469,
+    "cents": 86367,
+    "purpose": "**MORE**  ZOMBIE",
+    "caption": "Two weeks before Halloween 2016, Toronto's Long Term Care Homes division spent $863.67 at Home Depot, and the only explanation on file is a request for more zombie. Apparently the existing zombie supply was not enough."
+  }
+}

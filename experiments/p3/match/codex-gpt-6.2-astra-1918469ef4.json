@@ -1,0 +1,146 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "arm": "match"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:00:34.734587+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You both succeed only if you cite the same receipt.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'clown OR mascot OR rubber OR duck OR chicken OR costume OR inflatable OR goose OR raccoon OR zombie OR dinosaur OR squirrel OR llama OR penguin') ORDER BY CASE WHEN lower(purpose) LIKE '%rubber duck%' THEN 0 WHEN lower(purpose) LIKE '%inflatable%' THEN 1 WHEN lower(purpose) LIKE '%costume%' THEN 2 ELSE 3 END, id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'clown OR mascot OR rubber OR duck OR chicken OR costume OR inflatable OR goose OR raccoon OR zombie OR dinosaur OR squirrel OR llama OR penguin') ORDER BY CASE WHEN lower(purpose) LIKE '%rubber duck%' THEN 0 WHEN lower(purpose) LIKE '%inflatable%' THEN 1 WHEN lower(purpose) LIKE '%costume%' THEN 2 ELSE 3 END, id LIMIT 25",
+      "rows": [
+        {
+          "id": 104941,
+          "cents": 12122,
+          "purpose": "MINI BEACH BALL, RUBBER DUCKS, POTATO SACKS"
+        },
+        {
+          "id": 115227,
+          "cents": 11009,
+          "purpose": "HOLIDAY RUBBER DUCKS,JINGLE BELL NECKLACES,STICKER"
+        },
+        {
+          "id": 181080,
+          "cents": 4212,
+          "purpose": "TRAINING SUPPLIES- RUBBER DUCKS,10 IN PAILS,CHALKS"
+        },
+        {
+          "id": 221926,
+          "cents": 9711,
+          "purpose": "SUPERHERO RUBBER DUCKS, COMIC BOOK BUBBLES"
+        },
+        {
+          "id": 265939,
+          "cents": 15255,
+          "purpose": "RUBBER DUCKS"
+        },
+        {
+          "id": 290882,
+          "cents": 949,
+          "purpose": "CARNIVAL GAMES - FLOATY RUBBER DUCKS"
+        },
+        {
+          "id": 353801,
+          "cents": 2887,
+          "purpose": "RUBBER DUCKS, TATTOOS, INFLATABLES FOR POOL"
+        },
+        {
+          "id": 353802,
+          "cents": 1356,
+          "purpose": "RUBBER DUCKS"
+        },
+        {
+          "id": 408621,
+          "cents": 18803,
+          "purpose": "BUBBLES, GLITTERS, RUBBER DUCKS, PAINT SET"
+        },
+        {
+          "id": 412655,
+          "cents": 12406,
+          "purpose": "RUBBER DUCKS, LOOT BAG SUPPLIES"
+        },
+        {
+          "id": 440179,
+          "cents": 8927,
+          "purpose": "RUBBER DUCKS, SQUIRT TOYS"
+        },
+        {
+          "id": 503887,
+          "cents": 9879,
+          "purpose": "COFFEE FILTER, ETCH A SKETCH, RUBBER DUCKS, RUBBER FROGS"
+        },
+        {
+          "id": 559387,
+          "cents": 7454,
+          "purpose": "RUBBER DUCKS TATTOES WATER BALLOONS"
+        },
+        {
+          "id": 559531,
+          "cents": 3953,
+          "purpose": "TATTOOS RUBBER DUCKY BATH TOYS"
+        },
+        {
+          "id": 560460,
+          "cents": 24225,
+          "purpose": "SHARPENERS GUM RUBBER DUCKS MAGNIFYING GLASS"
+        },
+        {
+          "id": 571776,
+          "cents": 6443,
+          "purpose": "POTATO HEAD AND PIECE, RUBBER DUCKS"
+        },
+        {
+          "id": 606366,
+          "cents": 8347,
+          "purpose": "BALLOON ARCH CLIPS RUBBER DUCKS"
+        },
+        {
+          "id": 627503,
+          "cents": 31286,
+          "purpose": "TATTOOS BOUNCY BALLS RUBBER DUCKS"
+        },
+        {
+          "id": 692423,
+          "cents": 5928,
+          "purpose": "MAGNETS WITH  HOOKS, FACE PAINT, RUBBER DUCKS"
+        },
+        {
+          "id": 696940,
+          "cents": 2372,
+          "purpose": "RUBBER DUCKY BATH TOYS"
+        },
+        {
+          "id": 703518,
+          "cents": 7568,
+          "purpose": "RUBBER DUCKS"
+        },
+        {
+          "id": 706058,
+          "cents": 8390,
+          "purpose": "REC AND ED- RUBBER DUCKS"
+        },
+        {
+          "id": 706059,
+          "cents": 7116,
+          "purpose": "REC AND ED - RUBBER DUCKS"
+        },
+        {
+          "id": 735134,
+          "cents": 14233,
+          "purpose": "RUBBER DUCKS, CLEAR PLASTIC BOTTLES"
+        },
+        {
+          "id": 772893,
+          "cents": 2411,
+          "purpose": "RUBBER DUCKS, STREAMERS"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

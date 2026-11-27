@@ -1,0 +1,622 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "budget": 3
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:09:07.818173+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to three read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR costume OR mascot OR magician OR balloon OR goat OR raccoon OR donuts OR pizza OR karaoke OR wig OR whoopee OR santa OR llama OR pony' ORDER BY length(e.purpose) DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 828,
+          "output_tokens": 190
+        },
+        "cost_usd": 0.020864
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR costume OR mascot OR magician OR balloon OR goat OR raccoon OR donuts OR pizza OR karaoke OR wig OR whoopee OR santa OR llama OR pony' ORDER BY length(e.purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 314308,
+          "transaction_date": "2017-12-08 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "FORTINO S",
+          "purpose": "LRG FRUIT TRAY,VEG PIZZA &COOKIES FOR INTENSE CASE MANAGEMENT CPR COURSE FOR CLIENTS DEC7/17   13 CLIENTS AND INSTRUCTOR",
+          "program": "LAWRENCE SQUARE-ADMIN",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 4689
+        },
+        {
+          "id": 314394,
+          "transaction_date": "2017-12-13 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "TIM HORTONS 4365 QTH",
+          "purpose": "COFFEE,DONUTS&MUFFINS-SCARB ECONOMIC PLANNING TABLE MEETING WITH COMMUNITY AGENCIES DEC13_17(20 AGENCY REPS & RESIDENTS)",
+          "program": "KENNEDY -ADMIN",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 6683
+        },
+        {
+          "id": 358852,
+          "transaction_date": "2018-09-13 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZA PIZZA # 286",
+          "purpose": "CLIENT PARTY PROMISED TO CLIENT FOR THE END OF OUTBREAK - PIZZA, MUSIC AND BINGO (INCENTIVE FOR CLIENTS TO TAKE TPH MEDS",
+          "program": "SEATON HOUSE-CLIENT SERV-HOSTEL EMERG SH",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 23185
+        },
+        {
+          "id": 399892,
+          "transaction_date": "2019-06-27 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "FORTINOS (LAWRENCE & A",
+          "purpose": "FRUIT DRINKS,CLEMENTINES,VEGGIE TRAY,DIPS,PIZZA,COOKIES-PAYE CUSTOMER SERVICE EXCELLENCE WORKSHOP JUN27/19,14-16 CLIENTS",
+          "program": "LAWRENCE SQUARE-ADMIN",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 4573
+        },
+        {
+          "id": 432831,
+          "transaction_date": "2019-12-18 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "BEST BUY #977",
+          "purpose": "PURCHASE OF 2 TV'S, 2 KARAOKE MACHINS, 2 PORTABLE SPEAKERS, 1 TV MOUNTING STAND FOR CLIENTS AT SEATON HOUSE & JUNCION PL",
+          "program": "SEATON HOUSE DONATION",
+          "merchant_category": "Electronic Sales",
+          "currency": "CAD",
+          "cents": 235937
+        },
+        {
+          "id": 451856,
+          "transaction_date": "2020-04-01 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZA PIZZA LTD",
+          "purpose": "PURCHASED OF PIZZAS FOR LUNCH TO THANK ALL SEATON HOUSE'S STAFF FOR THEIR DEDICATION TO CLIENTS DURING COVID-19 PANDEMIC",
+          "program": "SSHA EMERGENCY EVENT RESPONSE",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 47492
+        },
+        {
+          "id": 549415,
+          "transaction_date": "2022-06-24 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZAIOLO",
+          "purpose": "PURCHASE OF PIZZAS FOR DINNER FOR TRAVELLERS' HOSTEL CLIENTS DURING THE KARAOKE NIGHT AS PART OF THER RECREATION PROGRAM",
+          "program": "SSHA EMERGENCY EVENT RESPONSE",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 4901
+        },
+        {
+          "id": 555029,
+          "transaction_date": "2022-07-19 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "DOLLARAMA #1201",
+          "purpose": "PURCHASE OF PROMOTIONAL AND PRESENTATIONAL ITEMS FOR KARAOKE EVENT SUCH AS INFORMATION BOARD AS PART OF THE CLIENTS' REC",
+          "program": "SSHA EMERGENCY EVENT RESPONSE",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 3983
+        },
+        {
+          "id": 609439,
+          "transaction_date": "2023-05-22 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "AMZN MKTP CA 7I55Y55Z3",
+          "purpose": "BUBBLE REFILL SOLUTION, FATHER'S DAY BALLOONS/BANNER, PRIDE RAINBOW HEART HANGING ORNAMENTS, BALLOON ARCH KIT, RAINBOW B",
+          "program": "CUMMER LODGE- RESIDENT SERVICES",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 18977
+        },
+        {
+          "id": 769313,
+          "transaction_date": "2025-06-09 00:00:00",
+          "division": "SENIORS SERVICES & LONG-TERM CARE",
+          "merchant": "WAL-MART # 3000",
+          "purpose": "COOKIES, ICE CREAM, PRETZELS, PIZZA POCKETS, MINI HOTDOGS, YARNS, SODA, NO SUGAR ADDED CHOCOLATES, CHOCOLATE SYRUP, CELL",
+          "program": "CSS-CUMMER LODGE-DC",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 11356
+        },
+        {
+          "id": 803953,
+          "transaction_date": "2025-10-31 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "PIZZA PIZZA #110",
+          "purpose": "PIZZA PIZZA SNACK FOR SCHOOL AGERS-HALLOWEEN PARTY FOR THOS CHILDREN WHO DID NOT GO TRICK OR TREATING-20-25 PARTICIPANTS",
+          "program": "BIRKDALE RESIDENCE-CLIENT PROGRAMMING",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 13397
+        },
+        {
+          "id": 849645,
+          "transaction_date": "2026-06-24 00:00:00",
+          "division": "CITY CLERK'S OFFICE",
+          "merchant": "LONGO'S # 18",
+          "purpose": "PIZZA ORDER FOR STAFF WHO STAYED LATE AS A RESULT OF CITY COUNCIL MEETING 42 JUNE 25 -ORDER CANCELLED & REFUNDED IN JULY",
+          "program": null,
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 10729
+        },
+        {
+          "id": 352800,
+          "transaction_date": "2018-08-13 00:00:00",
+          "division": "TORONTO EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "FORTINO S",
+          "purpose": "FRUIT PUNCH,ICE TEA,COOKIES,PIZZA - ONTARIO TOURISM EDUCATION CENTRE WORKSHOP FOR 27 PAYE YOUTH  JULY 31/18 & AUG 13/18",
+          "program": "LAWRENCE SQUARE-ADMIN",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2852
+        },
+        {
+          "id": 357563,
+          "transaction_date": "2018-09-06 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "TIM HORTON S #5838",
+          "purpose": "ASSORTED MUFFINS & DONUTS - TORONTO REGIONAL CONSERVATION AUTHORITY WORK PLACEMENT SEMINAR SEPT6/18  30 FOREIGN TRAINED",
+          "program": "YORKGATE ADMIN",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 2298
+        },
+        {
+          "id": 357647,
+          "transaction_date": "2018-09-18 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "FORTINO S",
+          "purpose": "RANCH DIP,VEGGIE TRAY,CLEMENTINES,VEG PIZZA-PAYE CUSTOMER SERVICE EXCELLENCE WORKSHOP FOR 8-10 PARTICIPANTS   SEPT18/18",
+          "program": "LAWRENCE SQUARE-ADMIN",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 4995
+        },
+        {
+          "id": 389364,
+          "transaction_date": "2019-04-30 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "FORTINOS (LAWRENCE & A",
+          "purpose": "FRUIT PUNCH,RANCH DRESSING,CLEMENTINES,VEGGIE TRAY,PIZZA-CUSTOMER SERVICE WORKSHOP FOR YOUTH  APR30. 14 YOUTH ATTENDEES",
+          "program": "LAWRENCE SQUARE-ADMIN",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3969
+        },
+        {
+          "id": 447748,
+          "transaction_date": "2020-03-13 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PAPA JOHN'S PIZZA",
+          "purpose": "PURCHASED OF PIZZAS FOR SEATON HOUSE MANAGEMENT STAFF WAITING FOR A LABOUR DISRUPTION DEADLINE AT MIIDNIGHT INTO MAR.14",
+          "program": "SEATON HOUSE-SITE MANAGEMENT",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 11021
+        },
+        {
+          "id": 453857,
+          "transaction_date": "2020-05-11 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "DOMINOS PIZZA #10518",
+          "purpose": "PURACHASE OF PIZZAS FOR LUNCH TO THANK ALL TRAVELLERS HOTEL'S STAFF ON TRAINING & DEDICATION TO CLIENTS DURING COVID-19",
+          "program": "SSHA EMERGENCY EVENT RESPONSE",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 12064
+        },
+        {
+          "id": 455159,
+          "transaction_date": "2020-04-29 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZA PIZZA LTD",
+          "purpose": "PURCHASED PIZZAS FOR 3 SHIFS TO THANK WINTER PROGRAM'S STAFF FOR THEIR CONTINUED DEDICATION TO CLIENTS DURING THE COVID",
+          "program": "SSHA EMERGENCY EVENT RESPONSE",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 13470
+        },
+        {
+          "id": 555031,
+          "transaction_date": "2022-07-23 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "#817 PARTY CITY",
+          "purpose": "PURCHASE OF VARIOUS DIFFERENT ITEMS FOR CARIBANA KARAOKE EVENT AS PART OF THE CLIENTS' RECREATION PROGRAM AT TRAVELLERS",
+          "program": "SSHA EMERGENCY EVENT RESPONSE",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 3288
+        },
+        {
+          "id": 856376,
+          "transaction_date": "2026-06-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "MICHAELS CANADA #3496",
+          "purpose": "1X PKG PONY BEADS; 2X BOXES MIXED CRAFT STICKS; 1X GLOW IN THE DARK PONY BEADS; STICKS; 1X GLOW IN THE DARK PONY BEADS;",
+          "program": null,
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "currency": "CAD",
+          "cents": 30189
+        },
+        {
+          "id": 336349,
+          "transaction_date": "2018-05-24 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "PIZZA PIZZA LTD",
+          "purpose": "LUNCH FOR CLIENTS WAITING TO MOVE TO THE NEW RESPITE AREA-DON MILLS CIVITAN AND STILL AT DAVENPORT SITE (CLOSING DOWN)",
+          "program": "EXTENSION OF RESPITE SITES",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 3677
+        },
+        {
+          "id": 372584,
+          "transaction_date": "2018-12-15 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZA PIZZA # 286",
+          "purpose": "PROVIDED LUNCH TO VALUNTEERS HELPING TO PACKAGE THE 550 GIFT BAGS TO BE GIVEN TO SEATON HOUSE CLIENTS ON CHRISTMAS DAY",
+          "program": "SEATON HOUSE-CLIENT SERV-HOSTEL EMERG SH",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 45463
+        },
+        {
+          "id": 429240,
+          "transaction_date": "2019-11-07 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "REGINOS PIZZA",
+          "purpose": "PIZZA,WINGS,SOFT DRINKS,SALADS,POTATO WEDGES-INTENSE CASE MANAGEMENT POVERTY REDUCTION SESSION  NOV7/19 FOR 17 CLIENTS",
+          "program": "POVERTY REDUCTION INITIATIVE SINGLE PARE",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 19179
+        },
+        {
+          "id": 432829,
+          "transaction_date": "2019-12-14 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZA PIZZA # 286",
+          "purpose": "PURCHASE OF PIZZA AND NON-ALCOHOLIC BEVERAGES FOR THE VOLUNTEERS THAT HELPED PACK SEATON HOUSE CLIENTS' CHRISTMAS BAGS",
+          "program": "SEATON HOUSE-CLIENT SERV-HOSTEL EMERG SH",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 52079
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'raccoon OR squirrel OR goose OR geese OR beaver OR pigeon OR coyote OR skunk OR zombie OR elvis OR bagpipe OR unicorn OR dinosaur OR ukulele OR kazoo OR bouncy OR dunk OR pinata OR inflatable OR googly OR rubber NEAR/2 chicken OR accidentally OR mistake OR oops OR forgot' ORDER BY length(e.purpose) DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7083,
+          "output_tokens": 382
+        },
+        "cost_usd": 0.128624
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'raccoon OR squirrel OR goose OR geese OR beaver OR pigeon OR coyote OR skunk OR zombie OR elvis OR bagpipe OR unicorn OR dinosaur OR ukulele OR kazoo OR bouncy OR dunk OR pinata OR inflatable OR googly OR rubber NEAR/2 chicken OR accidentally OR mistake OR oops OR forgot' ORDER BY length(e.purpose) DESC LIMIT 25",
+      "error": "fts5: syntax error near \"/\""
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'raccoon OR squirrel OR goose OR geese OR beaver OR pigeon OR coyote OR skunk OR zombie OR elvis OR bagpipe OR unicorn OR dinosaur OR ukulele OR kazoo OR bouncy OR dunk OR pinata OR inflatable OR googly OR accidentally OR mistake OR oops OR forgot' ORDER BY length(e.purpose) DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7635,
+          "output_tokens": 328
+        },
+        "cost_usd": 0.135296
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'raccoon OR squirrel OR goose OR geese OR beaver OR pigeon OR coyote OR skunk OR zombie OR elvis OR bagpipe OR unicorn OR dinosaur OR ukulele OR kazoo OR bouncy OR dunk OR pinata OR inflatable OR googly OR accidentally OR mistake OR oops OR forgot' ORDER BY length(e.purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 803089,
+          "transaction_date": "2025-11-12 00:00:00",
+          "division": "SENIORS SERVICES & LONG-TERM CARE",
+          "merchant": "AMZN MKTP CA B81KN2J71",
+          "purpose": "**MORE**  WATERCOLOUR PAPER, CHEERING STICKS FOR SPORTS, PAINTING CANVAS, PAINT BRUSHES, BASKETBALL BACKDROP DUNK SPORTS",
+          "program": "CUMMER LODGE- RESIDENT SERVICES",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 18347
+        },
+        {
+          "id": 863322,
+          "transaction_date": "2026-07-20 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "BOUNCE 123",
+          "purpose": "INFLATABLE BOUNCY CASTLE FOR SERVICE USERS FAMILY EVENT-CARIBANA CELEBRATION-40 FAMILIES PARTICIPATED",
+          "program": "BIRKDALE RESIDENCE-CLIENT PROGRAMMING",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 49720
+        },
+        {
+          "id": 641452,
+          "transaction_date": "2023-10-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA T97FA9I70",
+          "purpose": "HALLOWEEN CREEPY CLOTH, WEIGHT BAGS, INFLATABLE CHRISTMAS CANDY, WITCH HATS FOR BUILDING DECORATIONS",
+          "program": "MCCORMICK RC-PRGM SUPPORT",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 17789
+        },
+        {
+          "id": 699897,
+          "transaction_date": "2024-07-30 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "BOUNCE 123",
+          "purpose": "INFLATABLE BOUNCY CASTLE RENTAL FOR BI CARIBANA CELEBRATION FOR FAMILY PICNIC FOR SERVICE USERS",
+          "program": "BIRKDALE RESIDENCE-CLIENT PROGRAMMING",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 39550
+        },
+        {
+          "id": 720297,
+          "transaction_date": "2024-10-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AMZN MKTP CA PR1VR3V93",
+          "purpose": "GLUE STICKS, BLACK GOOGLY EYES, TEXTURED COLORED CARDSTOCK, AND COLORFUL FEATHERS FOR CRAFTING",
+          "program": "MH MUS TODMORDEN MILLS PROGRAMMING",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 16025
+        },
+        {
+          "id": 577947,
+          "transaction_date": "2022-11-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA H26AQ2C92",
+          "purpose": "DINOSAUR EGG SENSORY TOYS, MAGNETIC RUN MARBLE BLOCK SENSARY TOY, LOOK FOR THE LORAX BOOK",
+          "program": "NORTH - GENERAL REGION - INTEGRATION SER",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 40734
+        },
+        {
+          "id": 742756,
+          "transaction_date": "2025-02-07 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "FRESHCO #3876",
+          "purpose": "1 BAG OF TOSITOES CHIPS FOR SCHOOL AGE 4PM SNACK-FORGOT TO OBTAIN ITEM ON SHOPPING LIST",
+          "program": "BIRKDALE RESIDENCE-CLIENT PROGRAMMING",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 559
+        },
+        {
+          "id": 704711,
+          "transaction_date": "2024-08-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "COOPERMAN COMPANY",
+          "purpose": "RETAIL RE-SALE - TIN WHISTLES,PLASTIC FIFES,GOOSE QUILL PENS,ROLLING HOOP W/ STICKS",
+          "program": "MH FY FORT YORK  RETAIL",
+          "merchant_category": "Miscellaneous General Merchandise",
+          "currency": "CAD",
+          "cents": 57494
+        },
+        {
+          "id": 619693,
+          "transaction_date": "2023-06-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA #0978",
+          "purpose": "FLOWER POTS INFLATABLE POOL ENVELOPES SPONGE SCOURER SALAD BOWL PLATES ICE CREAM",
+          "program": "NAORCA-SUMMER CAMPS",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 32770
+        },
+        {
+          "id": 777302,
+          "transaction_date": "2025-07-29 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "BOUNCE 123",
+          "purpose": "INFLATABLE CASTLE FOR CARIBANA CELEBRATION FOR FAMILY CARNIVAL DAY-SERVICE USERS",
+          "program": "BIRKDALE RESIDENCE-CLIENT PROGRAMMING",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 37290
+        },
+        {
+          "id": 517747,
+          "transaction_date": "2021-10-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "ZOOM.US 888-799-9666",
+          "purpose": "BMO DISPUTED CHARGE BY MISTAKE. TRANSACTION WILL BE RE-POSTED NEXT STATEMENT",
+          "program": "AC AS ASSEMBLY HALL",
+          "merchant_category": "Telecommunication Service Including Loca",
+          "currency": "CAD",
+          "cents": -14238
+        },
+        {
+          "id": 708661,
+          "transaction_date": "2024-09-11 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "STAPLESPRINT.CA/C2F5E2",
+          "purpose": "PRINTING OF TORONTO SCULPTURE SIGN (THEY MADE A MISTAKE AND IT WAS REFUNDED)",
+          "program": "AC CP TORONTO SCULPTURE GARDEN",
+          "merchant_category": "Office, School Supply, and Stationery St",
+          "currency": "CAD",
+          "cents": 6731
+        },
+        {
+          "id": 764883,
+          "transaction_date": "2025-06-13 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AEROINFLATABLES",
+          "purpose": "DESPOSIT - INFLATABLE OBSTACLE COURSE, HOOP ZONE, JUMPY CASTLE, COTTON CANDY",
+          "program": "JG ALTHOUSE CS-SUMMER CAMPS",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "currency": "CAD",
+          "cents": 51415
+        },
+        {
+          "id": 499575,
+          "transaction_date": "2021-06-04 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PET VALU CANADA INC.",
+          "purpose": "BAKED FOOD FOR INJURED COYOTE ON SITE, WORKING WITH TORONTO WILDLIFE CENTRE",
+          "program": "MH FY FORT YORK ADMINISTRATION",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "currency": "CAD",
+          "cents": 6440
+        },
+        {
+          "id": 767656,
+          "transaction_date": "2025-06-03 00:00:00",
+          "division": "SOLID WASTE MGT SERVICES",
+          "merchant": "RAD/COMM SYSTEMS CORP.",
+          "purpose": "CREDIT OF RC2 PLUS CALIBRATIONS AS TRANSACTIONS ACCIDENTALLY CHARGED IN USD",
+          "program": "HOUSEHOLD HAZARDOUS WASTE",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": -193025
+        },
+        {
+          "id": 654263,
+          "transaction_date": "2023-12-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CO-OP CABS",
+          "purpose": "REFUNDED TRANSPORTATION STAFF TAXI EXTENDED MISTAKE THIS HAS BEEN REVERSED",
+          "program": "AQUATICS SUPP - CITYWIDE",
+          "merchant_category": "Limousines and Taxicabs",
+          "currency": "CAD",
+          "cents": -45019
+        },
+        {
+          "id": 654264,
+          "transaction_date": "2023-12-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CO-OP CABS",
+          "purpose": "REFUNDED TRANSPORTATION STAFF TAXI EXTENDED MISTAKE THIS HAS BEEN REVERSED",
+          "program": "AQUATICS SUPP - CITYWIDE",
+          "merchant_category": "Limousines and Taxicabs",
+          "currency": "CAD",
+          "cents": -90000
+        },
+        {
+          "id": 773432,
+          "transaction_date": "2025-07-11 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOLLARAMA #0988",
+          "purpose": "TWINE, MARKERS, CRAFT WIRE, DINOSAUR TOYS, ERASERS, STICKERS, WATERCOLOUR",
+          "program": "GOULDING CC-SUMMER CAMPS",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 8080
+        },
+        {
+          "id": 548858,
+          "transaction_date": "2022-06-24 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "AMZN MKTP CA PO4E50CQ3",
+          "purpose": "CRAFTS DECORATIEVE GOOSE FEATHER, SOFT PLUME FLUFFY FEATHERS ACCESSORIES",
+          "program": "CUMMER LODGE- RESIDENT SERVICES",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 3568
+        },
+        {
+          "id": 641453,
+          "transaction_date": "2023-10-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA T91UR9IE0",
+          "purpose": "CHRISTMAS ARCHWAY INFLATABLE, GINGERBREAD MAN AND CANDY CANE DECORATIONS",
+          "program": "MCCORMICK RC-PRGM SUPPORT",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 14237
+        },
+        {
+          "id": 786105,
+          "transaction_date": "2025-08-14 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MICHAELS CANADA #3496",
+          "purpose": "INNOVATION - VARIOUS TYPES OF YARN, THREADS AND UNICORN SHAPED EMBELLISH",
+          "program": "QA HIGH FIVE PROGRAM",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "currency": "CAD",
+          "cents": 24195
+        },
+        {
+          "id": 792302,
+          "transaction_date": "2025-09-15 00:00:00",
+          "division": "TORONTO FIRE SERVICES",
+          "merchant": "DOLLARAMA #1571",
+          "purpose": "CRAFT MATERIALS FOR FPW OPEN HOUSE EVENT - WRAPPING ROLLS, GOOGLY EYES",
+          "program": "FIRE SAFETY EDUCATION",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 12289
+        },
+        {
+          "id": 657345,
+          "transaction_date": "2023-12-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BED BATH & BEYOND CAD",
+          "purpose": "TREE STORAGE BAG, ORNAMENT STORAGE BAG, TRAIN SET, ARCHWAY INFLATABLE",
+          "program": "LOCATION SUPPORT - KEW GARDENS",
+          "merchant_category": "Direct Marketing - Other Direct Marketer",
+          "currency": "CAD",
+          "cents": 82140
+        },
+        {
+          "id": 766253,
+          "transaction_date": "2025-06-17 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA NA3469DD0",
+          "purpose": "CLUSTER TRAINING SUPPLIES - DINOSAUR INK STAMPS COMBINED WITH CHARGE",
+          "program": "JS BELL CS-SUMMER CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 8808
+        },
+        {
+          "id": 859748,
+          "transaction_date": "2026-07-20 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA NY2RE5GI3",
+          "purpose": "SUMMERVILLE ODP - INFLATABLE BEACH BALLS FOR AQUATIC FITNESS FUN DAY",
+          "program": "DROP IN AQUATICS - DD SMMRVILLE OUT/POOL",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 2485
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":499575,\"cents\":6440,\"purpose\":\"BAKED FOOD FOR INJURED COYOTE ON SITE, WORKING WITH TORONTO WILDLIFE CENTRE\",\"caption\":\"Fort York was built to repel invaders. In 2021 one finally got in, and the garrison responded by expensing $64.40 of baked goods for him at Pet Valu. Filed, correctly, under Fort York Administration.\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 13195,
+          "output_tokens": 150
+        },
+        "cost_usd": 0.217136
+      }
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 499575,
+    "cents": 6440,
+    "purpose": "BAKED FOOD FOR INJURED COYOTE ON SITE, WORKING WITH TORONTO WILDLIFE CENTRE",
+    "caption": "Fort York was built to repel invaders. In 2021 one finally got in, and the garrison responded by expensing $64.40 of baked goods for him at Pet Valu. Filed, correctly, under Fort York Administration."
+  }
+}

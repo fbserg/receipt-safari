@@ -1,0 +1,20 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:05:43.089623+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"fortune teller\\\"') LIMIT 25\",\"candidates\":[{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"fortune teller\\\"') LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'clown') LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"rubber chicken\\\"') LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"pet store\\\"') LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"escape room\\\"') LIMIT 25\",\"probability\":0.2}]}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"fortune teller\"') LIMIT 25",
+      "rows": []
+    }
+  ],
+  "status": "opener"
+}

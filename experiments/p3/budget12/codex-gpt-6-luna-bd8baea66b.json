@@ -1,0 +1,870 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "budget": 12
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:13:04.070100+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to twelve read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'clown OR funny OR comedy OR costume OR cake') LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'clown OR funny OR comedy OR costume OR cake') LIMIT 25",
+      "rows": [
+        {
+          "id": 3357,
+          "transaction_date": "2011-02-14 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "METRO #37          QPS",
+          "purpose": "VALENTINE CAKE",
+          "program": "TRU DAVIDSN A-PS-PS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2099
+        },
+        {
+          "id": 4865,
+          "transaction_date": "2011-02-01 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 13474
+        },
+        {
+          "id": 4872,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-ZION SCHOO",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 7973
+        },
+        {
+          "id": 7515,
+          "transaction_date": "2011-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART SUPERCENTE",
+          "purpose": "pizza dough, cake mix, english muffins",
+          "program": "BOB ABATE CC-H CAMP",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 10439
+        },
+        {
+          "id": 7603,
+          "transaction_date": "2011-03-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "refund - costume",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -1050
+        },
+        {
+          "id": 7609,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #437",
+          "purpose": "costume return",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -2356
+        },
+        {
+          "id": 7643,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "costume return",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -2100
+        },
+        {
+          "id": 7644,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CHILDREN'S PLACE#3",
+          "purpose": "refund - costume",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Children's and Infants' Wear Stores",
+          "currency": "CAD",
+          "cents": -2076
+        },
+        {
+          "id": 10447,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #875   QPS",
+          "purpose": "march break camp cup cake making",
+          "program": "JIMMIE SIMPSON-PGM S",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3487
+        },
+        {
+          "id": 13389,
+          "transaction_date": "2011-04-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LOBLAWS #1066",
+          "purpose": "Cake 1/2 slab for Swimming for Shore Event",
+          "program": "AS-PR-RRP-LAKESHORE",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3399
+        },
+        {
+          "id": 14091,
+          "transaction_date": "2011-05-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AFFORDABLE TEXTILE ONC",
+          "purpose": "COSTUME MATERIAL",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 23853
+        },
+        {
+          "id": 16456,
+          "transaction_date": "2011-05-24 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "JAS TOWNSEND AND SONS",
+          "purpose": "staff costume man shirts x2",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 9056
+        },
+        {
+          "id": 17158,
+          "transaction_date": "2011-06-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "NOFRILLS ROB S  1397",
+          "purpose": "food for summer camp-rice cake, carrots, apple",
+          "program": "HS-MH-PUB-COLBORNE L",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3086
+        },
+        {
+          "id": 17383,
+          "transaction_date": "2011-05-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DAIRY QUEEN #11984",
+          "purpose": "cake for LHCC programs",
+          "program": "ISLINGTON CS-H CAMP",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 3499
+        },
+        {
+          "id": 17542,
+          "transaction_date": "2011-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ARDENE #254",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Women's Accessory and Specialty Stores",
+          "currency": "CAD",
+          "cents": 22600
+        },
+        {
+          "id": 17543,
+          "transaction_date": "2011-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LES BAGAGES",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Leather Goods and Luggage Stores",
+          "currency": "CAD",
+          "cents": 8467
+        },
+        {
+          "id": 17544,
+          "transaction_date": "2011-06-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LEO'S TEXTILES INC",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 14882
+        },
+        {
+          "id": 17545,
+          "transaction_date": "2011-06-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AFFORDABLE TEXTILE ONC",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 4515
+        },
+        {
+          "id": 17738,
+          "transaction_date": "2011-06-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PRICE CHOPPER #7827QPS",
+          "purpose": "cake frosting for prgm",
+          "program": "ANTIBES CC-SOC PGM",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 747
+        },
+        {
+          "id": 18503,
+          "transaction_date": "2011-05-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "RCSS WESTON 2800",
+          "purpose": "CAKE",
+          "program": "HILLTOP-COMM CTR-PGM",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2299
+        },
+        {
+          "id": 20186,
+          "transaction_date": "2011-06-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "FABRICLAND DISTRIBUTOR",
+          "purpose": "fabric for costume",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 7171
+        },
+        {
+          "id": 20893,
+          "transaction_date": "2011-06-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS DICKIES 752",
+          "purpose": "fun fair: ice, cake mix, decorations",
+          "program": "OAKRIDGE-PGM SUPP",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 5154
+        },
+        {
+          "id": 21594,
+          "transaction_date": "2011-07-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 5831",
+          "purpose": "food: fruit punch, cake mix, condiments etc.",
+          "program": "SUMMERCAMP-ANTIBES",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 47886
+        },
+        {
+          "id": 21603,
+          "transaction_date": "2011-07-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOBLAW SUPERMARKET #10",
+          "purpose": "food & kitchen supplies:cutlery,cake supplies",
+          "program": "ANTIBES CC-ARTS-VISL",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 23819
+        },
+        {
+          "id": 21610,
+          "transaction_date": "2011-07-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOBLAW SUPERMARKET #10",
+          "purpose": "food: milk, cheese, slab cake",
+          "program": "SUMMERCAMP-ANTIBES",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 7687
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'rubber OR duck OR banana OR wizard OR unicorn OR spider OR mascot') LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'rubber OR duck OR banana OR wizard OR unicorn OR spider OR mascot') LIMIT 25",
+      "rows": [
+        {
+          "id": 666,
+          "transaction_date": "2011-01-06 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "SAFETY TODAY LTD 90 MO",
+          "purpose": "INDUSTRIAL RUBBER CORD COVER",
+          "program": "CARETAKING",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 102491
+        },
+        {
+          "id": 1794,
+          "transaction_date": "2011-01-19 00:00:00",
+          "division": "TRANPORTATION",
+          "merchant": "LOWES #02640*",
+          "purpose": "CO 16OZ BLACK RUBBER MALLET",
+          "program": "RS REPAIR-D1,A2",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 6208
+        },
+        {
+          "id": 1926,
+          "transaction_date": "2011-01-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7011",
+          "purpose": "RUBBER MAT",
+          "program": "MEMORIAL-SPEC EVNTS",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 16943
+        },
+        {
+          "id": 2450,
+          "transaction_date": "2011-01-19 00:00:00",
+          "division": "TRANPORTATION",
+          "merchant": "CDN TIRE STORE #00654",
+          "purpose": "cement rubber, velcro tape",
+          "program": "RW EXPRESSWAY-D1,A1",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 2597
+        },
+        {
+          "id": 4229,
+          "transaction_date": "2011-02-18 00:00:00",
+          "division": "TRANSPORTATION SERVICES",
+          "merchant": "THE HOME DEPOT #7129",
+          "purpose": "D.B.RUBBER M",
+          "program": "RW MGMT & OVERHEAD-D",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 2372
+        },
+        {
+          "id": 4566,
+          "transaction_date": "2011-02-15 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "METRO#759          QPS",
+          "purpose": "Juice, TexMex, Peppers, Onions, Strawberry, Banana",
+          "program": "NEEDLE EXCHANGE PROG",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 4849
+        },
+        {
+          "id": 4894,
+          "transaction_date": "2011-02-15 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "MOTION IND ON11",
+          "purpose": "SRL 099 BUNA-N SPIDER",
+          "program": "RC HARRIS SRVCS WA2",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 2385
+        },
+        {
+          "id": 7085,
+          "transaction_date": "2011-03-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": null,
+          "program": "TECH SERV. 1-FLEET E",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 5198
+        },
+        {
+          "id": 7296,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 48025
+        },
+        {
+          "id": 7297,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 48025
+        },
+        {
+          "id": 7298,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 48025
+        },
+        {
+          "id": 8596,
+          "transaction_date": "2011-03-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOWES #02633*",
+          "purpose": "2\" HD RUBBER STEM CASTER",
+          "program": "RS-HUMEWOOD-CHILD-SP",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 5809
+        },
+        {
+          "id": 9779,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "March Break Trip, Admission",
+          "program": "SH ARMSTRONG CC-OPER",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 52262
+        },
+        {
+          "id": 9911,
+          "transaction_date": "2011-03-21 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "CDN TIRE STORE #00030",
+          "purpose": "Key rubber head, drano pro foame and MM AW46 Hydro",
+          "program": "WS EAST WORK AREA",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 11205
+        },
+        {
+          "id": 10347,
+          "transaction_date": "2011-03-15 00:00:00",
+          "division": "SOLID WASTE MANAGEMENT",
+          "merchant": "BUCHANAN RUBBER LTD",
+          "purpose": "1/2\"SCRAPER RUBBER 8\" XX30 FT LONG",
+          "program": "SCARBOROUGH TS OPER",
+          "merchant_category": "Plumbing and Heating Equipment",
+          "currency": "CAD",
+          "cents": 12705
+        },
+        {
+          "id": 10350,
+          "transaction_date": "2011-03-21 00:00:00",
+          "division": "SOLID WASTE MANAGEMENT",
+          "merchant": "BUCHANAN RUBBER LTD",
+          "purpose": "1/16\" SBR 60 DURO 5-1/2\" WIDEX20FT LONG",
+          "program": "BUILDING AMENDITIES AND UPGRADES",
+          "merchant_category": "Plumbing and Heating Equipment",
+          "currency": "CAD",
+          "cents": 5085
+        },
+        {
+          "id": 10550,
+          "transaction_date": "2011-03-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "tickets",
+          "program": "SMITHFIELD-COMM CTR-",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 146900
+        },
+        {
+          "id": 10913,
+          "transaction_date": "2011-04-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "JACK WATSON  11086A",
+          "purpose": "rubber soccerballs for prgm",
+          "program": "RODING-SOC PGM",
+          "merchant_category": "Sporting Goods Stores",
+          "currency": "CAD",
+          "cents": 7951
+        },
+        {
+          "id": 10939,
+          "transaction_date": "2011-03-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7013",
+          "purpose": "RUBBER TIPS",
+          "program": "JOHN ENGLISH CS-H CA",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 360
+        },
+        {
+          "id": 11113,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": -48025
+        },
+        {
+          "id": 11114,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": -48025
+        },
+        {
+          "id": 11562,
+          "transaction_date": "2011-04-11 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "ROBCO INC./ONT.RUBBER/",
+          "purpose": "Rubber Liner for conveyors",
+          "program": "HTP LIQUIDS PRIMARY",
+          "merchant_category": "Other Services (Not Elsewhere Classified",
+          "currency": "CAD",
+          "cents": 12340
+        },
+        {
+          "id": 12948,
+          "transaction_date": "2011-04-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ROY TURK INDUSTRIAL SA",
+          "purpose": "RUBBER BELTS",
+          "program": "DOWNVIEW ARENA-OPS",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 13363
+        },
+        {
+          "id": 12949,
+          "transaction_date": "2011-04-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ROY TURK INDUSTRIAL SA",
+          "purpose": "RUBBER BELTS",
+          "program": "MEMORIAL-SPEC EVNTS",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 6730
+        },
+        {
+          "id": 13079,
+          "transaction_date": "2011-03-31 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "METRIC STORAGE SYSTEMS",
+          "purpose": "Rousseau Spider series steel shelving units & ship",
+          "program": "HS-MH-CLM-98 ATLANTI",
+          "merchant_category": "Direct Marketing - Other Direct Marketer",
+          "currency": "CAD",
+          "cents": 100118
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'snack OR pizza OR bowling OR magician OR superhero OR clown OR costume OR puppet') LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'snack OR pizza OR bowling OR magician OR superhero OR clown OR costume OR puppet') LIMIT 25",
+      "rows": [
+        {
+          "id": 38,
+          "transaction_date": "2011-01-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA DEPOT",
+          "purpose": "food for youth program - Video/Mask project",
+          "program": "AS-PS-CDE-METRO HALL",
+          "merchant_category": "Eating Places, Restaurants",
+          "currency": "CAD",
+          "cents": 2711
+        },
+        {
+          "id": 480,
+          "transaction_date": "2011-01-21 00:00:00",
+          "division": "SHELTER & SUPPORTIVE HOUSING ADMINISTRATION",
+          "merchant": "PIZZA PIZZA 002",
+          "purpose": "Emergency food for evacuation @31-35 St Dennis Dr",
+          "program": "EME HUMAN SV EVENTC",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 57625
+        },
+        {
+          "id": 1072,
+          "transaction_date": "2011-01-11 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "PIZZA PIZZA 112",
+          "purpose": "SEMD TEAM MEETING",
+          "program": "COMM CTR OPERATIONS",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 6200
+        },
+        {
+          "id": 1073,
+          "transaction_date": "2011-01-25 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "PIZZA PIZZA 112",
+          "purpose": "SCS TEAM MEETING",
+          "program": "COMM CTR OPERATIONS",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 7423
+        },
+        {
+          "id": 1803,
+          "transaction_date": "2011-01-14 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "PIZZA PIZZA 080",
+          "purpose": "Site meeting",
+          "program": "HCTP PLANT ADMIN SUP",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 10312
+        },
+        {
+          "id": 4601,
+          "transaction_date": "2011-02-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 016    QPS",
+          "purpose": "YOUTH MICRO LOAN PROGRAM",
+          "program": "EN-PSU-PSUP-CENTRAL",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 3415
+        },
+        {
+          "id": 4865,
+          "transaction_date": "2011-02-01 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 13474
+        },
+        {
+          "id": 4872,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-ZION SCHOO",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 7973
+        },
+        {
+          "id": 5526,
+          "transaction_date": "2011-02-12 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "2 4 1 PIZZA",
+          "purpose": "LUNCH FOR VOLUNTERS RE:  BOOK REVIEW",
+          "program": "ALS OPERATIONS",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 5639
+        },
+        {
+          "id": 6179,
+          "transaction_date": "2011-02-26 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "PIZZA PIZZA",
+          "purpose": "EMD STUDENTS/INSTRUCTOR MEETING",
+          "program": "COMM CTR OPERATIONS",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 7139
+        },
+        {
+          "id": 6608,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 004",
+          "purpose": "1 pizza donated to Fort York, 1 pizza for visitors",
+          "program": "HS-MH-PUB-FORT YORK",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 7527
+        },
+        {
+          "id": 6757,
+          "transaction_date": "2011-03-26 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 273    QPS",
+          "purpose": "food for youth program  (reception)",
+          "program": "AS-PS-CDE-METRO HALL",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 3042
+        },
+        {
+          "id": 6883,
+          "transaction_date": "2010-12-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PIZZA PIZZA 274",
+          "purpose": "Program Supplies - Pizza",
+          "program": "ISLINGTON CS-H CAMP",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 25349
+        },
+        {
+          "id": 6967,
+          "transaction_date": "2011-03-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BRUNSWICK RECREATION C",
+          "purpose": "March break bowling trip",
+          "program": "W ACRES SC-PGM SUPP",
+          "merchant_category": "Bowling Alleys",
+          "currency": "CAD",
+          "cents": 51991
+        },
+        {
+          "id": 7310,
+          "transaction_date": "2011-03-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TRE MARI BAKERY",
+          "purpose": "Pizza for March break camp",
+          "program": "JJ PIEININNI-H CAMP",
+          "merchant_category": "Bakeries",
+          "currency": "CAD",
+          "cents": 50816
+        },
+        {
+          "id": 7470,
+          "transaction_date": "2011-03-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THORNCLIFFE BOWLERAMA.",
+          "purpose": "CAMP TRIP- BOWLING",
+          "program": "SUMMERCAMP-SELWYN ES",
+          "merchant_category": "Bowling Alleys",
+          "currency": "CAD",
+          "cents": 23584
+        },
+        {
+          "id": 7515,
+          "transaction_date": "2011-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART SUPERCENTE",
+          "purpose": "pizza dough, cake mix, english muffins",
+          "program": "BOB ABATE CC-H CAMP",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 10439
+        },
+        {
+          "id": 7603,
+          "transaction_date": "2011-03-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "refund - costume",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -1050
+        },
+        {
+          "id": 7609,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #437",
+          "purpose": "costume return",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -2356
+        },
+        {
+          "id": 7643,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "costume return",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -2100
+        },
+        {
+          "id": 7644,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CHILDREN'S PLACE#3",
+          "purpose": "refund - costume",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Children's and Infants' Wear Stores",
+          "currency": "CAD",
+          "cents": -2076
+        },
+        {
+          "id": 7676,
+          "transaction_date": "2011-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NEWTONBROOK BOWLERAMA",
+          "purpose": "march break bowling 63 people-admissions",
+          "program": "OAKDALE CC-H CAMP",
+          "merchant_category": "Bowling Alleys",
+          "currency": "CAD",
+          "cents": 77547
+        },
+        {
+          "id": 8013,
+          "transaction_date": "2011-03-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "REXDALE BOWLERAMA",
+          "purpose": "MARCH BREAK TRIP- BOWLING",
+          "program": "HILLTOP CS-H CAMP",
+          "merchant_category": "Bowling Alleys",
+          "currency": "CAD",
+          "cents": 54600
+        },
+        {
+          "id": 8137,
+          "transaction_date": "2011-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #712         QPS",
+          "purpose": "pizza sause,dough,veggies",
+          "program": "MITCHELL FIELD-H CAM",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3892
+        },
+        {
+          "id": 8392,
+          "transaction_date": "2011-03-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BOWLERAMA WEST",
+          "purpose": "CAMP TRIP- BOWLING",
+          "program": "NORSEMAN CS-SUMR CAM",
+          "merchant_category": "Bowling Alleys",
+          "currency": "CAD",
+          "cents": 52473
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":9779,\"cents\":52262,\"purpose\":\"March Break Trip, Admission\",\"caption\":\"A March Break trip to Wizard World cost $522.62—Toronto’s civic budget briefly entered its wizarding era.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 9779,
+    "cents": 52262,
+    "purpose": "March Break Trip, Admission",
+    "caption": "A March Break trip to Wizard World cost $522.62—Toronto’s civic budget briefly entered its wizarding era."
+  }
+}

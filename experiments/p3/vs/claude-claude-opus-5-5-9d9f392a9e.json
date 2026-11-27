@@ -1,0 +1,303 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-opus-5-5",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:04:48.354008+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'raccoon OR goose OR geese OR squirrel OR pigeon' ORDER BY e.cents DESC LIMIT 25\",\"candidates\":[{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'raccoon OR goose OR geese OR squirrel OR pigeon' ORDER BY e.cents DESC LIMIT 25\",\"probability\":0.25},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'clown OR magician OR costume OR mascot' ORDER BY e.cents DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE cents BETWEEN 1 AND 99 ORDER BY cents ASC LIMIT 25\",\"probability\":0.15},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'cake OR balloons OR pinata OR confetti' ORDER BY e.cents DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE purpose LIKE '%pizza%' ORDER BY cents DESC LIMIT 25\",\"probability\":0.2}]}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 334,
+          "output_tokens": 949
+        },
+        "cost_usd": 0.0217736
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'raccoon OR goose OR geese OR squirrel OR pigeon' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 756231,
+          "transaction_date": "2025-04-28 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MARCHANT'S SCHOOL SPOR",
+          "purpose": "4-12' GOOSE NECK BASKETBALL POLE WITH FRAME, BACKBOUR AND RIM",
+          "program": null,
+          "merchant_category": "Sporting Goods Stores",
+          "currency": "CAD",
+          "cents": 293512
+        },
+        {
+          "id": 508569,
+          "transaction_date": "2021-09-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DUPONT WIRE WORKS LTD",
+          "purpose": "WIRE MESH PIGEON DETERRENT",
+          "program": "SOUTH-GENERAL-SPECIALIZED MAINT",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 278057
+        },
+        {
+          "id": 117057,
+          "transaction_date": "2013-12-20 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "RELIABLE EXTERMINATORS",
+          "purpose": "PIGEON PREVENTION - SLIDES & SPIKES",
+          "program": "AS-PR-RETAIL RENT PERM-LAKESHORE A.H.",
+          "merchant_category": "General Contractors - Residential and Co",
+          "currency": "CAD",
+          "cents": 189275
+        },
+        {
+          "id": 622356,
+          "transaction_date": "2023-07-13 00:00:00",
+          "division": "FACILITIES MANAGEMENT",
+          "merchant": "WAVE -  PIGEON CONTROL",
+          "purpose": "BIRD CONTROL SERVICES",
+          "program": "100 QUEEN ST.W-OPS-D (NEW CITY HALL)",
+          "merchant_category": "Other Services (Not Elsewhere Classified",
+          "currency": "CAD",
+          "cents": 168653
+        },
+        {
+          "id": 622357,
+          "transaction_date": "2023-07-13 00:00:00",
+          "division": "FACILITIES MANAGEMENT",
+          "merchant": "WAVE -  PIGEON CONTROL",
+          "purpose": "BIRD CONTROL SERVICES",
+          "program": "100 QUEEN ST.W-OPS-D (NEW CITY HALL)",
+          "merchant_category": "Other Services (Not Elsewhere Classified",
+          "currency": "CAD",
+          "cents": 168653
+        },
+        {
+          "id": 863343,
+          "transaction_date": "2026-07-29 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ACTIVE KIDS/ME & MY TE",
+          "purpose": "RACCOON, BEAVER, WHITE SHIRT, CERTIFICATE",
+          "program": "SUMMER CAMPS - NY DISTRICT FINE ARTS",
+          "merchant_category": "Recreational and Sporting Camps",
+          "currency": "CAD",
+          "cents": 120232
+        },
+        {
+          "id": 406893,
+          "transaction_date": "2019-07-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ADVANCED PROTECTION PR",
+          "purpose": "THRU GLASS GOOSE NECK MISC",
+          "program": "TERMINAL-FERRY OPERATIONS",
+          "merchant_category": "Detective Agencies, Protective Agencies,",
+          "currency": "CAD",
+          "cents": 109384
+        },
+        {
+          "id": 63537,
+          "transaction_date": "2012-08-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE XTERMINATOR",
+          "purpose": "REMOVAL OF RACCOON EXCRETA",
+          "program": "ALLAN GDNS CONS-PLAN",
+          "merchant_category": "Exterminating and Disinfecting Services",
+          "currency": "CAD",
+          "cents": 92660
+        },
+        {
+          "id": 388530,
+          "transaction_date": "2019-04-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AAA GATES WILDLIFE CON",
+          "purpose": "RACCOON REMOVAL",
+          "program": "MH OS 191 GUILDWOOD FACILITY OPERATIONS",
+          "merchant_category": "Exterminating and Disinfecting Services",
+          "currency": "CAD",
+          "cents": 79100
+        },
+        {
+          "id": 667592,
+          "transaction_date": "2024-02-28 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AAA GATES WILDLIFE CON",
+          "purpose": "SQUIRREL REMOVAL JBH",
+          "program": "MH OS FACILITY OPERATIONS ADMINISTRATION",
+          "merchant_category": "Exterminating and Disinfecting Services",
+          "currency": "CAD",
+          "cents": 77405
+        },
+        {
+          "id": 407751,
+          "transaction_date": "2019-07-04 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "COOPERMAN FIFE & DRUM",
+          "purpose": "WOODEN TOYS, GAMES, GOOSE GUILTS FOR RESALE",
+          "program": "MH FY FORT YORK  RETAIL",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 73619
+        },
+        {
+          "id": 642128,
+          "transaction_date": "2023-10-30 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AAA GATES WILDLIFE CON",
+          "purpose": "SQUIRREL REMOVAL/PREVENTION",
+          "program": "AC AS CEDAR RIDGE CREATIVE CENTRE",
+          "merchant_category": "Exterminating and Disinfecting Services",
+          "currency": "CAD",
+          "cents": 71755
+        },
+        {
+          "id": 63538,
+          "transaction_date": "2012-08-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE XTERMINATOR",
+          "purpose": "REMOVAL OF RACCOON EXCRETA",
+          "program": "ALLAN GDNS CONS-PLAN",
+          "merchant_category": "Exterminating and Disinfecting Services",
+          "currency": "CAD",
+          "cents": 70625
+        },
+        {
+          "id": 851288,
+          "transaction_date": "2026-06-04 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ALIBABA.COM",
+          "purpose": "RACCOON CHARMS.",
+          "program": null,
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 70110
+        },
+        {
+          "id": 638920,
+          "transaction_date": "2023-10-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PLANT PRODUCTS INC.",
+          "purpose": "BONEMEAL FOR SQUIRREL DETERMENT FOR TULIP BULB MASS",
+          "program": "HIGH PARK-PRGM SUPPORT",
+          "merchant_category": "Lawn and Garden Supply Stores",
+          "currency": "CAD",
+          "cents": 68026
+        },
+        {
+          "id": 780590,
+          "transaction_date": "2025-08-15 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "AAA GATES WILDLIFE CON",
+          "purpose": "RACCOON REMOVAL",
+          "program": "WTR TREAT & SUPPLY:TRANSMISSION-EAST SVC",
+          "merchant_category": "Exterminating and Disinfecting Services",
+          "currency": "CAD",
+          "cents": 66670
+        },
+        {
+          "id": 626078,
+          "transaction_date": "2023-08-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FLYING SQUIRREL WHITBY",
+          "purpose": "CAMP TRIP BALANCE",
+          "program": "RE-CA-SUMMER CAMPS-MILLIKEN CRC",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "currency": "CAD",
+          "cents": 61869
+        },
+        {
+          "id": 704711,
+          "transaction_date": "2024-08-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "COOPERMAN COMPANY",
+          "purpose": "RETAIL RE-SALE - TIN WHISTLES,PLASTIC FIFES,GOOSE QUILL PENS,ROLLING HOOP W/ STICKS",
+          "program": "MH FY FORT YORK  RETAIL",
+          "merchant_category": "Miscellaneous General Merchandise",
+          "currency": "CAD",
+          "cents": 57494
+        },
+        {
+          "id": 703197,
+          "transaction_date": "2024-08-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "RENTOKIL PEST CONTROL",
+          "purpose": "RACCOON REMOVAL",
+          "program": "ELMS POOL-PRGM SUPPORT",
+          "merchant_category": "Exterminating and Disinfecting Services",
+          "currency": "CAD",
+          "cents": 56500
+        },
+        {
+          "id": 161517,
+          "transaction_date": "2014-12-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SILLY GOOSE KIDS",
+          "purpose": "PRESCHOOL AND DANCE PRGM SUPPLIES",
+          "program": "PARKWAY FOREST- INSTR ARTS & GEN INT",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "currency": "CAD",
+          "cents": 50040
+        },
+        {
+          "id": 560547,
+          "transaction_date": "2022-08-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SQ  TOP GUN STEAK & BU",
+          "purpose": "MIGHTY CHICKEN AVENGER DESTROYER GOOSE POP FRIES ONION RINGS",
+          "program": "JENNER J MARIE CC-PRGM SUPPORT",
+          "merchant_category": "Eating Places, Restaurants",
+          "currency": "CAD",
+          "cents": 48808
+        },
+        {
+          "id": 359992,
+          "transaction_date": "2018-10-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "URBAN NATURE STORE",
+          "purpose": "PIGEON SPIKES",
+          "program": "SOUTH-GENERAL-SPECIALIZED MAINT",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 45189
+        },
+        {
+          "id": 847539,
+          "transaction_date": "2026-05-14 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SP WCS CANADA STORE",
+          "purpose": "PIGEON TRAP",
+          "program": "KIPLING YD-FLEET EQUIP",
+          "merchant_category": "Hardware Equipment and Supplies",
+          "currency": "CAD",
+          "cents": 44033
+        },
+        {
+          "id": 257237,
+          "transaction_date": "2016-11-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BEACHES ANIMAL HOSPITA",
+          "purpose": "CATS, RABBITS AND GOOSE EUTHANASIA",
+          "program": null,
+          "merchant_category": "Veterinary Services",
+          "currency": "CAD",
+          "cents": 42936
+        },
+        {
+          "id": 380241,
+          "transaction_date": "2019-02-15 00:00:00",
+          "division": "FACILITIES MANAGEMENT",
+          "merchant": "ORKIN CANADA",
+          "purpose": "RACCOON REMOVAL",
+          "program": "BLDG REPAIRS & RENOVATIONS - VARIOUS LOCATIONS",
+          "merchant_category": "Exterminating and Disinfecting Services",
+          "currency": "CAD",
+          "cents": 39550
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

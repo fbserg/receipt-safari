@@ -1,0 +1,296 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:05:52.559211+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses AS e JOIN words AS w ON w.rowid = e.id WHERE words MATCH 'clown' ORDER BY e.transaction_date DESC LIMIT 25\",\"candidates\":[{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses AS e JOIN words AS w ON w.rowid = e.id WHERE words MATCH 'clown' ORDER BY e.transaction_date DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses AS e JOIN words AS w ON w.rowid = e.id WHERE words MATCH 'pizza' ORDER BY e.transaction_date DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses AS e JOIN words AS w ON w.rowid = e.id WHERE words MATCH 'donut' ORDER BY e.transaction_date DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses AS e JOIN words AS w ON w.rowid = e.id WHERE words MATCH 'mascot' ORDER BY e.transaction_date DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses AS e JOIN words AS w ON w.rowid = e.id WHERE words MATCH 'unicorn' ORDER BY e.transaction_date DESC LIMIT 25\",\"probability\":0.2}]}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses AS e JOIN words AS w ON w.rowid = e.id WHERE words MATCH 'clown' ORDER BY e.transaction_date DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 862112,
+          "transaction_date": "2026-07-30 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SQ  TWINKLES THE CLOWN",
+          "purpose": "TWINKLES THE CLOWN MAGIC",
+          "program": "HILLTOP CS-SUMMER CAMPS",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "currency": "CAD",
+          "cents": 20660
+        },
+        {
+          "id": 863096,
+          "transaction_date": "2026-07-22 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA CO42P1KO3",
+          "purpose": "CARNIACAL CLOWN TOSS GAME, LARGE CARNIVAL BACKDROP",
+          "program": "SUMMER CAMPS - ANTIBES CC",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 6634
+        },
+        {
+          "id": 800091,
+          "transaction_date": "2025-10-08 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA NF97Z65S0",
+          "purpose": "2X 35 PCS RED CLOWN NOSES",
+          "program": "THISTLETOWN-SPORTS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 3917
+        },
+        {
+          "id": 781244,
+          "transaction_date": "2025-08-09 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMAZON  GO6HJ9E23",
+          "purpose": "clown hats",
+          "program": "BLOORDALE CS-SUMMER CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 3152
+        },
+        {
+          "id": 777728,
+          "transaction_date": "2025-07-09 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SQ  TWINKLES THE CLOWN",
+          "purpose": "TWINKLES THE CLOWN WORKSHOP",
+          "program": "HILLTOP CS-SUMMER CAMPS",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "currency": "CAD",
+          "cents": 18450
+        },
+        {
+          "id": 726599,
+          "transaction_date": "2024-11-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "# 838 PARTY CITY",
+          "purpose": "CLOWN MAKE UP FOR EVENT",
+          "program": "SPECIAL EVENTS - KEN COX CC",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 1015
+        },
+        {
+          "id": 715548,
+          "transaction_date": "2024-10-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CANDY'S COSTUMES",
+          "purpose": "BEN NYE CLOWN WHITE",
+          "program": "YOUTH LOUNGE- CW",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 19210
+        },
+        {
+          "id": 696275,
+          "transaction_date": "2024-07-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZON.CA RJ7RO38Y1",
+          "purpose": "ENIGMA CLOWN WIG",
+          "program": "BOB ABATE CC-SUMMER CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 2710
+        },
+        {
+          "id": 696271,
+          "transaction_date": "2024-07-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA RJ0B929T0",
+          "purpose": "RED SPONGE CLOWN NOSES",
+          "program": "BOB ABATE CC-SUMMER CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 1824
+        },
+        {
+          "id": 636493,
+          "transaction_date": "2023-09-04 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "AMZN MKTP CA TL0L43NF1",
+          "purpose": "CIRCUS CLOWN NOSE",
+          "program": "WESBURN MANOR-RESIDENT SERVICES",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 4068
+        },
+        {
+          "id": 632066,
+          "transaction_date": "2023-08-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "#815 PARTY CITY",
+          "purpose": "FOAM NOSE CLOWN MAKE UP JESTER ACCESSORY",
+          "program": "TPASC - CAMPS",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 11742
+        },
+        {
+          "id": 628394,
+          "transaction_date": "2023-08-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA TH28359R0",
+          "purpose": "CLOWN NOSES",
+          "program": "KEELE CC-SUMMER CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 1581
+        },
+        {
+          "id": 623033,
+          "transaction_date": "2023-07-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SQ  TWINKLES THE CLOWN",
+          "purpose": "CLOWN GUEST",
+          "program": "HILLTOP CS-SUMMER CAMPS",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "currency": "CAD",
+          "cents": 36954
+        },
+        {
+          "id": 619946,
+          "transaction_date": "2023-07-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA JV3VO7LX3",
+          "purpose": "CLOWN ACCESSORIES",
+          "program": "YORK CC - CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 9856
+        },
+        {
+          "id": 619942,
+          "transaction_date": "2023-07-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZ NEVERWASHADISH SHI",
+          "purpose": "REFUND CLOWN SHOES",
+          "program": "YORK CC - CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": -6383
+        },
+        {
+          "id": 613039,
+          "transaction_date": "2023-06-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA VF3CW1OJ3",
+          "purpose": "CLOWN COSTUME",
+          "program": "YORK CC - CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 6545
+        },
+        {
+          "id": 613037,
+          "transaction_date": "2023-06-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA 9W3VO4VP3",
+          "purpose": "CLOWN SHOES",
+          "program": "YORK CC - CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 6383
+        },
+        {
+          "id": 613036,
+          "transaction_date": "2023-06-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZON.CA EC4PN7WI3",
+          "purpose": "CLOWN HAIR",
+          "program": "YORK CC - CAMPS",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 2770
+        },
+        {
+          "id": 518027,
+          "transaction_date": "2021-11-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CANDY'S COSTUMES",
+          "purpose": "GRAFTOPLAN CLOWN WHITE MAKE UP FOR DRAG MASTERCLASS",
+          "program": "SPECIAL EVENTS - CITY WIDE YOUTH",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 31640
+        },
+        {
+          "id": 514355,
+          "transaction_date": "2021-10-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "#819 PARTY CITY",
+          "purpose": "TOMBSTONE HANGING GHOST STRAW CLOWN DECOR",
+          "program": "YOUTH OUTREACH SCARBOROUGH",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 12746
+        },
+        {
+          "id": 438377,
+          "transaction_date": "2020-01-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA # 555",
+          "purpose": "ICE CREAM, WOBBLY CLOWN",
+          "program": "HERON PARK CC-SOCIAL PRGM",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 3424
+        },
+        {
+          "id": 417378,
+          "transaction_date": "2019-09-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SQ  SQ  TWINKLES THE C",
+          "purpose": "CLOWN SHOW",
+          "program": "FAIRMOUNT-SPORTS&REC-CAMPS-SUMMER CAMPS",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "currency": "CAD",
+          "cents": 17593
+        },
+        {
+          "id": 406654,
+          "transaction_date": "2019-07-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SQ      SQ  SCOTT KAIJ",
+          "purpose": "PRESCHOOL CAMP - CLOWN SHOW",
+          "program": "FAIRMOUNT-SPORTS&REC-CAMPS-SUMMER CAMPS",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "currency": "CAD",
+          "cents": 18080
+        },
+        {
+          "id": 353232,
+          "transaction_date": "2018-08-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA # 736",
+          "purpose": "CANDIES FOR EDIBLE CLOWN FACES",
+          "program": "ST LAWRENCE-SUMMER CAMPS",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 1164
+        },
+        {
+          "id": 339030,
+          "transaction_date": "2018-06-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PARTY CITY #2028",
+          "purpose": "COSTUMES, BALLOONS, RED CLOWN NOSES",
+          "program": "KEELE CC-SUMMER CAMPS",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 12356
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

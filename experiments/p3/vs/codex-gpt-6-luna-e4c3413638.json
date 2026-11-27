@@ -1,0 +1,296 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:05:58.129777+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words ON words.rowid = e.id WHERE words MATCH 'karaoke' LIMIT 25\",\"candidates\":[{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words ON words.rowid = e.id WHERE words MATCH 'karaoke' LIMIT 25\",\"probability\":0.25},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words ON words.rowid = e.id WHERE words MATCH 'balloon' LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words ON words.rowid = e.id WHERE words MATCH 'pizza' LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words ON words.rowid = e.id WHERE words MATCH 'costume' LIMIT 25\",\"probability\":0.15},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words ON words.rowid = e.id WHERE words MATCH 'doughnut' LIMIT 25\",\"probability\":0.2}]}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words ON words.rowid = e.id WHERE words MATCH 'karaoke' LIMIT 25",
+      "rows": [
+        {
+          "id": 17667,
+          "transaction_date": "2011-06-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HOME KARAOKE",
+          "purpose": "Karaoke machine, mike, speaker",
+          "program": "HS-MH-PUB-SCAR MUSEU",
+          "merchant_category": "Video Amusement Game Supplies",
+          "currency": "CAD",
+          "cents": 110000
+        },
+        {
+          "id": 38718,
+          "transaction_date": "2011-12-16 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "FLAGHOUSE INC.",
+          "purpose": "RES PGMS SUP: KARAOKE, BINGO, TRIVIA, QUIZ",
+          "program": "CASTLEVW WYCHWD-PS-P",
+          "merchant_category": "Equipment, Furniture, and Home Furnishin",
+          "currency": "CAD",
+          "cents": 42547
+        },
+        {
+          "id": 43858,
+          "transaction_date": "2012-02-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "purpose": "MICS FOR KARAOKE,PA SYSTEM",
+          "program": "BEACHES CC-PGM SUPP",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 6778
+        },
+        {
+          "id": 70163,
+          "transaction_date": "2012-10-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FUTURE SHOP #57",
+          "purpose": "KARAOKE PLAYER",
+          "program": "CARM STFNO-PGM SUPP",
+          "merchant_category": "Electronic Sales",
+          "currency": "CAD",
+          "cents": 7169
+        },
+        {
+          "id": 86474,
+          "transaction_date": "2013-03-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3564",
+          "purpose": "KARAOKE SYSTEM FOR YOUTH LOUNGE",
+          "program": "SCAR VILLAGE RC-SOC",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "currency": "CAD",
+          "cents": 23458
+        },
+        {
+          "id": 113929,
+          "transaction_date": "2013-11-05 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "KARAOKE CANADA.COM",
+          "purpose": "KARAOKE MACHINE FOR RESIDENT PROGRAM",
+          "program": "BENDALE ACRES-PS-PS",
+          "merchant_category": "Electronic Sales",
+          "currency": "CAD",
+          "cents": 51334
+        },
+        {
+          "id": 115238,
+          "transaction_date": "2013-11-20 00:00:00",
+          "division": "SHELTER & SUPPORTIVE HOUSING ADMINISTRATION",
+          "merchant": "WEXLER PRODUCTIONS INC",
+          "purpose": "TRANSPORT & SET-UP OF RENTAL- KARAOKE (AN- NOV 24)",
+          "program": "SEATON HOUSE-CLIENT SERV-HOSTEL EMERG SH",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 11300
+        },
+        {
+          "id": 115239,
+          "transaction_date": "2013-11-20 00:00:00",
+          "division": "SHELTER & SUPPORTIVE HOUSING ADMINISTRATION",
+          "merchant": "WEXLER PRODUCTIONS INC",
+          "purpose": "FULL SYSTEM KARAOKE RENTAL- ANNEX (NOV 24)",
+          "program": "SEATON HOUSE-CLIENT SERV-HOSTEL EMERG SH",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 16950
+        },
+        {
+          "id": 126171,
+          "transaction_date": "2014-03-21 00:00:00",
+          "division": "SHELTER, SUPPORT and HOUSING ADMINISTRATION",
+          "merchant": "BESTBUY.CA #898",
+          "purpose": "PORTABLE KARAOKE PLAYER FOR ANNEX PROGRAM",
+          "program": "SEATON HOUSE-CLIENT SERV-HOSTEL EMERG SH",
+          "merchant_category": "Electronic Sales",
+          "currency": "CAD",
+          "cents": 14134
+        },
+        {
+          "id": 152084,
+          "transaction_date": "2014-10-07 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "MAGIC SING STORE",
+          "purpose": "KARAOKE DISCS FOR RESIDENT PROGRAMS",
+          "program": "BENDALE ACRES-PS-PS",
+          "merchant_category": "Record Shops",
+          "currency": "CAD",
+          "cents": 25119
+        },
+        {
+          "id": 152227,
+          "transaction_date": "2014-10-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "HOME KARAOKE",
+          "purpose": "KARAOKE UNIT",
+          "program": "PARKWAY FOREST- PRGM SUPPORT CR",
+          "merchant_category": "Video Amusement Game Supplies",
+          "currency": "CAD",
+          "cents": 119328
+        },
+        {
+          "id": 152228,
+          "transaction_date": "2014-10-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "HOME KARAOKE",
+          "purpose": "KARAOKE AND SPEAKER STAND",
+          "program": "PARKWAY FOREST- PRGM SUPPORT CR",
+          "merchant_category": "Video Amusement Game Supplies",
+          "currency": "CAD",
+          "cents": 9500
+        },
+        {
+          "id": 176673,
+          "transaction_date": "2015-05-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BEST BUY #965",
+          "purpose": "KARAOKE MACHINE AND AUX CORDS",
+          "program": "GEN INTRST & CLUBS - WARDEN CC",
+          "merchant_category": "Electronic Sales",
+          "currency": "CAD",
+          "cents": 15250
+        },
+        {
+          "id": 191193,
+          "transaction_date": "2015-08-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BEST BUY CANADA #943",
+          "purpose": "KARAOKE MACHINE FOR AREA DAY FOR 7 CAMPS",
+          "program": null,
+          "merchant_category": "Electronic Sales",
+          "currency": "CAD",
+          "cents": 24858
+        },
+        {
+          "id": 191196,
+          "transaction_date": "2015-08-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #3635",
+          "purpose": "KARAOKE CDS FOR AREA DAY FOR 7 CAMPS",
+          "program": null,
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 6773
+        },
+        {
+          "id": 200017,
+          "transaction_date": "2015-10-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #3159",
+          "purpose": "KARAOKE CDS",
+          "program": "GEN INTRST & CLUBS - WARDEN CC",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 8075
+        },
+        {
+          "id": 205554,
+          "transaction_date": "2015-11-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #3159",
+          "purpose": "CDS FOR KARAOKE, FILE BOX",
+          "program": null,
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 4626
+        },
+        {
+          "id": 220748,
+          "transaction_date": "2016-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WALMART #1150",
+          "purpose": "EXTENSION CORD FOR KARAOKE MACHINE",
+          "program": null,
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 2258
+        },
+        {
+          "id": 220749,
+          "transaction_date": "2016-03-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WALMART #1150",
+          "purpose": "SPEAKERS FOR KARAOKE MACHINE",
+          "program": null,
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 3800
+        },
+        {
+          "id": 243565,
+          "transaction_date": "2016-08-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FLAGHOUSE INC",
+          "purpose": "KARAOKE MACHINE AND GOAL POSTS",
+          "program": null,
+          "merchant_category": "Sporting Goods Stores",
+          "currency": "CAD",
+          "cents": 70594
+        },
+        {
+          "id": 246992,
+          "transaction_date": "2016-09-14 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "purpose": "RENTAL OF KARAOKE MACHINE FOR CLIENT ACTIVITY (SH)",
+          "program": null,
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 4294
+        },
+        {
+          "id": 252333,
+          "transaction_date": "2016-10-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FLAGHOUSE INC",
+          "purpose": "REFUND FOR BROKEN KARAOKE",
+          "program": "EARL BALES-SOCIAL PRGM",
+          "merchant_category": "Sporting Goods Stores",
+          "currency": "CAD",
+          "cents": -36804
+        },
+        {
+          "id": 256660,
+          "transaction_date": "2016-10-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FLAGHOUSE INC",
+          "purpose": "KARAOKE REPLACEMENT",
+          "program": null,
+          "merchant_category": "Sporting Goods Stores",
+          "currency": "CAD",
+          "cents": 36804
+        },
+        {
+          "id": 256670,
+          "transaction_date": "2016-11-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3519",
+          "purpose": "KARAOKE SYSTEM",
+          "program": null,
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "currency": "CAD",
+          "cents": 15820
+        },
+        {
+          "id": 267912,
+          "transaction_date": "2017-02-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZON *MARKETPLCE CA",
+          "purpose": "KARAOKE CD S FOR SOCIAL PRGM",
+          "program": null,
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 11844
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

@@ -1,0 +1,302 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "arm": "differ"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:02:16.180107+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, merchant, purpose, cents FROM expenses WHERE expenses MATCH '\\\"rubber chicken\\\" OR clown OR magician OR novelty' ORDER BY id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, merchant, purpose, cents FROM expenses WHERE expenses MATCH '\"rubber chicken\" OR clown OR magician OR novelty' ORDER BY id LIMIT 25",
+      "error": "no such column: expenses"
+    },
+    {
+      "response": "{\"sql\":\"SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON expenses.id = words.rowid WHERE words MATCH 'goat OR accordion OR banana OR wizard' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON expenses.id = words.rowid WHERE words MATCH 'goat OR accordion OR banana OR wizard' LIMIT 25",
+      "rows": [
+        {
+          "id": 4566,
+          "transaction_date": "2011-02-15 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "METRO#759          QPS",
+          "purpose": "Juice, TexMex, Peppers, Onions, Strawberry, Banana",
+          "program": "NEEDLE EXCHANGE PROG",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 4849
+        },
+        {
+          "id": 7296,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 48025
+        },
+        {
+          "id": 7297,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 48025
+        },
+        {
+          "id": 7298,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 48025
+        },
+        {
+          "id": 9779,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "March Break Trip, Admission",
+          "program": "SH ARMSTRONG CC-OPER",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 52262
+        },
+        {
+          "id": 10550,
+          "transaction_date": "2011-03-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "tickets",
+          "program": "SMITHFIELD-COMM CTR-",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 146900
+        },
+        {
+          "id": 11113,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": -48025
+        },
+        {
+          "id": 11114,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": null,
+          "program": "REGENT PARK-SUMR CAM",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": -48025
+        },
+        {
+          "id": 46612,
+          "transaction_date": "2012-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "CAMP ADMISSION",
+          "program": "KINGSVIEW VILLAGE CS",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": null,
+          "cents": 65088
+        },
+        {
+          "id": 46833,
+          "transaction_date": "2012-03-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "BALANCE FOR TRIP TICKET ADMISSIONS",
+          "program": "ELMS CS-H CAMP",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": null,
+          "cents": 11868
+        },
+        {
+          "id": 46834,
+          "transaction_date": "2012-03-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "DUPLICATE CHG - BALANCE FOR TRIP TICKET ADMISSIONS",
+          "program": "ELMS CS-H CAMP",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": null,
+          "cents": 11868
+        },
+        {
+          "id": 47305,
+          "transaction_date": "2012-03-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WWW.ATOZFUNRENTALS.CA",
+          "purpose": "ADMISSION FEE - WIZARD WORLD (MARCH BREAK CAMP)",
+          "program": "SH ARMSTRONG-H CAMP",
+          "merchant_category": "Equipment Rental and Leasing Services, F",
+          "currency": null,
+          "cents": 43200
+        },
+        {
+          "id": 47632,
+          "transaction_date": "2012-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WWW.ATOZFUNRENTALS.CA",
+          "purpose": "ADMISSION TO WIZARD WORLD - MARCH BREAK TRIP",
+          "program": "THISTLETOWN-SUMR CAM",
+          "merchant_category": "Equipment Rental and Leasing Services, F",
+          "currency": null,
+          "cents": 73224
+        },
+        {
+          "id": 49719,
+          "transaction_date": "2012-03-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "DISPUTE RESOLUTION",
+          "program": "ELMS CS-PGM SUPP",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": -11868
+        },
+        {
+          "id": 56525,
+          "transaction_date": "2012-06-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "KOOY BROS LAWN",
+          "purpose": "BILLY GOAT BLOWER",
+          "program": "TOR ISLANDS-PKS EQP",
+          "merchant_category": "Lawn and Garden Supply Stores",
+          "currency": "CAD",
+          "cents": 182495
+        },
+        {
+          "id": 66451,
+          "transaction_date": "2012-08-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CAN LIVESTOCK RECORDS",
+          "purpose": "REGISTRATION OF A GOAT",
+          "program": "RIVERDALE FARM-ANIMA",
+          "merchant_category": "Agricultural Cooperatives",
+          "currency": "CAD",
+          "cents": 3243
+        },
+        {
+          "id": 72589,
+          "transaction_date": "2012-10-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CAN LIVESTOCK RECORDS",
+          "purpose": "GOAT REGISTRATIONS",
+          "program": "RIVERDALE FARM-ANIMA",
+          "merchant_category": "Agricultural Cooperatives",
+          "currency": "CAD",
+          "cents": 12972
+        },
+        {
+          "id": 82167,
+          "transaction_date": "2013-01-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #628",
+          "purpose": "KIDS CKNG PRGM-GRAPES,ONION,PEPPER,BANANA,CHEESE",
+          "program": "ELLESMERE CC-SOCIAL",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3595
+        },
+        {
+          "id": 84804,
+          "transaction_date": "2013-02-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PRICE CHOPPER #7984QPS",
+          "purpose": "APPLE JUICE,ORANGE JUICE,CHEESE,BANANA,MUFFINS",
+          "program": "OAKDALE CC-SOC PGM",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 9872
+        },
+        {
+          "id": 85197,
+          "transaction_date": "2013-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "ADMISSIONS",
+          "program": "OURLAND CC-H CAMP",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 40170
+        },
+        {
+          "id": 85448,
+          "transaction_date": "2013-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "ADMISSIONS - MARCH BREAK CAMP",
+          "program": "SH ARMSTRONG-SUMR CA",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 33800
+        },
+        {
+          "id": 85500,
+          "transaction_date": "2013-03-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "ADMISSION - MARCH BREAK CAMP TRIP",
+          "program": "G&I RISK-H CAMP",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 61100
+        },
+        {
+          "id": 86249,
+          "transaction_date": "2013-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "*****",
+          "program": "NWOODS-H CAMP",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 67156
+        },
+        {
+          "id": 87457,
+          "transaction_date": "2013-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "ADMISSIONS",
+          "program": "ADAM BECK CC-PGM SUP",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 49400
+        },
+        {
+          "id": 87876,
+          "transaction_date": "2013-03-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WIZARD WORLD",
+          "purpose": "ENTRANCE FEE FOR CAMPERS",
+          "program": "HOLIDYCAMP - KEN COX",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 54900
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

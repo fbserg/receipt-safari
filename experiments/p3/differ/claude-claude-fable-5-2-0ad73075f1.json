@@ -1,0 +1,203 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "arm": "differ"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:01:54.852393+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.cents, e.division, e.merchant, e.purpose FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'accidentally OR mistakenly OR forgot OR forgotten OR escaped OR chewed OR bitten OR swallowed OR stuck OR runaway' ORDER BY (e.id * 7919) % 1009 LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 337,
+          "output_tokens": 572
+        },
+        "cost_usd": 0.0283944
+      },
+      "sql": "SELECT e.id, e.cents, e.division, e.merchant, e.purpose FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'accidentally OR mistakenly OR forgot OR forgotten OR escaped OR chewed OR bitten OR swallowed OR stuck OR runaway' ORDER BY (e.id * 7919) % 1009 LIMIT 25",
+      "rows": [
+        {
+          "id": 557574,
+          "cents": 1727,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZON.CA XU7D020H3",
+          "purpose": "KRAFT DINNER SNACK CUPS FOR THOS CAMPERS WHO FORGOT LUNCH"
+        },
+        {
+          "id": 306702,
+          "cents": 33359,
+          "division": "LONG TERM CARE HOMES & SERVICES",
+          "merchant": "METRO COMPACTOR SERVIC",
+          "purpose": "SHOP SUPPLIES REPAIR TO BIN TUG DUE TO CORD CHEWED BY RODENTS, WORK DONE OCT 30"
+        },
+        {
+          "id": 499335,
+          "cents": 58760,
+          "division": "SENIOR SERVICES AND LONG-TERM CARE",
+          "merchant": "BROTHER & BROTHER SERV",
+          "purpose": "LOCK REMOVAL SERVICE FOR STUCK LOCK"
+        },
+        {
+          "id": 547945,
+          "cents": 18945,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "COSTCO WHOLESALE W535",
+          "purpose": "FORGOTTEN LUCH SUPPLIES AND SPECAIL EVENT SUPPLIES"
+        },
+        {
+          "id": 595513,
+          "cents": 499,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "241 PIZZA #0085",
+          "purpose": "PIZZA FOR MARCH BREAK CAMP PARTICIPANTS WHO FORGOT LUNCH"
+        },
+        {
+          "id": 767920,
+          "cents": 14550,
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOWNEY'S FARM MARKET",
+          "purpose": "CAMP TRIP - TAX CHARGE AS THEY FORGOT TO INCLUDE"
+        },
+        {
+          "id": 767656,
+          "cents": -193025,
+          "division": "SOLID WASTE MGT SERVICES",
+          "merchant": "RAD/COMM SYSTEMS CORP.",
+          "purpose": "CREDIT OF RC2 PLUS CALIBRATIONS AS TRANSACTIONS ACCIDENTALLY CHARGED IN USD"
+        },
+        {
+          "id": 208538,
+          "cents": 20994,
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "CHIRON COMPOUNDING PHA",
+          "purpose": "MISTAKENLY CHARGED, CREDIT ISSUED IN NEXT BILLING"
+        },
+        {
+          "id": 629304,
+          "cents": 904,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #1139",
+          "purpose": "HAM AND PIZZA SUB FOR CAMP PARTICIPANT FORGOT LUNCH"
+        },
+        {
+          "id": 233268,
+          "cents": -5300,
+          "division": "FACILITIES MANAGEMENT DIVISON",
+          "merchant": "L L LOCKS",
+          "purpose": "REFUND FOR THE INCORRECT AMOUNT (FORGOT TAX)"
+        },
+        {
+          "id": 229964,
+          "cents": 8927,
+          "division": "TRANSPORTATION SERVICES",
+          "merchant": "AMAZON.CA PRIME MEMBER",
+          "purpose": "TRANSACTION MISTAKENLY CHARGED BY VENDOR"
+        },
+        {
+          "id": 798763,
+          "cents": 1129,
+          "division": "SENIORS SERVICES & LONG-TERM CARE",
+          "merchant": "AMZN MKTP CA NU3607GO2",
+          "purpose": "AMAZON PRIME MISTAKENLY ADDED, WILL ASK FOR REFUND"
+        },
+        {
+          "id": 630715,
+          "cents": 27616,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3031",
+          "purpose": "ART SUPPLIES AND SNACKS FOR FORGOTTEN LUNCHES"
+        },
+        {
+          "id": 631381,
+          "cents": 769,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS CARLO'S #3925",
+          "purpose": "KOSHER CRACKERS ORANGE PEACH CAMPER FORGOT LUNCH"
+        },
+        {
+          "id": 595512,
+          "cents": 1580,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "241 PIZZA #0085",
+          "purpose": "PIZZA FOR MARCH BREAK CAMP PARTICIPANTS WHO FORGOT LUNCH"
+        },
+        {
+          "id": 517509,
+          "cents": 120682,
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "ABOVEGROUND ENTERPRISE",
+          "purpose": "MISTAKENLY DOUBLE CHARGED US - VENDOR WILL ISSUE REFUND ASAP."
+        },
+        {
+          "id": 411775,
+          "cents": 241078,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "MONARCH MECHANICAL LTD",
+          "purpose": "TRUNION & BEARING ASSY. LABOUR RE: UNIMAC GAS DRYER #1, DRUM STUCK & WON'R ROTATE. REPLACED DAMAGED PARTS & CLEANED"
+        },
+        {
+          "id": 26792,
+          "cents": 400,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TORONTO PARKING AUTHOR",
+          "purpose": "parking- mistakenly charged, voucher issued"
+        },
+        {
+          "id": 445006,
+          "cents": 1250,
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "UBER TRIP HELP.UBER.CO",
+          "purpose": "ACCIDENTALLY CHARGED PERSONAL TRIP TO PCARD, REFUND ISSUED"
+        },
+        {
+          "id": 410944,
+          "cents": 499,
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AMAZON DOWNLOADS",
+          "purpose": "BOOK DOWNLOAD ACCIDENTALLY CHARGED TO PCARD"
+        },
+        {
+          "id": 365420,
+          "cents": 25425,
+          "division": "FIRE SERVICES",
+          "merchant": "CLASSIC TOWING & STORA",
+          "purpose": "TOW CALL R3265 UNIT STUCK"
+        },
+        {
+          "id": 346427,
+          "cents": 944,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS NICK S #1399",
+          "purpose": "FORGOTTEN LUNCH POLICY FOR CAMPS"
+        },
+        {
+          "id": 744052,
+          "cents": 22600,
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "SQ  EVEREST TREE CARE",
+          "purpose": "ARBORIST FOR CAT STUCK IN TREE IN EXTREME COLD"
+        },
+        {
+          "id": 773425,
+          "cents": 6462,
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOLLARAMA #1059",
+          "purpose": "SOAP DISPENSER BINS SHEETS SALT KRAFT DINNER FOR FORGOTTEN LUNCHES"
+        },
+        {
+          "id": 497849,
+          "cents": 23386,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "COSTCO WHOLESALE W1169",
+          "purpose": "ZIPLOC BAGS, FORGOTTEN LUNCH SUPPLIES FOR CAMP"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

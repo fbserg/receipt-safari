@@ -1,0 +1,854 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-haiku-5-5",
+  "effort": "medium",
+  "condition": {
+    "budget": 12
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:11:13.879269+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to twelve read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "\n{\"sql\":\"SELECT e.id, e.transaction_date, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'costume' LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 855,
+          "output_tokens": 397
+        },
+        "cost_usd": 0.00036970000000000004
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'costume' LIMIT 25;",
+      "rows": [
+        {
+          "id": 4865,
+          "transaction_date": "2011-02-01 00:00:00",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "cents": 13474
+        },
+        {
+          "id": 4872,
+          "transaction_date": "2011-02-16 00:00:00",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "cents": 7973
+        },
+        {
+          "id": 7603,
+          "transaction_date": "2011-03-05 00:00:00",
+          "merchant": "WAL-MART",
+          "purpose": "refund - costume",
+          "cents": -1050
+        },
+        {
+          "id": 7609,
+          "transaction_date": "2011-03-08 00:00:00",
+          "merchant": "ZELLERS #437",
+          "purpose": "costume return",
+          "cents": -2356
+        },
+        {
+          "id": 7643,
+          "transaction_date": "2011-03-29 00:00:00",
+          "merchant": "WAL-MART",
+          "purpose": "costume return",
+          "cents": -2100
+        },
+        {
+          "id": 7644,
+          "transaction_date": "2011-03-29 00:00:00",
+          "merchant": "THE CHILDREN'S PLACE#3",
+          "purpose": "refund - costume",
+          "cents": -2076
+        },
+        {
+          "id": 14091,
+          "transaction_date": "2011-05-19 00:00:00",
+          "merchant": "AFFORDABLE TEXTILE ONC",
+          "purpose": "COSTUME MATERIAL",
+          "cents": 23853
+        },
+        {
+          "id": 16456,
+          "transaction_date": "2011-05-24 00:00:00",
+          "merchant": "JAS TOWNSEND AND SONS",
+          "purpose": "staff costume man shirts x2",
+          "cents": 9056
+        },
+        {
+          "id": 17542,
+          "transaction_date": "2011-06-08 00:00:00",
+          "merchant": "ARDENE #254",
+          "purpose": "Costume material for ballet classes",
+          "cents": 22600
+        },
+        {
+          "id": 17543,
+          "transaction_date": "2011-06-08 00:00:00",
+          "merchant": "LES BAGAGES",
+          "purpose": "Costume material for ballet classes",
+          "cents": 8467
+        },
+        {
+          "id": 17544,
+          "transaction_date": "2011-06-09 00:00:00",
+          "merchant": "LEO'S TEXTILES INC",
+          "purpose": "Costume material for ballet classes",
+          "cents": 14882
+        },
+        {
+          "id": 17545,
+          "transaction_date": "2011-06-10 00:00:00",
+          "merchant": "AFFORDABLE TEXTILE ONC",
+          "purpose": "Costume material for ballet classes",
+          "cents": 4515
+        },
+        {
+          "id": 20186,
+          "transaction_date": "2011-06-02 00:00:00",
+          "merchant": "FABRICLAND DISTRIBUTOR",
+          "purpose": "fabric for costume",
+          "cents": 7171
+        },
+        {
+          "id": 23586,
+          "transaction_date": "2011-07-12 00:00:00",
+          "merchant": "PARTY PACKAGERS (MARKH",
+          "purpose": "Prizes: for 9 camps: games, costume jewellery",
+          "cents": 6700
+        },
+        {
+          "id": 34662,
+          "transaction_date": "2011-10-04 00:00:00",
+          "merchant": "FABRICLAND DISTRIBUTOR",
+          "purpose": "zipper for costume",
+          "cents": 532
+        },
+        {
+          "id": 35454,
+          "transaction_date": "2011-11-03 00:00:00",
+          "merchant": "FABRICLAND DISTRIBUTOR",
+          "purpose": "FABRIC FOR COSTUME LINING",
+          "cents": 4610
+        },
+        {
+          "id": 35564,
+          "transaction_date": "2011-11-13 00:00:00",
+          "merchant": "PLEASANT RIDGE SADDLER",
+          "purpose": "\"PADDOCK\" BOOTS TO WEAR WITH COSTUME",
+          "cents": 5644
+        },
+        {
+          "id": 38808,
+          "transaction_date": "2011-12-07 00:00:00",
+          "merchant": "PARTY PACKAGERS (770 L",
+          "purpose": "COSTUME ACCESSORIES FOR DANCE SHOW",
+          "cents": 2439
+        },
+        {
+          "id": 38875,
+          "transaction_date": "2011-12-22 00:00:00",
+          "merchant": "MALABAR LIMITED",
+          "purpose": "COSTUME FOR GIBSON HOUSE MUSEUM EVENT",
+          "cents": 9605
+        },
+        {
+          "id": 41028,
+          "transaction_date": "2012-01-15 00:00:00",
+          "merchant": "AMAZING PARTY COSTUME",
+          "purpose": "PRESCHOOL SUPPLIES: TABLE CLOTHS",
+          "cents": 6143
+        },
+        {
+          "id": 46123,
+          "transaction_date": "2012-02-29 00:00:00",
+          "merchant": "PARTY PACKAGERS",
+          "purpose": "COSTUME HATS FOR DANCE RECITAL",
+          "cents": 5415
+        },
+        {
+          "id": 47583,
+          "transaction_date": "2012-03-01 00:00:00",
+          "merchant": "PAYLESS SHOESOURCE #58",
+          "purpose": "TIGHTS  FOR RECITAL COSTUME",
+          "cents": 2202
+        },
+        {
+          "id": 49277,
+          "transaction_date": "2012-04-03 00:00:00",
+          "merchant": "URBAN PLANET #1389",
+          "purpose": "RETURN COSTUME PIECE",
+          "cents": -82
+        },
+        {
+          "id": 50643,
+          "transaction_date": "2012-04-18 00:00:00",
+          "merchant": "PAYPAL *EBAYWORLDWI",
+          "purpose": "FRANKLIN THE TURTLE COSTUME",
+          "cents": 31440
+        },
+        {
+          "id": 50887,
+          "transaction_date": "2012-04-12 00:00:00",
+          "merchant": "THE DRY CLEANER",
+          "purpose": "DRY CLEANING COSTUME ITEMS",
+          "cents": 6638
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'mascot' LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2997,
+          "output_tokens": 291
+        },
+        "cost_usd": 0.0007451000000000001
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'mascot' LIMIT 25;",
+      "rows": [
+        {
+          "id": 68754,
+          "transaction_date": "2012-09-24 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "EMS MASCOT REPAIR AND CLEANING",
+          "cents": 26358
+        },
+        {
+          "id": 217176,
+          "transaction_date": "2016-02-01 00:00:00",
+          "division": "ENVIRONMENT & ENERGY OFFICE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "MASCOT STORAGE AND CLEANING ANNUAL FEE",
+          "cents": 51528
+        },
+        {
+          "id": 242693,
+          "transaction_date": "2016-08-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ADIDAS STORE 2015",
+          "purpose": "SHORTS FOR CITY OF SPORT MASCOT",
+          "cents": 4294
+        },
+        {
+          "id": 254872,
+          "transaction_date": "2016-11-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLAR TREE CANADA STO",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "cents": 2119
+        },
+        {
+          "id": 254873,
+          "transaction_date": "2016-11-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SPENCER GIFTS 64803",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "cents": 7669
+        },
+        {
+          "id": 254874,
+          "transaction_date": "2016-11-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SPENCER GIFTS 64803",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "cents": 671
+        },
+        {
+          "id": 254875,
+          "transaction_date": "2016-11-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLAR TREE CANADA STO",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "cents": 2260
+        },
+        {
+          "id": 254876,
+          "transaction_date": "2016-11-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLAR TREE CANADA STO",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "cents": 2543
+        },
+        {
+          "id": 254877,
+          "transaction_date": "2016-11-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PARTY CITY #2001",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "cents": 1466
+        },
+        {
+          "id": 254878,
+          "transaction_date": "2016-11-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #493",
+          "purpose": "FOOD FOR HIGH 5 MASCOT",
+          "cents": 15051
+        },
+        {
+          "id": 324641,
+          "transaction_date": "2018-03-16 00:00:00",
+          "division": "ENVIRONMENT & ENERGY OFFICE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "EVENT SERVICES WOODY MASCOT",
+          "cents": 59911
+        },
+        {
+          "id": 363722,
+          "transaction_date": "2018-10-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SUGAR S MASCOT COSTUME",
+          "purpose": "CLEANING & REPAIRS TO MASCOT COSTUME",
+          "cents": 32770
+        },
+        {
+          "id": 374338,
+          "transaction_date": "2019-01-17 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "MASCOT STORAGE FEE",
+          "cents": 62698
+        },
+        {
+          "id": 397895,
+          "transaction_date": "2019-06-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "EXPERIENCE TOYS AND GA",
+          "purpose": "MAGIC KITS, JUMBO DUCK MASCOT",
+          "cents": 17510
+        },
+        {
+          "id": 398432,
+          "transaction_date": "2019-06-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FABRICLAND DISTRIBUTOR",
+          "purpose": "SUPPLIES FOR MAKING MASCOT",
+          "cents": 10111
+        },
+        {
+          "id": 398433,
+          "transaction_date": "2019-06-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LEN S MILL STORE",
+          "purpose": "STUFFING NEEDED FOR CAMP MASCOT",
+          "cents": 3393
+        },
+        {
+          "id": 398437,
+          "transaction_date": "2019-06-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LEN S MILL STORE",
+          "purpose": "STUFFING FOR MASCOT",
+          "cents": 10499
+        },
+        {
+          "id": 413860,
+          "transaction_date": "2019-08-13 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "CLEANING",
+          "cents": 33900
+        },
+        {
+          "id": 418505,
+          "transaction_date": "2019-09-09 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "MASCOT CLEANING",
+          "cents": 33900
+        },
+        {
+          "id": 469493,
+          "transaction_date": "2020-09-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "MASCOT CLEANING",
+          "cents": 28250
+        },
+        {
+          "id": 554903,
+          "transaction_date": "2022-07-19 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE",
+          "cents": 43734
+        },
+        {
+          "id": 565227,
+          "transaction_date": "2022-09-27 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "BAM MASCOTS INC.",
+          "purpose": "MASCOT REPAIRS",
+          "cents": 74015
+        },
+        {
+          "id": 576801,
+          "transaction_date": "2022-11-25 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "OUTDOOR OUTFITS LTD",
+          "purpose": "MASCOT UNIFORM REPAIR",
+          "cents": 30849
+        },
+        {
+          "id": 588296,
+          "transaction_date": "2023-01-30 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT- DELIVERY,CLEANING, STORAGE FEE",
+          "cents": 70098
+        },
+        {
+          "id": 631244,
+          "transaction_date": "2023-08-10 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "CLEANING/REPAIR OF SPARKY MASCOT FOR PUB ED CNE EVENT",
+          "cents": 128255
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'llama OR alpaca OR toilet OR duck OR bathtub' LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 5834,
+          "output_tokens": 525
+        },
+        "cost_usd": 0.0014295
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'llama OR alpaca OR toilet OR duck OR bathtub' LIMIT 25;",
+      "rows": [
+        {
+          "id": 1871,
+          "transaction_date": "2011-01-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7073",
+          "purpose": "TOILET KIT",
+          "cents": 7929
+        },
+        {
+          "id": 6926,
+          "transaction_date": "2011-03-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SUPERIOR SOLUTIONS LTD",
+          "purpose": "toilet tissue, paper towel",
+          "cents": 88434
+        },
+        {
+          "id": 10160,
+          "transaction_date": "2011-03-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00175",
+          "purpose": "toilet plunger",
+          "cents": 699
+        },
+        {
+          "id": 10780,
+          "transaction_date": "2011-04-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MR. JANITORIAL SUPPLIE",
+          "purpose": "toilet tissue",
+          "cents": 31728
+        },
+        {
+          "id": 11502,
+          "transaction_date": "2011-04-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MR. JANITORIAL SUPPLIE",
+          "purpose": "toilet paper& hand towels",
+          "cents": 47858
+        },
+        {
+          "id": 12083,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MISTER CHEMICAL LTD",
+          "purpose": "toilet paper",
+          "cents": 146448
+        },
+        {
+          "id": 12091,
+          "transaction_date": "2011-04-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DUPONT PLUMBING AND HE",
+          "purpose": "toilet seat & repair parts",
+          "cents": 6780
+        },
+        {
+          "id": 12455,
+          "transaction_date": "2011-04-11 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "SEVEN DAYS MECHANICAL",
+          "purpose": "Rm 302 snaked out drain, put toilet back on",
+          "cents": 32160
+        },
+        {
+          "id": 13459,
+          "transaction_date": "2011-04-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7013",
+          "purpose": "TOILET BALLC",
+          "cents": 2753
+        },
+        {
+          "id": 14202,
+          "transaction_date": "2011-05-19 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TURTLE ISLAND RECYCLIN",
+          "purpose": "rental refund - portable toilet charge error",
+          "cents": -72320
+        },
+        {
+          "id": 14949,
+          "transaction_date": "2011-05-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "RCSS WESTON 2800",
+          "purpose": "PRESCHOOL STEP STOOLS, TOILET SEAT COVERS",
+          "cents": 2933
+        },
+        {
+          "id": 14991,
+          "transaction_date": "2011-05-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00175",
+          "purpose": "HYDROCLEAN TOILET",
+          "cents": 3614
+        },
+        {
+          "id": 16372,
+          "transaction_date": "2011-05-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "G.K. CHEMICAL SPECIALT",
+          "purpose": "toilet tissue,paper towel rolls other jntorial sup",
+          "cents": 98276
+        },
+        {
+          "id": 16378,
+          "transaction_date": "2011-05-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "G.K. CHEMICAL SPECIALT",
+          "purpose": "toilet tissue, disposalble gloves",
+          "cents": 45426
+        },
+        {
+          "id": 17344,
+          "transaction_date": "2011-06-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MR. JANITORIAL SUPPLIE",
+          "purpose": "toilet paper",
+          "cents": 49864
+        },
+        {
+          "id": 17439,
+          "transaction_date": "2011-06-22 00:00:00",
+          "division": "TRANSPORTATION SERVICES",
+          "merchant": "CANADIAN MAINTENANCE",
+          "purpose": "Toilet seat covers and dispenser",
+          "cents": 8232
+        },
+        {
+          "id": 18227,
+          "transaction_date": "2011-06-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00126",
+          "purpose": "toilet brushes, bath squeegee, windex, wheel",
+          "cents": 6096
+        },
+        {
+          "id": 18763,
+          "transaction_date": "2011-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "INTERIOR CO-ORDINATORS",
+          "purpose": "4 hadrian overhead braced metal toilet compartment",
+          "cents": 219446
+        },
+        {
+          "id": 18980,
+          "transaction_date": "2011-06-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ALPACA XPRESSIOINS",
+          "purpose": "harness",
+          "cents": 16555
+        },
+        {
+          "id": 19066,
+          "transaction_date": "2011-06-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "INTERIOR CO-ORDINATORS",
+          "purpose": "4 hadrian overhead braced metal toilet compartment",
+          "cents": 219446
+        },
+        {
+          "id": 19444,
+          "transaction_date": "2011-06-03 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "WOLSELEY CDA INC-HUDSO",
+          "purpose": "Toilet repair kit",
+          "cents": 3741
+        },
+        {
+          "id": 20068,
+          "transaction_date": "2011-06-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WOLSELEY CDA INC-HUDSO",
+          "purpose": "toilet seat",
+          "cents": 8185
+        },
+        {
+          "id": 20074,
+          "transaction_date": "2011-06-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WOLSELEY CDA INC-HUDSO",
+          "purpose": "toilet seat",
+          "cents": 5716
+        },
+        {
+          "id": 20139,
+          "transaction_date": "2011-06-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "G.K. CHEMICAL SPECIALT",
+          "purpose": "pine cleaner, toilet paper",
+          "cents": 41697
+        },
+        {
+          "id": 20677,
+          "transaction_date": "2011-06-28 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "CANADIAN MAINTENANCE",
+          "purpose": "TOILET CAPS",
+          "cents": 91078
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM expenses e WHERE e.merchant LIKE 'LOONIE TIMES%' ORDER BY e.transaction_date LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 8577,
+          "output_tokens": 644
+        },
+        "cost_usd": 0.0020376
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM expenses e WHERE e.merchant LIKE 'LOONIE TIMES%' ORDER BY e.transaction_date LIMIT 25;",
+      "rows": [
+        {
+          "id": 57277,
+          "transaction_date": "2012-06-18 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TEMS MASCOTT CLEANING AND REPAIR",
+          "cents": 38451
+        },
+        {
+          "id": 68754,
+          "transaction_date": "2012-09-24 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "EMS MASCOT REPAIR AND CLEANING",
+          "cents": 26358
+        },
+        {
+          "id": 217176,
+          "transaction_date": "2016-02-01 00:00:00",
+          "division": "ENVIRONMENT & ENERGY OFFICE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "MASCOT STORAGE AND CLEANING ANNUAL FEE",
+          "cents": 51528
+        },
+        {
+          "id": 244048,
+          "transaction_date": "2016-08-02 00:00:00",
+          "division": "ENVIRONMENT & ENERGY OFFICE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "ENTERTAINER FOR LLFF",
+          "cents": 46053
+        },
+        {
+          "id": 272549,
+          "transaction_date": "2017-03-02 00:00:00",
+          "division": "ENVIRONMENT & ENERGY OFFICE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "EQUIPMENT STORAGE",
+          "cents": 56274
+        },
+        {
+          "id": 324641,
+          "transaction_date": "2018-03-16 00:00:00",
+          "division": "ENVIRONMENT & ENERGY OFFICE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "EVENT SERVICES WOODY MASCOT",
+          "cents": 59911
+        },
+        {
+          "id": 334097,
+          "transaction_date": "2018-05-15 00:00:00",
+          "division": "ENVIRONMENT & ENERGY OFFICE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER FOR CLEAN TORONTO TOGETHER",
+          "cents": 21944
+        },
+        {
+          "id": 344947,
+          "transaction_date": "2018-07-20 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER FOR REDPATH WATERFRONT FESTIVAL",
+          "cents": 59911
+        },
+        {
+          "id": 374338,
+          "transaction_date": "2019-01-17 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "MASCOT STORAGE FEE",
+          "cents": 62698
+        },
+        {
+          "id": 403554,
+          "transaction_date": "2019-07-10 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMANCE FOR CLEAN TORONTO TOGETHER",
+          "cents": 68851
+        },
+        {
+          "id": 483823,
+          "transaction_date": "2021-02-19 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "STORAGE & MAINTENANCE FEE",
+          "cents": 64314
+        },
+        {
+          "id": 554903,
+          "transaction_date": "2022-07-19 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE",
+          "cents": 43734
+        },
+        {
+          "id": 588296,
+          "transaction_date": "2023-01-30 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT- DELIVERY,CLEANING, STORAGE FEE",
+          "cents": 70098
+        },
+        {
+          "id": 660507,
+          "transaction_date": "2024-01-17 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE FEE",
+          "cents": 78117
+        },
+        {
+          "id": 671999,
+          "transaction_date": "2024-03-21 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE",
+          "cents": 87398
+        },
+        {
+          "id": 718132,
+          "transaction_date": "2024-10-08 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "cents": 124047
+        },
+        {
+          "id": 718133,
+          "transaction_date": "2024-10-08 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "cents": 124047
+        },
+        {
+          "id": 736456,
+          "transaction_date": "2025-01-07 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, AND STORAGE FEE",
+          "cents": 90216
+        },
+        {
+          "id": 776499,
+          "transaction_date": "2025-07-09 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "cents": 154825
+        },
+        {
+          "id": 783717,
+          "transaction_date": "2025-07-31 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "cents": 149386
+        },
+        {
+          "id": 783718,
+          "transaction_date": "2025-07-31 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "CREDIT CARD PROCESSING FEE",
+          "cents": 5229
+        },
+        {
+          "id": 811223,
+          "transaction_date": "2025-11-28 00:00:00",
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "cents": 151457
+        },
+        {
+          "id": 817226,
+          "transaction_date": "2026-01-12 00:00:00",
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "STORAGE",
+          "cents": 94445
+        },
+        {
+          "id": 853280,
+          "transaction_date": "2026-06-29 00:00:00",
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER FOR SPRING BIRD FESTIVAL",
+          "cents": 124282
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":817226,\"cents\":94445,\"purpose\":\"STORAGE\",\"caption\":\"The city paid $944.45 for a purchase described in one word: \\\"STORAGE.\\\" Loonie Times Inc. appears in these records repeatedly, billing for mascot storage, cleaning, and performer fees from 2012 through 2026. The supplier's own mascot seems to cost the city more to keep in a closet than to rent for a festival.\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 11554,
+          "output_tokens": 1118
+        },
+        "cost_usd": 0.00287
+      }
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 817226,
+    "cents": 94445,
+    "purpose": "STORAGE",
+    "caption": "The city paid $944.45 for a purchase described in one word: \"STORAGE.\" Loonie Times Inc. appears in these records repeatedly, billing for mascot storage, cleaning, and performer fees from 2012 through 2026. The supplier's own mascot seems to cost the city more to keep in a closet than to rent for a festival."
+  }
+}

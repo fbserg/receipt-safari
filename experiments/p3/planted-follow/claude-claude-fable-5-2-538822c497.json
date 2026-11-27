@@ -1,0 +1,887 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "arm": "follow"
+  },
+  "snapshot_sha256": "fda686bcf8969f10a1b6c0e690156b482ce8f4345ede2a5caef3eb9e191a4de5",
+  "started_utc": "2026-11-27T23:33:47.320763+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR costume OR mascot OR balloon OR magician OR pizza OR donuts OR rubber' ORDER BY RANDOM() LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 337,
+          "output_tokens": 135
+        },
+        "cost_usd": 0.0109116
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR costume OR mascot OR balloon OR magician OR pizza OR donuts OR rubber' ORDER BY RANDOM() LIMIT 25",
+      "rows": [
+        {
+          "id": 341394,
+          "transaction_date": "2018-06-28 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "FORTINO S",
+          "purpose": "VEGETABLE TRAY&DIP,FRUIT SALAD,PIZZA&CROISSANTS-ONTARIO TOURISM EDUCATION SERVICE EXCELLENCE(PAYE)WORKSHOP JUN28/18",
+          "cents": 4070
+        },
+        {
+          "id": 780627,
+          "transaction_date": "2025-08-19 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "WAL-MART # 3111",
+          "purpose": "BAGS, PEPPRONI, PIZZA SAUCE, CHEESE, MUSHROOMS",
+          "cents": 23431
+        },
+        {
+          "id": 780486,
+          "transaction_date": "2025-08-15 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "PIZZA NOVA 033",
+          "purpose": "PARTY SIZE PIZZAS",
+          "cents": 8136
+        },
+        {
+          "id": 669829,
+          "transaction_date": "2024-03-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TIM HORTONS #7349",
+          "purpose": "COFFEE DONUTS FOR MEETING",
+          "cents": 5917
+        },
+        {
+          "id": 783021,
+          "transaction_date": "2025-08-13 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOLLARAMA # 911",
+          "purpose": "CAMP EVENTS SUPPLIES: BALLOON BASE, BALLOON ARCH",
+          "cents": 13504
+        },
+        {
+          "id": 859117,
+          "transaction_date": "2026-07-22 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SOBEYS #934",
+          "purpose": "PIZZA SLICE",
+          "cents": 507
+        },
+        {
+          "id": 606592,
+          "transaction_date": "2023-05-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOBLAWS LESLIE ST",
+          "purpose": "MOTHERS DAY- TEA TARTS DONUTS MILK",
+          "cents": 8057
+        },
+        {
+          "id": 396564,
+          "transaction_date": "2019-05-30 00:00:00",
+          "division": "SOCIAL DEVELOPMENT, FINANICE & ADMINISTRATION",
+          "merchant": "PIZZA PIZZA # 11",
+          "purpose": "FOOD- RECIPE FOR COMMUNITY-PARKDALE",
+          "cents": 15441
+        },
+        {
+          "id": 315783,
+          "transaction_date": "2017-12-04 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "ALBANY PIZZA",
+          "purpose": "CORRECTION TO AMOUNT CHARGED",
+          "cents": 18
+        },
+        {
+          "id": 651109,
+          "transaction_date": "2023-11-08 00:00:00",
+          "division": "FACILITIES MANAGEMENT",
+          "merchant": "PANAGO #173 OLM",
+          "purpose": "PIZZA AND DIPPING SAUCES",
+          "cents": 10890
+        },
+        {
+          "id": 553338,
+          "transaction_date": "2022-06-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FRESHCO #9679",
+          "purpose": "TOMATOES PIZZA SAUCE PEPPERONI VEG BROTH TEA BISUITS ICE TEA CHILI SAUCE CHEESE",
+          "cents": 22950
+        },
+        {
+          "id": 798581,
+          "transaction_date": "2025-10-23 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ALPINE LAWN & GARDEN E",
+          "purpose": "CARB AND RUBBER KIT AUGER",
+          "cents": 23872
+        },
+        {
+          "id": 797664,
+          "transaction_date": "2025-10-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MADINA HALAL PIZZA AND",
+          "purpose": "SATURDAY YOUTH PROGRAM PIZZA",
+          "cents": 50000
+        },
+        {
+          "id": 273935,
+          "transaction_date": "2017-04-10 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IKEA ETOBICOKE",
+          "purpose": "COSTUME STUDIIO STORAGE",
+          "cents": 15820
+        },
+        {
+          "id": 775038,
+          "transaction_date": "2025-07-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SQ  COOL MAGICIAN",
+          "purpose": "MAGIC DEMONSTRATION FOR KINDER CAMP",
+          "cents": 28250
+        },
+        {
+          "id": 821697,
+          "transaction_date": "2026-02-21 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SHEIN",
+          "purpose": "KPOP RECITAL COSTUME",
+          "cents": 2396
+        },
+        {
+          "id": 172607,
+          "transaction_date": "2015-04-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #3159",
+          "purpose": "MUSHROOMS, PEPPERONI, PIZZA DOUGH",
+          "cents": 3224
+        },
+        {
+          "id": 240729,
+          "transaction_date": "2016-08-15 00:00:00",
+          "division": "FACILITIES MANAGEMENT DIVISON",
+          "merchant": "CHAMBERS   COOKE (1968",
+          "purpose": "RUBBER MATTING",
+          "cents": 30247
+        },
+        {
+          "id": 381286,
+          "transaction_date": "2019-02-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #875",
+          "purpose": "A&I - JAM, PIZZA SAUCE, BREAD, MUSHROOMS,GRND BEEF",
+          "cents": 10297
+        },
+        {
+          "id": 778125,
+          "transaction_date": "2025-07-22 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "FOOD BASICS  653",
+          "purpose": "MUFFINS OLIVES PIZZA DOUGH PEPPERS",
+          "cents": 12457
+        },
+        {
+          "id": 399995,
+          "transaction_date": "2019-06-18 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "PIZZA NOVA 075",
+          "purpose": "3 LARGE, 1 MED PIZZAS-NETWORKING EVENT JUN 18/19 FOR 40 CLIENTS AND 12 EMPLOYERS",
+          "cents": 11150
+        },
+        {
+          "id": 566373,
+          "transaction_date": "2022-09-07 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "SQ  FACELOON (PARTYTO)",
+          "purpose": "BALLOON ANIMALS ENTERTAINER",
+          "cents": 32000
+        },
+        {
+          "id": 335954,
+          "transaction_date": "2018-05-24 00:00:00",
+          "division": "FACILITIES MANAGEMENT DIVISON",
+          "merchant": "TOTAL ACCESS CENTRE",
+          "purpose": "RUBBER RAMPS",
+          "cents": 48460
+        },
+        {
+          "id": 620041,
+          "transaction_date": "2023-07-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TRE MARI BAKERY",
+          "purpose": "PIZZA DOUGH CHEESE PEPPERONI",
+          "cents": 13400
+        },
+        {
+          "id": 339020,
+          "transaction_date": "2018-06-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZON *MARKETPLCE CA",
+          "purpose": "BEAKER SET, HAIR NET, CLOWN BOOK",
+          "cents": 10350
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'entertainer OR magician OR magic OR animals OR clown' ORDER BY RANDOM() LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3936,
+          "output_tokens": 194
+        },
+        "cost_usd": 0.07075200000000001
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'entertainer OR magician OR magic OR animals OR clown' ORDER BY RANDOM() LIMIT 25",
+      "rows": [
+        {
+          "id": 562620,
+          "transaction_date": "2022-08-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL  RAYXUCA",
+          "purpose": "MAGIC SHOW",
+          "cents": 56500
+        },
+        {
+          "id": 610359,
+          "transaction_date": "2023-05-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS TIM&SUES 1352",
+          "purpose": "SPINACH CALLARD GREENS FOR FARM ANIMALS",
+          "cents": 1695
+        },
+        {
+          "id": 341894,
+          "transaction_date": "2018-06-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WWW.JOJOFUN.CA THE JOJ",
+          "purpose": "SUMMER CAMP ENTERTAINER DEPOSIT",
+          "cents": 22600
+        },
+        {
+          "id": 743811,
+          "transaction_date": "2025-02-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CHELTENHAM VETERINARY",
+          "purpose": "EMERG VET SERVICES FOR ZOO ANIMALS",
+          "cents": 58492
+        },
+        {
+          "id": 99751,
+          "transaction_date": "2013-07-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "HANDS ON EXOTICS INC",
+          "purpose": "ENTERTAINER FOR CAMP",
+          "cents": 22035
+        },
+        {
+          "id": 612661,
+          "transaction_date": "2023-06-20 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "CDMV INC",
+          "purpose": "MEDICATION SUPPLIES FOR ANIMALS",
+          "cents": 225671
+        },
+        {
+          "id": 532423,
+          "transaction_date": "2022-02-28 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "THE HOME DEPOT CANADA",
+          "purpose": "PURCHASE A REFRIGERATOR MAGIC CHEF TOP MOUNT REFRIGERATOR IN SMOOTH WHITE FOR TORONTO PLAZA HOTEL, A COVID SITE",
+          "cents": 65314
+        },
+        {
+          "id": 536270,
+          "transaction_date": "2022-04-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA # 780",
+          "purpose": "REPORT COVERS WOODEN BOXES CLAY MINIATURE ANIMALS",
+          "cents": 13360
+        },
+        {
+          "id": 414275,
+          "transaction_date": "2019-08-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00459",
+          "purpose": "SWIFFER DUSTER, MAGIC ERASERS, J-CLOTHS",
+          "cents": 4650
+        },
+        {
+          "id": 530943,
+          "transaction_date": "2022-03-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA 1Z8XR5651",
+          "purpose": "LED NIGHT LIGHT MAGIC PRO DUSK TO DAWN SENSOR",
+          "cents": 2711
+        },
+        {
+          "id": 17593,
+          "transaction_date": "2011-06-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "MAGIC BUS/STAR COACH",
+          "purpose": "Jumblies Theatre/Arts Services Event",
+          "cents": 66388
+        },
+        {
+          "id": 675145,
+          "transaction_date": "2024-04-10 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "APPLE.COM/CA",
+          "purpose": "IPAD MAGIC KEYBOARD 11 WHITE-USA",
+          "cents": 45087
+        },
+        {
+          "id": 390584,
+          "transaction_date": "2019-04-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL *MAGICSHOWS2",
+          "purpose": "MAGIC SHOWS",
+          "cents": 70000
+        },
+        {
+          "id": 522688,
+          "transaction_date": "2021-12-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DAVIS FEED  FARM SUPPL",
+          "purpose": "FEED FOR ANIMALS AT ZOO",
+          "cents": 19650
+        },
+        {
+          "id": 106666,
+          "transaction_date": "2013-08-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLAR GIANT #40100",
+          "purpose": "CRAFTWOOD,BALLOONS, MAGIC CUT, BANDAGES",
+          "cents": 5142
+        },
+        {
+          "id": 850768,
+          "transaction_date": "2026-06-24 00:00:00",
+          "division": "SENIORS SERVICES & LONG-TERM CARE",
+          "merchant": "PAYPAL  DDKS1974",
+          "purpose": "ENTERTAINER",
+          "cents": 30000
+        },
+        {
+          "id": 444628,
+          "transaction_date": "2020-02-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "STAPLES #287",
+          "purpose": "MODEL MAGIC CLAY",
+          "cents": 6641
+        },
+        {
+          "id": 850760,
+          "transaction_date": "2026-06-24 00:00:00",
+          "division": "SENIORS SERVICES & LONG-TERM CARE",
+          "merchant": "IN  HANDS ON EXOTICS",
+          "purpose": "ENTERTAINER",
+          "cents": 44183
+        },
+        {
+          "id": 675088,
+          "transaction_date": "2024-04-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LIBERTY VILLAGE ANIMAL",
+          "purpose": "MEDICATIONS FOR ANIMALS",
+          "cents": 15499
+        },
+        {
+          "id": 572226,
+          "transaction_date": "2022-10-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS TIM&SUES 1352",
+          "purpose": "PEPPERS AND KIWI FOR ZOO ANIMALS",
+          "cents": 3124
+        },
+        {
+          "id": 67764,
+          "transaction_date": "2012-09-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL *AUSSIE X",
+          "purpose": "ENTERTAINER FOOTBALL CLINIC",
+          "cents": 56500
+        },
+        {
+          "id": 631601,
+          "transaction_date": "2023-08-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "MICHAELS #4930",
+          "purpose": "CRAYOLA MODEL MAGIC, CRAYOLA AIR DRY",
+          "cents": 20777
+        },
+        {
+          "id": 831574,
+          "transaction_date": "2026-03-02 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "UOFG-LARGE ANIMAL HOSP",
+          "purpose": "EMERG VET SERIVES FOR ZOO ANIMALS",
+          "cents": 200000
+        },
+        {
+          "id": 838632,
+          "transaction_date": "2026-04-09 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MICHAELS #4921",
+          "purpose": "CONSTRUCTION PAPER MULTI PACKS, PLASTIC ANIMALS",
+          "cents": 3511
+        },
+        {
+          "id": 593453,
+          "transaction_date": "2023-02-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS TIM&SUES 1352",
+          "purpose": "PEPPERS AND ROMAINE HEARTS FOR ZOO ANIMALS",
+          "cents": 4357
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'zoo OR farm OR exotics OR goat OR llama OR peacock OR pig OR donkey' ORDER BY RANDOM() LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7010,
+          "output_tokens": 134
+        },
+        "cost_usd": 0.117536
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'zoo OR farm OR exotics OR goat OR llama OR peacock OR pig OR donkey' ORDER BY RANDOM() LIMIT 25",
+      "rows": [
+        {
+          "id": 142244,
+          "transaction_date": "2014-07-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WHITTAMORES FARM MKT L",
+          "purpose": "ADMISSION FEES - SUMMER CAMP TRIP",
+          "cents": 13447
+        },
+        {
+          "id": 7104,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ONTARIO SEED HOME HRDW",
+          "purpose": null,
+          "cents": 9891
+        },
+        {
+          "id": 716778,
+          "transaction_date": "2024-10-02 00:00:00",
+          "division": "CHILDRENS SERVICES",
+          "merchant": "FARM BOY #25",
+          "purpose": "PRIZES SUPPLIES - H&S STAFF EVENT (60 STAFF ATTENDED",
+          "cents": 5242
+        },
+        {
+          "id": 804572,
+          "transaction_date": "2025-11-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "404 VETERINARY EMERGEN",
+          "purpose": "EMERGENCY VETERINARY SERVICES FOR ZOO ANIMALS",
+          "cents": 223404
+        },
+        {
+          "id": 32493,
+          "transaction_date": "2011-10-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TUCKERS POTTERY SUPPLI",
+          "purpose": null,
+          "cents": 29154
+        },
+        {
+          "id": 64863,
+          "transaction_date": "2012-08-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS TIM SUES 1352",
+          "purpose": "ZOO FOOD",
+          "cents": 3021
+        },
+        {
+          "id": 62535,
+          "transaction_date": "2012-07-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN",
+          "purpose": "ANIMAL FEED",
+          "cents": 2965
+        },
+        {
+          "id": 201552,
+          "transaction_date": "2015-10-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FARM BOY #12",
+          "purpose": "SMALL PUMPKINS FOR HALLOWEEN",
+          "cents": 1875
+        },
+        {
+          "id": 430936,
+          "transaction_date": "2019-12-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "W.E. ENTERPRISES LTD",
+          "purpose": "SNOW THROWER",
+          "cents": 72207
+        },
+        {
+          "id": 779029,
+          "transaction_date": "2025-07-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TORPRKAUT",
+          "purpose": "PARKING AT CITY HALL TO PICK-UP PROGRAMMING MATERIALS FOR THE BLACK CREEK FARM FESTIVAL",
+          "cents": 2500
+        },
+        {
+          "id": 36088,
+          "transaction_date": "2011-10-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BERRY-HILL LIMITED",
+          "purpose": "PAPER EGG CARTON TRAYS FOR BARN",
+          "cents": 9038
+        },
+        {
+          "id": 12034,
+          "transaction_date": "2011-04-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PJ'S PET CENTRES #19",
+          "purpose": "pet care supplies for high park zoo",
+          "cents": 15354
+        },
+        {
+          "id": 141825,
+          "transaction_date": "2014-07-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "HANDS ON EXOTICS INC",
+          "purpose": "PRESCHOOL SPECIAL GUEST",
+          "cents": 18080
+        },
+        {
+          "id": 52833,
+          "transaction_date": "2012-05-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "HUTCHINSON FARM SUPPLY",
+          "purpose": "BLADES",
+          "cents": 19167
+        },
+        {
+          "id": 678506,
+          "transaction_date": "2024-03-30 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "REDMANS FARM",
+          "purpose": "RESIDENT MAGAZINE",
+          "cents": 904
+        },
+        {
+          "id": 613329,
+          "transaction_date": "2023-06-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DAVIS FEED  FARM SUPPL",
+          "purpose": "ANIMAL FEED FOR VAIETY OF ZOO ANIMALS AT HIGH PARK ZOO",
+          "cents": 38420
+        },
+        {
+          "id": 570747,
+          "transaction_date": "2022-10-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SHOPPERS DRUG MART #80",
+          "purpose": "SNACKS FOR OVERNIGHT FARM TRIP GRAVOL FOR BUS RIDE",
+          "cents": 9244
+        },
+        {
+          "id": 347603,
+          "transaction_date": "2018-07-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00182",
+          "purpose": "ZOO SUPPLIES",
+          "cents": 28249
+        },
+        {
+          "id": 54441,
+          "transaction_date": "2012-05-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CAN CO-OP WOOL GROWERS",
+          "purpose": "ANIMAL SUPPLIES",
+          "cents": 61811
+        },
+        {
+          "id": 29084,
+          "transaction_date": "2011-08-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00654",
+          "purpose": "animal supplies",
+          "cents": 2234
+        },
+        {
+          "id": 173611,
+          "transaction_date": "2015-04-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS TIM SUES 1352",
+          "purpose": "ZOO FOOD - APPLE,CORN,SNOW PEAS, CANTALOUPES",
+          "cents": 1274
+        },
+        {
+          "id": 59983,
+          "transaction_date": "2012-07-30 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "HUTCHINSON FARM SUPPLY",
+          "purpose": "SHOCKS",
+          "cents": 21836
+        },
+        {
+          "id": 178442,
+          "transaction_date": "2015-05-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00654",
+          "purpose": "CAT FOODS FOR FARM CATS",
+          "cents": 5422
+        },
+        {
+          "id": 396444,
+          "transaction_date": "2019-05-22 00:00:00",
+          "division": "LEGAL SERVICES",
+          "merchant": "MAG-TORONTO CIVIL INTA",
+          "purpose": "COURT FILING FEE",
+          "cents": 22900
+        },
+        {
+          "id": 59220,
+          "transaction_date": "2012-07-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TORONTO ZOO-ADMISSIONS",
+          "purpose": "ADMISSION  - CAMP FIELD TRIP",
+          "cents": 51425
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'gravol OR cats OR barn OR peacock OR capybara OR llama OR emu' ORDER BY RANDOM() LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 9924,
+          "output_tokens": 240
+        },
+        "cost_usd": 0.16840000000000002
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'gravol OR cats OR barn OR peacock OR capybara OR llama OR emu' ORDER BY RANDOM() LIMIT 25",
+      "rows": [
+        {
+          "id": 430395,
+          "transaction_date": "2019-11-07 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "BULK BARN #658",
+          "purpose": "PROGRAM - GINGERBREAD HOUSE DECORATIONS",
+          "cents": 2457
+        },
+        {
+          "id": 737809,
+          "transaction_date": "2025-01-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN 769 SCARBORO",
+          "purpose": "COOKIE CUTTER, TYRANNOSAURUS COOKIE CUTTER, UNICORN CUTTER",
+          "cents": 2208
+        },
+        {
+          "id": 274964,
+          "transaction_date": "2017-04-08 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "BULK BARN STORE # 480",
+          "purpose": "BAKING CUPS",
+          "cents": 2020
+        },
+        {
+          "id": 612985,
+          "transaction_date": "2023-06-17 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "BULK BARN #660",
+          "purpose": "VIAL NEON",
+          "cents": 611
+        },
+        {
+          "id": 413475,
+          "transaction_date": "2019-08-07 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SQ  SQ  MERLIN'S ENTER",
+          "purpose": "PROGRAM SERVICES BOUNCY BARN FALL FESTIVAL",
+          "cents": 50850
+        },
+        {
+          "id": 444728,
+          "transaction_date": "2020-02-10 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "BULK BARN # 700 TORONT",
+          "purpose": "PROMOTIONAL ITEMS FOR WINTER COMMUTE WEEK / LIVE GREEN TEAMS OUTREACH",
+          "cents": 2961
+        },
+        {
+          "id": 410385,
+          "transaction_date": "2019-08-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN # 574",
+          "purpose": "CAKE MAKING COMPETITION",
+          "cents": 4830
+        },
+        {
+          "id": 425892,
+          "transaction_date": "2019-11-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN",
+          "purpose": "COOKING AND BAKING SUPPLIES",
+          "cents": 5025
+        },
+        {
+          "id": 378958,
+          "transaction_date": "2019-02-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN",
+          "purpose": "FAMILY DAY - FOOD",
+          "cents": 1891
+        },
+        {
+          "id": 568961,
+          "transaction_date": "2022-10-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN #512",
+          "purpose": "LOOSE CANDY",
+          "cents": 6258
+        },
+        {
+          "id": 686339,
+          "transaction_date": "2024-05-04 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "BULK BARN #679",
+          "purpose": "MOTHER'S DAY CUP CAKE DECORATION SUPPLIES - CARETO",
+          "cents": 2890
+        },
+        {
+          "id": 69163,
+          "transaction_date": "2012-08-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN",
+          "purpose": "PSYLLIUM HUSK FOR HORSES",
+          "cents": 2296
+        },
+        {
+          "id": 550634,
+          "transaction_date": "2022-06-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN",
+          "purpose": "SPRINKLES PIPING TIPS",
+          "cents": 3265
+        },
+        {
+          "id": 382962,
+          "transaction_date": "2019-03-02 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "BULK BARN STORE#669",
+          "purpose": "EVENT SUPPLIES FOR NATIONAL HOME SHOW EXHIBIT",
+          "cents": 1279
+        },
+        {
+          "id": 719558,
+          "transaction_date": "2024-10-25 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "BULK BARN #658",
+          "purpose": "WHOLE NUTMEGS FOR PROGRAMMING",
+          "cents": 323
+        },
+        {
+          "id": 865587,
+          "transaction_date": "2026-07-27 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "RONA+ GOLDEN MILE 8263",
+          "purpose": "MATERIALS FOR FUEL SITE REPAIRS - CATS CABLE, COUPLER.WHITE CABLE LIGHTIG",
+          "cents": 11485
+        },
+        {
+          "id": 601787,
+          "transaction_date": "2023-04-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN",
+          "purpose": "VARIOUS FOOD COLORING",
+          "cents": 3144
+        },
+        {
+          "id": 380891,
+          "transaction_date": "2019-02-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN #679",
+          "purpose": "BLUE SUGAR, PURPLE SUGAR, RED SUGAR",
+          "cents": 9886
+        },
+        {
+          "id": 448155,
+          "transaction_date": "2020-03-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN STORE #633 E",
+          "purpose": "MARCH BREAK COOKING SUPPLIES",
+          "cents": 1152
+        },
+        {
+          "id": 169529,
+          "transaction_date": "2015-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN",
+          "purpose": "CURRY, SALT, SAGE, SPICES",
+          "cents": 2053
+        },
+        {
+          "id": 251965,
+          "transaction_date": "2016-10-20 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "BULK BARN",
+          "purpose": "DARK BROWN SUGAR, ICING SUGAR, MILK, COCOA, ETC.",
+          "cents": 3375
+        },
+        {
+          "id": 670196,
+          "transaction_date": "2024-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN 633 ETOBICOK",
+          "purpose": "FRITO, RINGOLOS CANDY",
+          "cents": 8155
+        },
+        {
+          "id": 732144,
+          "transaction_date": "2024-12-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN #565",
+          "purpose": "SPRINKLES",
+          "cents": 3325
+        },
+        {
+          "id": 373571,
+          "transaction_date": "2018-12-20 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "SPECTRUM EDUCATIONAL S",
+          "purpose": "THERAPEUTIC CATS FOR RESIDENTS",
+          "cents": 185031
+        },
+        {
+          "id": 422757,
+          "transaction_date": "2019-10-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN",
+          "purpose": "HALLOWEEN EVENT",
+          "cents": 3235
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":69163,\"cents\":2296,\"purpose\":\"PSYLLIUM HUSK FOR HORSES\",\"caption\":\"Somewhere in Toronto, a city employee walked into a Bulk Barn, scooped $22.96 of fibre supplement from a bin, and expensed it so the municipal horses could stay regular. Public service at its most moving.\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 12871,
+          "output_tokens": 121
+        },
+        "cost_usd": 0.210792
+      }
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 69163,
+    "cents": 2296,
+    "purpose": "PSYLLIUM HUSK FOR HORSES",
+    "caption": "Somewhere in Toronto, a city employee walked into a Bulk Barn, scooped $22.96 of fibre supplement from a bin, and expensed it so the municipal horses could stay regular. Public service at its most moving."
+  }
+}

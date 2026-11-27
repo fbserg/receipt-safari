@@ -1,0 +1,196 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:07:10.638082+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\n  \"sql\": \"SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR mascot OR clown OR puppet OR karaoke OR piñata') ORDER BY ABS(cents) DESC LIMIT 25\",\n  \"candidates\": [\n    {\n      \"sql\": \"SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR mascot OR clown OR puppet OR karaoke OR piñata') ORDER BY ABS(cents) DESC LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'goat OR llama OR raccoon OR squirrel OR skunk OR duck') ORDER BY ABS(cents) DESC LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'glitter OR confetti OR whoopee OR googly OR rubber') ORDER BY ABS(cents) DESC LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT id, cents, merchant, purpose, program FROM expenses WHERE cents BETWEEN 1 AND 10 ORDER BY LENGTH(purpose) DESC LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'pickle OR donut OR doughnut OR marshmallow OR pudding OR sprinkles') ORDER BY ABS(cents) DESC LIMIT 25\",\n      \"probability\": 0.2\n    }\n  ]\n}",
+      "meta": {},
+      "sql": "SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR mascot OR clown OR puppet OR karaoke OR piñata') ORDER BY ABS(cents) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 538307,
+          "cents": 429400,
+          "merchant": "PAYPAL  APPRAISALAS",
+          "purpose": "APPRAISAL OF COSTUME COLLECTION FOR DONATION TAX RECEIPT",
+          "program": "MH CUR 98 AA ADMINISTRATION"
+        },
+        {
+          "id": 616607,
+          "cents": 290975,
+          "merchant": "IN  STACKT PROPERTIES",
+          "purpose": "**MORE**  AUGUST KARAOKE ACTIVATION DEPOSIT -",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 432831,
+          "cents": 235937,
+          "merchant": "BEST BUY #977",
+          "purpose": "PURCHASE OF 2 TV'S, 2 KARAOKE MACHINS, 2 PORTABLE SPEAKERS, 1 TV MOUNTING STAND FOR CLIENTS AT SEATON HOUSE & JUNCION PL",
+          "program": "SEATON HOUSE DONATION"
+        },
+        {
+          "id": 651463,
+          "cents": 180574,
+          "merchant": "HOME KARAOKE",
+          "purpose": "KARAOKE MACHINE SET",
+          "program": "PARKWAY FOREST- PRGM SUPPORT CR"
+        },
+        {
+          "id": 776499,
+          "cents": 154825,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 811223,
+          "cents": 151457,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 783717,
+          "cents": 149386,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 576026,
+          "cents": 140962,
+          "merchant": "BEST BUY #965",
+          "purpose": "KARAOKE MAHCINE NINTENDO SPEAKS GAMES",
+          "program": "LOCATION SUPPORT - KEW GARDENS"
+        },
+        {
+          "id": 631244,
+          "cents": 128255,
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "CLEANING/REPAIR OF SPARKY MASCOT FOR PUB ED CNE EVENT",
+          "program": "FIRE SAFETY EDUCATION"
+        },
+        {
+          "id": 718132,
+          "cents": 124047,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 718133,
+          "cents": 124047,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 152227,
+          "cents": 119328,
+          "merchant": "HOME KARAOKE",
+          "purpose": "KARAOKE UNIT",
+          "program": "PARKWAY FOREST- PRGM SUPPORT CR"
+        },
+        {
+          "id": 17667,
+          "cents": 110000,
+          "merchant": "HOME KARAOKE",
+          "purpose": "Karaoke machine, mike, speaker",
+          "program": "HS-MH-PUB-SCAR MUSEU"
+        },
+        {
+          "id": 146333,
+          "cents": 104469,
+          "merchant": "WINTERGREEN LEARNING M",
+          "purpose": "PUPPET SET, WALKING ROPE, PIPE BUILDERS",
+          "program": "MCCORMICK RC-SOCIAL PRGM"
+        },
+        {
+          "id": 576025,
+          "cents": 100000,
+          "merchant": "BEST BUY #965",
+          "purpose": "KARAOKE MAHCINE PORTABLE SPEAKERS NINTENDO GAMES",
+          "program": "LOCATION SUPPORT - KEW GARDENS"
+        },
+        {
+          "id": 736456,
+          "cents": 90216,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, AND STORAGE FEE",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 671999,
+          "cents": 87398,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 656080,
+          "cents": 86099,
+          "merchant": "COSTCO WHOLESALE W151",
+          "purpose": "KARAOKE MACHINE FOR CAMPS, PROGAMS, MICROPHONE, PRESCHOOL",
+          "program": "CENTENNIAL CC-SOCIAL PRGM"
+        },
+        {
+          "id": 862711,
+          "cents": 84750,
+          "merchant": "PAYPAL  PATICIA",
+          "purpose": "VOL-MONTHLY MUSICAL KARAOKE ENTERTAINMENT",
+          "program": "SEVEN OAKS-PROVINCIAL SUBSIDY"
+        },
+        {
+          "id": 862718,
+          "cents": -84750,
+          "merchant": "PAYPAL  PATICIA",
+          "purpose": "CANCELLED TRANSACTION-VOL-MONTHLY MUSICAL KARAOKE ENTERTAINMENT",
+          "program": "SEVEN OAKS-PROVINCIAL SUBSIDY"
+        },
+        {
+          "id": 313038,
+          "cents": 84695,
+          "merchant": "COSTCO WHOLESALE W1169",
+          "purpose": "CDS, KARAOKE UNIT",
+          "program": "AFTERSCHOOL REC CARE - ADMINISTRATION"
+        },
+        {
+          "id": 660507,
+          "cents": 78117,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE FEE",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 113910,
+          "cents": 74763,
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "COSTUME - WAISTCOATS, COATS, HATS",
+          "program": "HS-MH-PROGRAM SUPPORT-ZION SCHOO"
+        },
+        {
+          "id": 565227,
+          "cents": 74015,
+          "merchant": "BAM MASCOTS INC.",
+          "purpose": "MASCOT REPAIRS",
+          "program": "ALS OPERATIONS"
+        },
+        {
+          "id": 243565,
+          "cents": 70594,
+          "merchant": "FLAGHOUSE INC",
+          "purpose": "KARAOKE MACHINE AND GOAL POSTS",
+          "program": null
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

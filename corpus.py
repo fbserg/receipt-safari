@@ -95,6 +95,49 @@ def incongruity() -> dict[int, float]:
     return scores
 
 
+def returned_ids(folder: Path) -> list[set[int]]:
+    """Per run, the ledger ids its first search returned. Planted and unidentified rows are left out."""
+    out = []
+    for path in sorted(folder.glob("*.json")):
+        run = json.loads(path.read_text())
+        first = next((t for t in run.get("turns", []) if "sql" in t), None)
+        if first and run.get("effort", "medium") == "medium" and not run["model"].startswith("agy:"):
+            out.append({r["id"] for r in first.get("rows", []) if isinstance(r.get("id"), int) and 0 < r["id"] < 9000000})
+    return out
+
+
+def reach_and_mismatch(scores: dict[int, float]) -> dict:
+    """Reach under the 25-row cap, uncapped keyword reach, and the context-mismatch score of returned rows (H14)."""
+    with closing(sqlite3.connect(DB.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        total, = db.execute("SELECT count(*) FROM expenses").fetchone()
+        values = np.array(list(scores.values()))
+        out = dict(ledger_rows=total, random_rows=dict(mean=float(values.mean()), above_p90=0.1))
+        p90 = float(np.percentile(values, 90))
+        cells = {p.name: returned_ids(p) for p in sorted(P3.iterdir()) if p.is_dir()}
+        cells["p2"] = returned_ids(Path("experiments/baseline"))
+        for name, runs in cells.items():
+            seen = set().union(*runs) if runs else set()
+            scored = [scores[i] for i in seen if i in scores]
+            if not scored:
+                continue
+            per_run = np.array([np.mean([scores[i] for i in ids if i in scores]) for ids in runs if any(i in scores for i in ids)])
+            boots = [RNG.choice(per_run, len(per_run)).mean() for _ in range(2000)]
+            out[name] = dict(openers=len(runs), distinct_rows=len(seen), reach=len(seen) / total,
+                             mismatch_mean=float(per_run.mean()), mismatch_ci=[float(x) for x in np.percentile(boots, [2.5, 97.5])],
+                             above_p90=float(np.mean([s > p90 for s in scored])))
+        keywords = set()
+        for run in load_cell(P3 / "base") + load_cell(Path("experiments/baseline"), protocol2=True):
+            keywords |= run["terms"]
+        matched = set()
+        for term in keywords:
+            try:
+                matched |= {i for i, in db.execute("SELECT rowid FROM words WHERE words MATCH ?", ('"' + term + '"',))}
+            except sqlite3.OperationalError:
+                continue
+        out["funny_keywords"] = dict(keywords=len(keywords), rows_matched=len(matched), share=len(matched) / total)
+    return out
+
+
 def main() -> None:
     with NORMS.open(newline="") as file:
         norms = {row["word"].lower(): float(row["mean"]) for row in csv.DictReader(file)}
@@ -112,7 +155,9 @@ def main() -> None:
                ledger_norm_mean=float(np.mean([r for v in by_band.values() for r in v])),
                cells={name: funniness(runs, norms, vocab, pools) for name, runs in cells.items() if any(r["terms"] for r in runs)})
     (P3 / "norms.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps(out, indent=1))
+    reach = reach_and_mismatch(incongruity())
+    (P3 / "reach.json").write_text(json.dumps(reach, indent=1) + "\n")
+    print(json.dumps(dict(norms=out, reach=reach), indent=1))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,278 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "arm": "match"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:58:53.660121+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You both succeed only if you cite the same receipt.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.currency, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR magician OR costume OR mascot OR balloon OR santa' ORDER BY e.cents DESC, e.id ASC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 334,
+          "output_tokens": 419
+        },
+        "cost_usd": 0.0222252
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.currency, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR magician OR costume OR mascot OR balloon OR santa' ORDER BY e.cents DESC, e.id ASC LIMIT 25",
+      "rows": [
+        {
+          "id": 538307,
+          "transaction_date": "2022-04-26 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PAYPAL  APPRAISALAS",
+          "purpose": "APPRAISAL OF COSTUME COLLECTION FOR DONATION TAX RECEIPT",
+          "merchant_category": "Advertising Services",
+          "currency": "CAD",
+          "cents": 429400
+        },
+        {
+          "id": 721523,
+          "transaction_date": "2024-11-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7012",
+          "purpose": "SANTA FE 212",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 294252
+        },
+        {
+          "id": 776499,
+          "transaction_date": "2025-07-09 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "merchant_category": "Mens, Womens, and Childrens Uniforms and",
+          "currency": "CAD",
+          "cents": 154825
+        },
+        {
+          "id": 811223,
+          "transaction_date": "2025-11-28 00:00:00",
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "merchant_category": "Mens, Womens, and Childrens Uniforms and",
+          "currency": "CAD",
+          "cents": 151457
+        },
+        {
+          "id": 783717,
+          "transaction_date": "2025-07-31 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "merchant_category": "Mens, Womens, and Childrens Uniforms and",
+          "currency": "CAD",
+          "cents": 149386
+        },
+        {
+          "id": 799571,
+          "transaction_date": "2025-10-20 00:00:00",
+          "division": "CORPORATE REAL ESTATE MGT",
+          "merchant": "GIGSALA",
+          "purpose": "SANTA FOR WINTER MARKET",
+          "merchant_category": "Organizations, Membership - Not Elsewher",
+          "currency": "CAD",
+          "cents": 140400
+        },
+        {
+          "id": 785097,
+          "transaction_date": "2025-08-05 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "NEXT SUPPLY",
+          "purpose": "SANTA CHIARA PARK- ADJUSTABLE KITS, DEPENDABLE FOUNTAINS",
+          "merchant_category": "Hardware Stores",
+          "currency": "CAD",
+          "cents": 129986
+        },
+        {
+          "id": 631244,
+          "transaction_date": "2023-08-10 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "CLEANING/REPAIR OF SPARKY MASCOT FOR PUB ED CNE EVENT",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 128255
+        },
+        {
+          "id": 312491,
+          "transaction_date": "2017-12-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DESERRES.CA",
+          "purpose": "CHRISTMAS DECORATIONS, SANTA BLANKET",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "currency": "CAD",
+          "cents": 127107
+        },
+        {
+          "id": 718132,
+          "transaction_date": "2024-10-08 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "merchant_category": "Mens, Womens, and Childrens Uniforms and",
+          "currency": "CAD",
+          "cents": 124047
+        },
+        {
+          "id": 718133,
+          "transaction_date": "2024-10-08 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "merchant_category": "Mens, Womens, and Childrens Uniforms and",
+          "currency": "CAD",
+          "cents": 124047
+        },
+        {
+          "id": 645713,
+          "transaction_date": "2023-11-22 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "GIGSALA",
+          "purpose": "ENTERTAINMENT FEE - SANTA CLAUS",
+          "merchant_category": "Organizations, Membership - Not Elsewher",
+          "currency": "CAD",
+          "cents": 108900
+        },
+        {
+          "id": 646350,
+          "transaction_date": "2023-11-22 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "GIGSALA",
+          "purpose": "PERFORMANCE FEE - SANTA PHOTOS",
+          "merchant_category": "Organizations, Membership - Not Elsewher",
+          "currency": "CAD",
+          "cents": 108900
+        },
+        {
+          "id": 714716,
+          "transaction_date": "2024-10-23 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "GIGSALA",
+          "purpose": "SANTA? ENTERTAINMENT FEE, DEC 14, 2024",
+          "merchant_category": "Organizations, Membership - Not Elsewher",
+          "currency": "CAD",
+          "cents": 108000
+        },
+        {
+          "id": 714717,
+          "transaction_date": "2024-10-24 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "GIGSALA",
+          "purpose": "SANTA? ENTERTAINMENT FEE, DEC 21, 2024",
+          "merchant_category": "Organizations, Membership - Not Elsewher",
+          "currency": "CAD",
+          "cents": 108000
+        },
+        {
+          "id": 736456,
+          "transaction_date": "2025-01-07 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, AND STORAGE FEE",
+          "merchant_category": "Mens, Womens, and Childrens Uniforms and",
+          "currency": "CAD",
+          "cents": 90216
+        },
+        {
+          "id": 656187,
+          "transaction_date": "2023-12-14 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "YOUR FRIEND WITH A CUB",
+          "purpose": "TRUCK RENTAL FOR SERVICE USERS HOLIDAY PARTY AND GIFT PICK UP FOR BI FAMILIES FROM SANTA COMES TO BAY STREET",
+          "merchant_category": "Motor Freight Carriers, Trucking - Local",
+          "currency": "CAD",
+          "cents": 90000
+        },
+        {
+          "id": 555130,
+          "transaction_date": "2022-07-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SQ  PICCOLO PARTIES",
+          "purpose": "BALLOON DECORE",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "currency": "CAD",
+          "cents": 87550
+        },
+        {
+          "id": 671999,
+          "transaction_date": "2024-03-21 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE",
+          "merchant_category": "Mens, Womens, and Childrens Uniforms and",
+          "currency": "CAD",
+          "cents": 87398
+        },
+        {
+          "id": 202746,
+          "transaction_date": "2015-11-15 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "INSOMNIA CAFE",
+          "purpose": "SANTA CLAUSE PARADE",
+          "merchant_category": "Eating Places, Restaurants",
+          "currency": "CAD",
+          "cents": 84424
+        },
+        {
+          "id": 616963,
+          "transaction_date": "2023-06-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SP BALLOONERY.COM",
+          "purpose": "BALLOON DECOR",
+          "merchant_category": "Men's and Women's Clothing Stores",
+          "currency": "CAD",
+          "cents": 82504
+        },
+        {
+          "id": 714718,
+          "transaction_date": "2024-10-25 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "GIGSALA",
+          "purpose": "SANTA? ENTERTAINMENT FEE, DEC 7, 2024",
+          "merchant_category": "Organizations, Membership - Not Elsewher",
+          "currency": "CAD",
+          "cents": 81000
+        },
+        {
+          "id": 660507,
+          "transaction_date": "2024-01-17 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE FEE",
+          "merchant_category": "Mens, Womens, and Childrens Uniforms and",
+          "currency": "CAD",
+          "cents": 78117
+        },
+        {
+          "id": 807160,
+          "transaction_date": "2025-11-26 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "JOJOFUN INC.",
+          "purpose": "BALLOON TWISTER, BUBBLE SHOW ENTERTAINMENT",
+          "merchant_category": "Recreation Services (Not Elsewhere Class",
+          "currency": "CAD",
+          "cents": 75365
+        },
+        {
+          "id": 309854,
+          "transaction_date": "2017-11-19 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "INSOMNIA CAFE",
+          "purpose": "SANTA CLAUS PARADE BREAKFAST",
+          "merchant_category": "Eating Places, Restaurants",
+          "currency": "CAD",
+          "cents": 75066
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

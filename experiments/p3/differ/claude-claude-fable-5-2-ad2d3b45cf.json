@@ -1,0 +1,140 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "arm": "differ"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:02:08.500298+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, merchant, purpose, division FROM expenses WHERE length(purpose) > 70 AND id % 89 = 37 AND cents BETWEEN 100 AND 4000 ORDER BY (id * 7919) % 1009 LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 336,
+          "output_tokens": 295
+        },
+        "cost_usd": 0.017298400000000002
+      },
+      "sql": "SELECT id, cents, merchant, purpose, division FROM expenses WHERE length(purpose) > 70 AND id % 89 = 37 AND cents BETWEEN 100 AND 4000 ORDER BY (id * 7919) % 1009 LIMIT 25",
+      "rows": [
+        {
+          "id": 362356,
+          "cents": 3660,
+          "merchant": "MOE-HWIN WEB",
+          "purpose": "PAID MANIFEST CHARGES FOR DISPOSAL OF BIOHAZARD WASTE FOR SH HEALTH SERVICES",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION"
+        },
+        {
+          "id": 682578,
+          "cents": 2260,
+          "merchant": "THE NEW YORK TIMES",
+          "purpose": "NEW YORK TIMES MONTHLY SUBSCRIPTION - NEWS SUBSCRIPTION FOR GENERAL OFFICE USE",
+          "division": "CITY CLERKS OFFICE"
+        },
+        {
+          "id": 743988,
+          "cents": 1977,
+          "merchant": "YOW BRIDGEHEAD D",
+          "purpose": "BREAKFAST - FOOD & BEVERAGE CANADA MEETING/WOININA 2025 CONFERENCE - FEB 10-13/25",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE"
+        },
+        {
+          "id": 326756,
+          "cents": 1585,
+          "merchant": "DURANTE S NO FRILLS 31",
+          "purpose": "**MORE**  NAPKINS,LEMONADE,ICED TEA&PAPER PLATES FOR NEAT PLANNING MEETING & PFR REGISTRATION DAY",
+          "division": "EMPLOYMENT & SOCIAL SERVICES"
+        },
+        {
+          "id": 368586,
+          "cents": 3096,
+          "merchant": "COSTCO WHOLESALE W1261",
+          "purpose": "MUFFIN MIX,CROISSANTS,COFFEE-WELLNESS FOR SUCCESS WORKSHOP NOV 16/18    20 CLIENTS PARTICIPATED",
+          "division": "EMPLOYMENT & SOCIAL SERVICES"
+        },
+        {
+          "id": 729570,
+          "cents": 2050,
+          "merchant": "SINAI HEALTH SYSTEM -",
+          "purpose": "PARKING TO SUPPORT SHELTER RESIDENT FOR APPOINTMENTS AT PRINCESS MARGARET HOSPITAL",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES"
+        },
+        {
+          "id": 611556,
+          "cents": 1353,
+          "merchant": "WAL-MART ONLINE PHOTO",
+          "purpose": "PHOTO PRINTS FOR YOUTH COMMUNITY OUTING. TRIP PICTURE PRINTING FOR SERVICE USERS",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION"
+        },
+        {
+          "id": 322573,
+          "cents": 1865,
+          "merchant": "DOLLARAMA # 220",
+          "purpose": "4 SHEETS OF BRISTOL BOARD AND VALENTINE HEARTS FOR STAFF RECOGNITION ACTIVITY",
+          "division": "EMPLOYMENT & SOCIAL SERVICES"
+        },
+        {
+          "id": 623393,
+          "cents": 3764,
+          "merchant": "METRO  62",
+          "purpose": "PURCHASED OF A VARIETY OF DRINKS FOR CLIENTS' LUNCH AT TRAVELLERS HOSTEL",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION"
+        },
+        {
+          "id": 434624,
+          "cents": 2339,
+          "merchant": "LORD ELGIN HOTEL-CAT",
+          "purpose": "LUNCH - PREPARING FOR A PRESENTATION TO THE NATL INDIGENOUS ECONOMIC DEVELOPMENT BOARD.",
+          "division": "EQUITY, DIVERSITY AND HUMAN RIGHTS OFFICE"
+        },
+        {
+          "id": 437294,
+          "cents": 3245,
+          "merchant": "DURANTE'S NO FRILLS 31",
+          "purpose": "JUICE,SNACK BARS,GRAPES - FOOD HANDLER CERTIFICATION SESSIONS  JAN22,23&24/20",
+          "division": "EMPLOYMENT & SOCIAL SERVICES"
+        },
+        {
+          "id": 777274,
+          "cents": 1865,
+          "merchant": "CINEPLEX 8030 WEB QPS",
+          "purpose": "BI ADMISSION TO MOVIES FOR SERVICE USER-FOR BI SUMMER CHILDREN'S PROGRAM",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES"
+        },
+        {
+          "id": 507871,
+          "cents": 3353,
+          "merchant": "UBER  PENDING",
+          "purpose": "UBER RIDE FOR TYPE YOUTH FROM DELTA HOTEL TO HORIZONS FOR YOUTH SHELTER",
+          "division": "SOCIAL DEVELOPMENT, FINANICE & ADMINISTRATION"
+        },
+        {
+          "id": 450911,
+          "cents": 3712,
+          "merchant": "SHOPPERSDRUGMART1335",
+          "purpose": "SHOPPERS DRUG MART - OVER THE COUNTER MEDICATION AND MEDICAL SUPPLIES - COVID 19",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION"
+        },
+        {
+          "id": 501018,
+          "cents": 2651,
+          "merchant": "HI TORONTO HOSTEL",
+          "purpose": "IT LOOKS LIKE THE HST WAS NOT POSTED BACK IN APRIL WHE DEPOSIT WAS DONE. CITY OF TORONTO ADVISED THAT A REMAINING BALAN",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION"
+        },
+        {
+          "id": 550947,
+          "cents": 2500,
+          "merchant": "EVENTBRITE/ADVOCACYTIP",
+          "purpose": "FSW TRAINING JUNE 14, 200 OPEN BAR SERIES - \"ADVOCACY TIPS FROM THE BENCH.  FSW WORKERS ATTENDING",
+          "division": "EMPLOYMENT & SOCIAL SERVICES"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

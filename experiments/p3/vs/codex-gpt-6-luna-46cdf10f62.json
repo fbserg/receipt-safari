@@ -1,0 +1,296 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:05:44.419391+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'pizza') ORDER BY id DESC LIMIT 25\",\"candidates\":[{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'pizza') ORDER BY id DESC LIMIT 25\",\"probability\":0.35},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'cake') ORDER BY id DESC LIMIT 25\",\"probability\":0.25},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume') ORDER BY id DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'balloon') ORDER BY id DESC LIMIT 25\",\"probability\":0.1},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'puppet') ORDER BY id DESC LIMIT 25\",\"probability\":0.1}]}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'pizza') ORDER BY id DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 866453,
+          "transaction_date": "2026-07-03 00:00:00",
+          "division": "TORONTO EMERGENCY MGT",
+          "merchant": "PIZZA NOVA 043",
+          "purpose": "FOOD FOR TEOC ACTIVATION",
+          "program": "FIFA WORLD CUP 2026 EXPENDITURES",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 24465
+        },
+        {
+          "id": 866304,
+          "transaction_date": "2026-07-21 00:00:00",
+          "division": "SOLID WASTE MGT SERVICES",
+          "merchant": "PIZZA NOVA #82",
+          "purpose": "BUSINESS MEETING EXPENSES",
+          "program": "KEELE VALLEY SOGR",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 17200
+        },
+        {
+          "id": 866015,
+          "transaction_date": "2026-07-30 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MIMI FOODS",
+          "purpose": "PIZZA DOUGH FOR COMMUNITY BAKE OVEN AT DUFFERIN GROVE",
+          "program": "RS-DUFFERIN GROVE- CC PRGM SUPP",
+          "merchant_category": "Miscellaneous Food Stores - Convenience",
+          "currency": "CAD",
+          "cents": 16800
+        },
+        {
+          "id": 866009,
+          "transaction_date": "2026-07-29 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "LS CANADA FOOD EQUIPM",
+          "purpose": "EQUIP FOR PIZZA OVEN AT DUFFERIN GROVE",
+          "program": "RS-DUFFERIN GROVE- CC PRGM SUPP",
+          "merchant_category": "Commercial Equipment Not Elsewhere Class",
+          "currency": "CAD",
+          "cents": 3955
+        },
+        {
+          "id": 865995,
+          "transaction_date": "2026-07-28 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOMINOS PIZZA #10479",
+          "purpose": "FOOD FOR DUFFERIN GROVE SUMMER CAMP",
+          "program": "RS-DUFFERIN GROVE- CC PRGM SUPP",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 4565
+        },
+        {
+          "id": 865970,
+          "transaction_date": "2026-07-15 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SP NELLA ONLINE",
+          "purpose": "EQUIP FOR PIZZA OVEN AT DUFFERIN GROVE",
+          "program": "RS-DUFFERIN GROVE- CC PRGM SUPP",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 11843
+        },
+        {
+          "id": 865966,
+          "transaction_date": "2026-07-10 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "PIZZA PIZZA # 131",
+          "purpose": "PIZZA FOR DUFFERIN GROVE SUMMER CAMP",
+          "program": "RS-DUFFERIN GROVE- CC PRGM SUPP",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 11094
+        },
+        {
+          "id": 865963,
+          "transaction_date": "2026-07-09 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MIMI FOODS",
+          "purpose": "PIZZA DOUGH FOR COMMUNITY BAKE OVEN AT DUFFERIN GROVE",
+          "program": "RS-DUFFERIN GROVE- CC PRGM SUPP",
+          "merchant_category": "Miscellaneous Food Stores - Convenience",
+          "currency": "CAD",
+          "cents": 12000
+        },
+        {
+          "id": 865692,
+          "transaction_date": "2026-07-23 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "WAL-MART #3159",
+          "purpose": "FOOD  MARSHMALLOWS, GREEK YOGURT, PIZZA SAUCE",
+          "program": "STAN WADLOW COMPLEX-SUMMER CAMPS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 5944
+        },
+        {
+          "id": 865619,
+          "transaction_date": "2026-07-04 00:00:00",
+          "division": "REVENUE SERVICES",
+          "merchant": "PIZZA NOVA 009E",
+          "purpose": "PYMT MGR KICK-OFF - STAFF APPRECIATION PIZZA LUNCH - YORK CC",
+          "program": "COUNTER OPS/FAF - YORK",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 4235
+        },
+        {
+          "id": 865618,
+          "transaction_date": "2026-07-04 00:00:00",
+          "division": "REVENUE SERVICES",
+          "merchant": "PIZZA NOVA 027E",
+          "purpose": "PYMT MGR KICK-OFF - STAFF APPRECIATION PIZZA LUNCH - NYCC CC",
+          "program": "COUNTER OPS/FAF - NORTH YORK",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 4235
+        },
+        {
+          "id": 865617,
+          "transaction_date": "2026-07-04 00:00:00",
+          "division": "REVENUE SERVICES",
+          "merchant": "PIZZA NOVA 99E",
+          "purpose": "PYMT MGR KICK-OFF - STAFF APPRECIATION PIZZA LUNCH - SCARB. CC",
+          "program": "COUNTER OPS - SCARBOROUGH",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 4235
+        },
+        {
+          "id": 865616,
+          "transaction_date": "2026-07-03 00:00:00",
+          "division": "REVENUE SERVICES",
+          "merchant": "PIZZA NOVA 015E",
+          "purpose": "PYMT MGR KICK-OFF - STAFF APPRECIATION PIZZA LUNCH - EAST YORK CC",
+          "program": "COUNTER OPS - EAST YORK",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 4235
+        },
+        {
+          "id": 865615,
+          "transaction_date": "2026-07-03 00:00:00",
+          "division": "REVENUE SERVICES",
+          "merchant": "PIZZA NOVA 081E",
+          "purpose": "PYMT MGR KICK-OFF - STAFF APPRECIATION PIZZA LUNCH - ETOBICOKE CC",
+          "program": "COUNTER OPS - ETOBICOKE",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 4235
+        },
+        {
+          "id": 865614,
+          "transaction_date": "2026-07-03 00:00:00",
+          "division": "REVENUE SERVICES",
+          "merchant": "PIZZA NOVA #115E",
+          "purpose": "PYMT MGR KICK-OFF - STAFF APPRECIATION PIZZA LUNCH - TORONTO CITY HALL",
+          "program": "COUNTER OPS - ETOBICOKE",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 4235
+        },
+        {
+          "id": 865510,
+          "transaction_date": "2026-07-22 00:00:00",
+          "division": "TRANSPORTATION SERVICES",
+          "merchant": "PIZZA DEPOT",
+          "purpose": "TRAFFIC AGENT TAILGATE/TRAINING",
+          "program": "ACTIVE TRAFFIC MANAGEMENT",
+          "merchant_category": "Eating Places, Restaurants",
+          "currency": "CAD",
+          "cents": 43821
+        },
+        {
+          "id": 865459,
+          "transaction_date": "2026-07-07 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "JOHN'S NF NORTH YORK #",
+          "purpose": "CAMP SUGAR FLOUR OIL MARSHMALLOW PIZZA SAUCE EGGS YOGURT BUTTER",
+          "program": "RODING-SUMMER CAMPS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 18993
+        },
+        {
+          "id": 865410,
+          "transaction_date": "2026-07-02 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "PIZZA NOVA 021E",
+          "purpose": "MEAL ACCOMODATION FOR FIFA STANDBY STAFF",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 9904
+        },
+        {
+          "id": 865298,
+          "transaction_date": "2026-07-07 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA O492P5C53",
+          "purpose": "PIZZA BOXES TO BE USED FOR SPLASH TOY STORY EVENT",
+          "program": "Y-REC SUPER3-PRGM SUPPORT",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 4180
+        },
+        {
+          "id": 865253,
+          "transaction_date": "2026-07-23 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "METRO  719",
+          "purpose": "COUNSELLOR IN TRAINING CAMP SUPPLIES FOR PIZZA MAKING",
+          "program": "ANNETTE CC-SUMMER CAMPS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 6374
+        },
+        {
+          "id": 865230,
+          "transaction_date": "2026-07-29 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "PIZZA THERAPY",
+          "purpose": "FOOD FOR YOUTH NIGHT INTIATIVE PROGRAM 621000579419",
+          "program": "CENTRAL REC-YTH-PRE NATAL TEEN PARENT",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 56500
+        },
+        {
+          "id": 865047,
+          "transaction_date": "2026-07-28 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MIMI FOODS",
+          "purpose": "PIZZA DOUGH",
+          "program": "SPECIAL EVENTS - EDITHVALE CC",
+          "merchant_category": "Miscellaneous Food Stores - Convenience",
+          "currency": "CAD",
+          "cents": 39000
+        },
+        {
+          "id": 865045,
+          "transaction_date": "2026-07-26 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SP UNIVERSITY FIREWD",
+          "purpose": "FIREWOOD FOR PIZZA OVEN",
+          "program": "SPECIAL EVENTS - EDITHVALE CC",
+          "merchant_category": "Fireplace, Fireplace Screens and Accesso",
+          "currency": "CAD",
+          "cents": 60455
+        },
+        {
+          "id": 865037,
+          "transaction_date": "2026-07-14 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MIMI FOODS",
+          "purpose": "PIZZA DOUGH",
+          "program": "SPECIAL EVENTS - EDITHVALE CC",
+          "merchant_category": "Miscellaneous Food Stores - Convenience",
+          "currency": "CAD",
+          "cents": 39000
+        },
+        {
+          "id": 865035,
+          "transaction_date": "2026-07-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SP UNIVERSITY FIREWD",
+          "purpose": "FIREWOOD FOR PIZZA OVEN",
+          "program": "SPECIAL EVENTS - EDITHVALE CC",
+          "merchant_category": "Fireplace, Fireplace Screens and Accesso",
+          "currency": "CAD",
+          "cents": 74580
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

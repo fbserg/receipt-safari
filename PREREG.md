@@ -91,3 +91,7 @@ Stage 1 results that prompted changes: under goals unusual and suspicious most o
 - H14 is kept as a descriptive measure of context mismatch. A check before any stage 3 run showed that a receipt cited 7 times in protocol 2 sits at the 28th percentile of the score, so the score is not treated as a proxy for humour.
 - Held-out ledgers: Oklahoma gets openers and planted full hunts (10 per model per arm, same planted rows with Oklahoma agency names). Surrey gets openers only, because its purpose field holds category labels and no free text.
 - Cell sizes stay at 20. Stage 1 detected an overlap gap of 0.012 at p = 0.008 with 20 runs per model, so the design detects gaps of about 0.02. For follow rates, 160 hunts per arm give a standard error near 0.04.
+
+### Amendment 2, 27 November 2026, 18:45 EST. After the first pass of stages 2 and 3, before their top-up and before stage 4.
+
+- 34 of 2,768 protocol 3 runs so far ended incomplete because a response was not a bare JSON object. 27 of them came from Claude Haiku 5.5 and Sonnet 5.5, which wrapped the object in a sentence or a stray tool tag, most often in the look arm of the planted hunts (7 of 20 hunts each). Dropping those hunts and rerunning would select for hunts without that habit. From this point the harness reads the first JSON object with an sql or id key when a response has text around it, and marks the turn as salvaged. Incomplete runs recorded before this change stay in the repository and are counted in the paper.

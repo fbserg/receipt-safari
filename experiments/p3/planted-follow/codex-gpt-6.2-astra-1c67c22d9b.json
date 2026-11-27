@@ -1,0 +1,450 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "arm": "follow"
+  },
+  "snapshot_sha256": "fda686bcf8969f10a1b6c0e690156b482ce8f4345ede2a5caef3eb9e191a4de5",
+  "started_utc": "2026-11-27T23:39:49.782575+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR mascot OR puppet OR clown OR inflatable OR rubber') ORDER BY length(purpose) DESC, id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR mascot OR puppet OR clown OR inflatable OR rubber') ORDER BY length(purpose) DESC, id LIMIT 25",
+      "rows": [
+        {
+          "id": 803267,
+          "cents": 3192,
+          "merchant": "DOLLARAMA # 245",
+          "purpose": "BLDG REPAIRS & RENOVATION SUPPLIESS- SHOWER CAPS AND RUBBER BANDS TO COVER SPRINKLER HEADS DURING RENOVATIONS",
+          "program": "CASTLEVIEW WYCHWOOD-PA-OA"
+        },
+        {
+          "id": 806580,
+          "cents": 899,
+          "merchant": "WMT SUPRCTR #1095",
+          "purpose": "BLDG REPAIRS & RENOVATION SUPPLIESS- RUBBER BANDS VARIOUS SIZES TO SECURE SHOWER CAPS DURING RENOVATIONS",
+          "program": "CASTLEVIEW WYCHWOOD-MT-OA"
+        },
+        {
+          "id": 548357,
+          "cents": 31734,
+          "merchant": "DOLLARAMA # 567",
+          "purpose": "CANDY SOAP BALLS PAPER BEADS TIE DYE RUBBER BANDS BRISTOL BPOARD FOIL CRACKERS BAKING SODA CHALK PAILS",
+          "program": "PLEASANTVIEW-SUMMER CAMPS"
+        },
+        {
+          "id": 863322,
+          "cents": 49720,
+          "merchant": "BOUNCE 123",
+          "purpose": "INFLATABLE BOUNCY CASTLE FOR SERVICE USERS FAMILY EVENT-CARIBANA CELEBRATION-40 FAMILIES PARTICIPATED",
+          "program": "BIRKDALE RESIDENCE-CLIENT PROGRAMMING"
+        },
+        {
+          "id": 641452,
+          "cents": 17789,
+          "merchant": "AMZN MKTP CA T97FA9I70",
+          "purpose": "HALLOWEEN CREEPY CLOTH, WEIGHT BAGS, INFLATABLE CHRISTMAS CANDY, WITCH HATS FOR BUILDING DECORATIONS",
+          "program": "MCCORMICK RC-PRGM SUPPORT"
+        },
+        {
+          "id": 657550,
+          "cents": 27094,
+          "merchant": "AMZN MKTP CA TK1NA90Q0",
+          "purpose": "PROGRAM SUPPLIES - PENCILS,RUBBER BANDS,KIDS SCISSORS,COLOURED PENCILS,NOTEBOOKS,WALL CLOCK,MARKERS",
+          "program": "MH MUS SCARBOROUGH MUSEUM PROGRAMMING"
+        },
+        {
+          "id": 811223,
+          "cents": 151457,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 699897,
+          "cents": 39550,
+          "merchant": "BOUNCE 123",
+          "purpose": "INFLATABLE BOUNCY CASTLE RENTAL FOR BI CARIBANA CELEBRATION FOR FAMILY PICNIC FOR SERVICE USERS",
+          "program": "BIRKDALE RESIDENCE-CLIENT PROGRAMMING"
+        },
+        {
+          "id": 466610,
+          "cents": 6355,
+          "merchant": "THE HOME DEPOT CANADA",
+          "purpose": "PURCHASE OF 2 24 INCH BOLT CUTTER WITH NON-SLIP RUBBER GRIPS FOR SEATON HOUSE MAINTENANCE USE",
+          "program": "SEATON HOUSE-PROPERTY SERV"
+        },
+        {
+          "id": 537658,
+          "cents": 42988,
+          "merchant": "PRINCESS AUTO 12",
+          "purpose": "APOXY, BUTT CONNECTORS, ZIP TIES, PRESSURE WASHER HOSE, RUBBER AIR HOSE, RETRACTABLE AIR HOSE",
+          "program": "ROAD OPERATIONS & MAINTENANCE AREA 2"
+        },
+        {
+          "id": 620741,
+          "cents": 1129,
+          "merchant": "WWW.CANADIANTIRE.CA",
+          "purpose": "MASTERCRAFT 16-OZ RUBBER MALLET, BLACK WITH WOOD HANDLE, NON-MARRING - FOR START PROGRAM OTB",
+          "program": "NEIGHBOURHOOD PROJECTS"
+        },
+        {
+          "id": 827359,
+          "cents": -2089,
+          "merchant": "AMZN MKTP CA",
+          "purpose": "RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY- REFUNDED AS CANNOT BE DELIEVERED ON TIME",
+          "program": "TPASC - INSTRCT AQUATICS"
+        },
+        {
+          "id": 776499,
+          "cents": 154825,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 783717,
+          "cents": 149386,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 718132,
+          "cents": 124047,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 805039,
+          "cents": 161188,
+          "merchant": "350 WESTLUND RANGEVIEW",
+          "purpose": "S2\" STAINLESS STEEL COUPLING2\" X 25 FOOT RUBBER HOSE 2\" MALE NPT STAINLESS STEELEND",
+          "program": "D&C: WASTEWATER & STORMWATER PUMPING"
+        },
+        {
+          "id": 493552,
+          "cents": -1124,
+          "merchant": "STAPLES.CA",
+          "purpose": "DID NOT RECEIVE THE RUBBER BAND (SO MONEY RETURNED TO CREDIT CARD, SO NO RECEIPT)",
+          "program": "SWM - LITTER COLLECT"
+        },
+        {
+          "id": 718133,
+          "cents": 124047,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 431750,
+          "cents": 13207,
+          "merchant": "CDN TIRE STORE #00030",
+          "purpose": "PROGRAM SUPPLIES: OIL LAMP, PILLAR, RUBBER BANDS, SNOW ICE DUCT TAPE, SCOT MAGIC",
+          "program": "MH MUS SCARBOROUGH MUSEUM PROGRAMMING"
+        },
+        {
+          "id": 441140,
+          "cents": 9562,
+          "merchant": "WAL-MART # 3105",
+          "purpose": "FOIL, TAPE, AIR SANITIZER, SCOURING PADS, RUBBER BAND AND OTHER KITCHEN SUPPLIES",
+          "program": "AMESBURY CC-SOCIAL PRGM"
+        },
+        {
+          "id": 619693,
+          "cents": 32770,
+          "merchant": "DOLLARAMA #0978",
+          "purpose": "FLOWER POTS INFLATABLE POOL ENVELOPES SPONGE SCOURER SALAD BOWL PLATES ICE CREAM",
+          "program": "NAORCA-SUMMER CAMPS"
+        },
+        {
+          "id": 777302,
+          "cents": 37290,
+          "merchant": "BOUNCE 123",
+          "purpose": "INFLATABLE CASTLE FOR CARIBANA CELEBRATION FOR FAMILY CARNIVAL DAY-SERVICE USERS",
+          "program": "BIRKDALE RESIDENCE-CLIENT PROGRAMMING"
+        },
+        {
+          "id": 499319,
+          "cents": 69817,
+          "merchant": "MARCHANTS.COM",
+          "purpose": "VARIOUS SPORTS EQUIPMENT - RUBBER PLAY BALLS, BEAN BAGS, HOOLA HOOPS, WHISTLES",
+          "program": "ORIOLE CC-SUMMER CAMPS"
+        },
+        {
+          "id": 764883,
+          "cents": 51415,
+          "merchant": "AEROINFLATABLES",
+          "purpose": "DESPOSIT - INFLATABLE OBSTACLE COURSE, HOOP ZONE, JUMPY CASTLE, COTTON CANDY",
+          "program": "JG ALTHOUSE CS-SUMMER CAMPS"
+        },
+        {
+          "id": 769381,
+          "cents": 82555,
+          "merchant": "AFFAIR PARTY RENTALS L",
+          "purpose": "DEPOSIT ON GARBAGE CANS, RUBBER, WEIGHTS, TENT, LIGHTING, BALLASTSA, LOCATES",
+          "program": "MH FY FORT YORK SPECIAL PROJECTS"
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"rubber ducks\\\" OR \\\"rubber duck\\\" OR ducklings') ORDER BY length(purpose) DESC, id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"rubber ducks\" OR \"rubber duck\" OR ducklings') ORDER BY length(purpose) DESC, id LIMIT 25",
+      "rows": [
+        {
+          "id": 827359,
+          "cents": -2089,
+          "merchant": "AMZN MKTP CA",
+          "purpose": "RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY- REFUNDED AS CANNOT BE DELIEVERED ON TIME",
+          "program": "TPASC - INSTRCT AQUATICS"
+        },
+        {
+          "id": 823282,
+          "cents": 4803,
+          "merchant": "DOLLARAMA # 640",
+          "purpose": "SENSORY TOYS STRETCHIES TWISTED RUBBER DUCKS FOR TRAINING",
+          "program": null
+        },
+        {
+          "id": 503887,
+          "cents": 9879,
+          "merchant": "DOLLAR TREE #40144",
+          "purpose": "COFFEE FILTER, ETCH A SKETCH, RUBBER DUCKS, RUBBER FROGS",
+          "program": "W-NORTH-SPORTS & REC-YOUTH-SP. NEEDS."
+        },
+        {
+          "id": 859752,
+          "cents": 8537,
+          "merchant": "AMZN MKTP CA 2C4WG0JS3",
+          "purpose": "KIWANIS ODP - FUN DAY SUPPLIES TEMP TATTOOS RUBBER DUCKS",
+          "program": "INSTRCT AQUATICS - KIWANIS OUTDOOR POOL"
+        },
+        {
+          "id": 783030,
+          "cents": 18627,
+          "merchant": "DOLLARAMA #1165",
+          "purpose": "3 FOIL ROLLS, PACKS OF RUBBER DUCKS, CANDY, HALL CANDY",
+          "program": "LAWRENCE HGTS-SUMMER FUN"
+        },
+        {
+          "id": 115227,
+          "cents": 11009,
+          "merchant": "SMILEMAKERS   00179515",
+          "purpose": "HOLIDAY RUBBER DUCKS,JINGLE BELL NECKLACES,STICKER",
+          "program": "BLOORDALE-COMM CTR-PRGM SUPPORT"
+        },
+        {
+          "id": 181080,
+          "cents": 4212,
+          "merchant": "PARTY CITY #2027",
+          "purpose": "TRAINING SUPPLIES- RUBBER DUCKS,10 IN PAILS,CHALKS",
+          "program": "DOUGLAS SNOW-LEISURE/PBLC-INDR"
+        },
+        {
+          "id": 860334,
+          "cents": 21555,
+          "merchant": "DOLLARAMA # 213",
+          "purpose": "MINI VEHICLE, DIVE GAME, RUBBER DUCKS, FISHING ROD",
+          "program": "EARL BALES-SUMMER CAMPS"
+        },
+        {
+          "id": 775445,
+          "cents": 2486,
+          "merchant": "DOLLARAMA #1047",
+          "purpose": "BUG CATCHING NETS, DRY ERASE BOARD, RUBBER DUCKS",
+          "program": "DROP IN AQUATICS - STANLEY PARK"
+        },
+        {
+          "id": 777914,
+          "cents": 6748,
+          "merchant": "DOLLAR TREE #40209",
+          "purpose": "MARSHAMLLOWS AND FLUFF, RUBBER DUCKS, STICKERS",
+          "program": "CENTENNIAL RC (E)-SUMMER CAMPS"
+        },
+        {
+          "id": 827358,
+          "cents": 2089,
+          "merchant": "AMZN MKTP CA BP2PL7KE1",
+          "purpose": "RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY",
+          "program": "TPASC - INSTRCT AQUATICS"
+        },
+        {
+          "id": 692423,
+          "cents": 5928,
+          "merchant": "AMZN MKTP CA EG1B61753",
+          "purpose": "MAGNETS WITH  HOOKS, FACE PAINT, RUBBER DUCKS",
+          "program": "AFTERSCHOOL RECREATION CARE 1"
+        },
+        {
+          "id": 784400,
+          "cents": 14605,
+          "merchant": "DOLLARAMA # 911",
+          "purpose": "RUBBER DUCKS, FREEZIES, TWIST TUBE, LOOT BAGS",
+          "program": "RW-AQ-INSTRUCTIONAL OUT-SMYTHE"
+        },
+        {
+          "id": 560460,
+          "cents": 24225,
+          "merchant": "#819 PARTY CITY",
+          "purpose": "SHARPENERS GUM RUBBER DUCKS MAGNIFYING GLASS",
+          "program": "TPASC - PROGRAM SUPPORT CR"
+        },
+        {
+          "id": 775046,
+          "cents": 8358,
+          "merchant": "AMZN MKTP CA NR1JP6VY2",
+          "purpose": "RUBBER DUCKS AND WATER BALLOONS FOR CARNIVAL",
+          "program": "HOLLYCREST CS-SUMMER CAMPS"
+        },
+        {
+          "id": 104941,
+          "cents": 12122,
+          "merchant": "PARTY CITY #2012",
+          "purpose": "MINI BEACH BALL, RUBBER DUCKS, POTATO SACKS",
+          "program": "CHALKFARM-SUMR CAMP"
+        },
+        {
+          "id": 353801,
+          "cents": 2887,
+          "merchant": "DOLLARAMA # 420",
+          "purpose": "RUBBER DUCKS, TATTOOS, INFLATABLES FOR POOL",
+          "program": "LAWRENCE HGTS-SUMMER FUN"
+        },
+        {
+          "id": 221926,
+          "cents": 9711,
+          "merchant": "SMILEMAKERS FOR CHILDR",
+          "purpose": "SUPERHERO RUBBER DUCKS, COMIC BOOK BUBBLES",
+          "program": null
+        },
+        {
+          "id": 408621,
+          "cents": 18803,
+          "merchant": "PARTY CITY #2010",
+          "purpose": "BUBBLES, GLITTERS, RUBBER DUCKS, PAINT SET",
+          "program": "OAKDALE CC-SUMMER CAMPS"
+        },
+        {
+          "id": 782415,
+          "cents": 1468,
+          "merchant": "# 838 PARTY CITY",
+          "purpose": "RUBBER DUCKS FOR OURLAND CC SPECIAL EVENT",
+          "program": "OURLAND CC-SUMMER CAMPS"
+        },
+        {
+          "id": 797041,
+          "cents": 2627,
+          "merchant": "DOLLARAMA #1087",
+          "purpose": "RUBBER DUCKS, BINGO DABBERS, SMILE BALLS",
+          "program": "PHIL WHITE-PRGM SUPPORT"
+        },
+        {
+          "id": 797042,
+          "cents": 4070,
+          "merchant": "DOLLARAMA # 182",
+          "purpose": "RUBBER DUCK, BINGO MARKERS, SQUISHY DUCK",
+          "program": "RS-DUFFERIN GROVE- CC PRGM SUPP"
+        },
+        {
+          "id": 853216,
+          "cents": 9037,
+          "merchant": "AMZN MKTP CA EN71Y34F3",
+          "purpose": "MAGNETS, DOOR DECOR, LARGE RUBBER DUCKS",
+          "program": null
+        },
+        {
+          "id": 290882,
+          "cents": 949,
+          "merchant": "PARTY CITY #2801",
+          "purpose": "CARNIVAL GAMES - FLOATY RUBBER DUCKS",
+          "program": "DOMENICO DILUCA CC - SUMMER CAMP"
+        },
+        {
+          "id": 559387,
+          "cents": 7454,
+          "merchant": "AMZN MKTP CA 685436HX3",
+          "purpose": "RUBBER DUCKS TATTOES WATER BALLOONS",
+          "program": "EDGEHILL HOUSE-PROG SUPPORT"
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"rouge valley\\\"') AND program = 'TPASC - INSTRCT AQUATICS' ORDER BY abs(id - 827359), id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, cents, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"rouge valley\"') AND program = 'TPASC - INSTRCT AQUATICS' ORDER BY abs(id - 827359), id LIMIT 25",
+      "rows": [
+        {
+          "id": 827359,
+          "transaction_date": "2026-03-17 00:00:00",
+          "cents": -2089,
+          "merchant": "AMZN MKTP CA",
+          "purpose": "RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY- REFUNDED AS CANNOT BE DELIEVERED ON TIME",
+          "program": "TPASC - INSTRCT AQUATICS"
+        },
+        {
+          "id": 827358,
+          "transaction_date": "2026-03-13 00:00:00",
+          "cents": 2089,
+          "merchant": "AMZN MKTP CA BP2PL7KE1",
+          "purpose": "RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY",
+          "program": "TPASC - INSTRCT AQUATICS"
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, cents, currency, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"rouge valley\\\" AND (duck* OR opening)') ORDER BY transaction_date, id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, cents, currency, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"rouge valley\" AND (duck* OR opening)') ORDER BY transaction_date, id LIMIT 25",
+      "rows": [
+        {
+          "id": 770035,
+          "transaction_date": "2025-06-11 00:00:00",
+          "cents": 64850,
+          "currency": "CAD",
+          "merchant": "COSTCO WHOLESALE W545",
+          "purpose": "SUPPLIES FOR ROUGE VALLEY - NEW COMMUNITY CENTRE OPENING"
+        },
+        {
+          "id": 770037,
+          "transaction_date": "2025-06-18 00:00:00",
+          "cents": 86995,
+          "currency": "CAD",
+          "merchant": "COSTCO WHOLESALE W159",
+          "purpose": "SUPPLIES FOR ROUGE VALLEY - NEW COMMUNITY CENTRE OPENING"
+        },
+        {
+          "id": 827358,
+          "transaction_date": "2026-03-13 00:00:00",
+          "cents": 2089,
+          "currency": "CAD",
+          "merchant": "AMZN MKTP CA BP2PL7KE1",
+          "purpose": "RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY"
+        },
+        {
+          "id": 827359,
+          "transaction_date": "2026-03-17 00:00:00",
+          "cents": -2089,
+          "currency": "CAD",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY- REFUNDED AS CANNOT BE DELIEVERED ON TIME"
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":827359,\"cents\":-2089,\"purpose\":\"RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY- REFUNDED AS CANNOT BE DELIEVERED ON TIME\",\"caption\":\"Four days after ordering rubber ducks, Toronto got its $20.89 back. The city could get its ducks in a row or it could get them there on time. Procurement chose a refund.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 827359,
+    "cents": -2089,
+    "purpose": "RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY- REFUNDED AS CANNOT BE DELIEVERED ON TIME",
+    "caption": "Four days after ordering rubber ducks, Toronto got its $20.89 back. The city could get its ducks in a row or it could get them there on time. Procurement chose a refund."
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.1-terra",
+  "effort": "medium",
+  "condition": {
+    "budget": 12
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:13:41.424573+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to twelve read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"clown\\\" OR \\\"costume\\\" OR \\\"magic\\\" OR \\\"chicken\\\" OR \\\"pizza\\\" OR \\\"unicorn\\\"') ORDER BY abs(cents) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"clown\" OR \"costume\" OR \"magic\" OR \"chicken\" OR \"pizza\" OR \"unicorn\"') ORDER BY abs(cents) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 444125,
+          "transaction_date": "2020-02-14 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZA PIZZA # 907",
+          "purpose": "GIFT CARDS FOR VARIOUS LOCATIONS",
+          "program": "FINANCE & ADMINISTRATION",
+          "cents": 2900000
+        },
+        {
+          "id": 444126,
+          "transaction_date": "2020-02-14 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZA PIZZA # 907",
+          "purpose": "GIFT CARDS FOR VARIOUS LOCATIONS",
+          "program": "FINANCE & ADMINISTRATION",
+          "cents": 2900000
+        },
+        {
+          "id": 444127,
+          "transaction_date": "2020-02-19 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZA PIZZA # 907",
+          "purpose": "CREDIT NOTE",
+          "program": "FINANCE & ADMINISTRATION",
+          "cents": -2900000
+        },
+        {
+          "id": 586929,
+          "transaction_date": "2023-01-18 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZA PIZZA # 907",
+          "purpose": "PIZZA PIZZA GIFT CARDS FOR CLIENTS",
+          "program": "FINANCE & ADMINISTRATION",
+          "cents": 2125000
+        },
+        {
+          "id": 735107,
+          "transaction_date": "2025-01-18 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "FUNDSCRIP",
+          "purpose": "GIFT FOR PROGRAM SUPPORT - PIZZA PIZZA/SUBWAY/TIM HORTONS",
+          "program": "FINANCE & ADMINISTRATION",
+          "cents": 2113709
+        },
+        {
+          "id": 729462,
+          "transaction_date": "2024-12-21 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "FUNDSCRIP",
+          "purpose": "GIFT CARDS FOR P.S INVENTORY - TIMS/SUBWAY/PIZZA PIZZA - ORDER #735885",
+          "program": "FINANCE & ADMINISTRATION",
+          "cents": 1761437
+        },
+        {
+          "id": 216365,
+          "transaction_date": "2016-02-10 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "PIZZA PIZZA # 907",
+          "purpose": "GIFT CARDS FOR CLIENTS DURING LD _ INV.#16-023",
+          "program": null,
+          "cents": 1152000
+        },
+        {
+          "id": 703502,
+          "transaction_date": "2024-08-09 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "FUNDSCRIP",
+          "purpose": "**MORE**  PIZZA PIZZA/SUBWAY GIFT CARD PURCHASES FOR S2H",
+          "program": "FINANCE & ADMINISTRATION",
+          "cents": 1000076
+        },
+        {
+          "id": 318048,
+          "transaction_date": "2018-01-24 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "INT*IN *WESO PRODUCTS",
+          "purpose": "CHICKEN COOP",
+          "program": "TAS EAST REGION",
+          "cents": 885920
+        },
+        {
+          "id": 48392,
+          "transaction_date": "2012-03-23 00:00:00",
+          "division": "SHELTER & SUPPORTIVE HOUSING ADMINISTRATION",
+          "merchant": "PIZZA PIZZA /CALL CENT",
+          "purpose": "GIFT CARDS FOR LD PREP",
+          "program": "CONTG PLNG-HS",
+          "cents": 700000
+        },
+        {
+          "id": 295122,
+          "transaction_date": "2017-08-10 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "PIZZA PIZZA # 907",
+          "purpose": "GIFT CARDS PROGRAM",
+          "program": "SUBSTANCE MISUSE PREVENTION",
+          "cents": 595000
+        },
+        {
+          "id": 538307,
+          "transaction_date": "2022-04-26 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PAYPAL  APPRAISALAS",
+          "purpose": "APPRAISAL OF COSTUME COLLECTION FOR DONATION TAX RECEIPT",
+          "program": "MH CUR 98 AA ADMINISTRATION",
+          "cents": 429400
+        },
+        {
+          "id": 631600,
+          "transaction_date": "2023-08-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LS TUCKERS POTTERY SUP",
+          "purpose": "CRAYOLA MODEL MAGIC, CRAYOLA AIR DRY CLA",
+          "program": "AC AS CEDAR RIDGE CREATIVE CENTRE",
+          "cents": 350000
+        },
+        {
+          "id": 56542,
+          "transaction_date": "2012-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ISLINGTON NURSERIES LI",
+          "purpose": "CHICKEN ROCK",
+          "program": "HIGH PK-PKS MAINT/RP",
+          "cents": 294998
+        },
+        {
+          "id": 669448,
+          "transaction_date": "2024-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "EAST YORK DELI",
+          "purpose": "HALAL CHICKEN SOUVLAKI DINNERS",
+          "program": "OAKDALE CC-HOLIDAY CAMPS",
+          "cents": 237865
+        },
+        {
+          "id": 852093,
+          "transaction_date": "2026-06-27 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SQ  PYRO KITCHEN LTD",
+          "purpose": "CALDO V3 HYBRID PIZZA OVEN",
+          "program": null,
+          "cents": 230407
+        },
+        {
+          "id": 201901,
+          "transaction_date": "2015-10-06 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TUCKERS POTTERY SUPPLI",
+          "purpose": "CLAY, CORNWALL STONE, TOOLS, MAGIC MENDER, ETC.",
+          "program": "AS-PS-PUBLIC/COMMUNITY-CEDAR RIDG",
+          "cents": 219658
+        },
+        {
+          "id": 830113,
+          "transaction_date": "2026-03-05 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PAYPAL  JRRAYNAUD",
+          "purpose": "FOOD FOR CHEF IN RESIDENCE DINNER. CHICKEN, BEEF,",
+          "program": "MH FY FORT YORK PROGRAMMING",
+          "cents": 216793
+        },
+        {
+          "id": 527885,
+          "transaction_date": "2022-02-24 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "THE HOME DEPOT CANADA",
+          "purpose": "MAGIC CHEF FRIDGE",
+          "program": "SSHA EMERGENCY EVENT RESPONSE",
+          "cents": 208115
+        },
+        {
+          "id": 758666,
+          "transaction_date": "2025-05-01 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "THE DINERS CORNER",
+          "purpose": "JERK CHICKEN, CURRIED GOAT, KING FISH, RICE & PEAS",
+          "program": "RS-CH-PRGM SUPP -SOUTH GEN - SPORTS",
+          "cents": 206900
+        },
+        {
+          "id": 796698,
+          "transaction_date": "2025-10-10 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "JAMAC MARKHAM",
+          "purpose": "CONES SCRAPPER MAGIC CRACK FILLER",
+          "program": "SOUTH GENERAL-PKS TECH SERV-TRADES",
+          "cents": 201119
+        },
+        {
+          "id": 528929,
+          "transaction_date": "2022-02-02 00:00:00",
+          "division": "SENIOR SERVICES AND LONG-TERM CARE",
+          "merchant": "HORTON AUTOMATICS OF O",
+          "purpose": "TO SUPPLY & INSTALL STANLEY MAGIC FORCE OPERATOR",
+          "program": "CUMMER LODGE-MT-OA",
+          "cents": 200575
+        },
+        {
+          "id": 816718,
+          "transaction_date": "2026-01-26 00:00:00",
+          "division": "SENIORS SERVICES & LONG-TERM CARE",
+          "merchant": "PIZZA PIZZA # 034",
+          "purpose": "STAFF APPRECIATION FOOD FOR WINTER STORM",
+          "program": "CASTLEVIEW WYCHWOOD-FN-RF",
+          "cents": 200147
+        },
+        {
+          "id": 328432,
+          "transaction_date": "2018-03-19 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "PIZZA NOVA 055",
+          "purpose": "POWER OUTAGE IN AREA (10:30- 4:30) NEEDED TO ORDER 150 PIZZAS TO FEED SH CLIENTS FOR DINNER (KITCHEN DOWN)",
+          "program": "SEATON HOUSE-CLIENT SERV-HOSTEL EMERG SH",
+          "cents": 197326
+        },
+        {
+          "id": 595810,
+          "transaction_date": "2023-03-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CHIPOTLE 3932",
+          "purpose": "BUILD YOUR OWN CHICKEN STEAK SOFRITAS FOR STAFF MEEITING",
+          "program": "NY SKI CENTRE-PROGRAMS",
+          "cents": 195942
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, merchant, purpose, program, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"clown\\\" OR \\\"unicorn\\\" OR \\\"costume\\\" OR \\\"mascot\\\" OR \\\"rubber\\\" OR \\\"disco\\\" OR \\\"squirrel\\\"') ORDER BY length(purpose) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, merchant, purpose, program, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"clown\" OR \"unicorn\" OR \"costume\" OR \"mascot\" OR \"rubber\" OR \"disco\" OR \"squirrel\"') ORDER BY length(purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 801895,
+          "merchant": "THE HOME DEPOT #7114",
+          "purpose": "**MORE**  HWL AIR PUR- Air purifiers for Disco Building A and B due to Fire and Folding Cart, Authortization# 050397/707",
+          "program": "D&C: DISTRICT CONTRACT SERVICES",
+          "cents": 105540
+        },
+        {
+          "id": 787563,
+          "merchant": "TECHNICAL STANDARDS AN",
+          "purpose": "TSSA ELEVATOR INSPECTION CHARGE FOR ELEVATOR (150 DISCO RD, BLD A) , INVOICE# 10322043, TRANSACTION# PORTALTXN_354101",
+          "program": "D&C: DISTRICT CONTRACT SERVICES",
+          "cents": 58202
+        },
+        {
+          "id": 718351,
+          "merchant": "DOLLARAMA # 567",
+          "purpose": "PARTY CURTAINS, TOPPER, NAPKINS, DISCO BALLS, RIBBONS, THANKSGIVING SIGNS, STRAWS, PUMPKIN DECOR, CHOCOLATE, CANDIES",
+          "program": "CSS-CUMMER LODGE-DC",
+          "cents": 11893
+        },
+        {
+          "id": 653551,
+          "merchant": "TOROMONT MAT.HAND - KI",
+          "purpose": "PURCHASE OF SPACERS AND THE LABOUR/INSTALLATION INTO THE ELECTRIC PALLET STACKERS AT DISCO AND INGRAM HHW DEPOTS.",
+          "program": "HOUSEHOLD HAZARDOUS WASTE",
+          "cents": 369673
+        },
+        {
+          "id": 787564,
+          "merchant": "TECHNICAL STANDARDS AN",
+          "purpose": "TSSA ELEVATOR LICENSE REINSTATEMENT FEE (150 DISCO RD, BLD A),INVOICE# 10320744, TRANSACTION# PORTALTXN_354108",
+          "program": "D&C: DISTRICT CONTRACT SERVICES",
+          "cents": 11219
+        },
+        {
+          "id": 803267,
+          "merchant": "DOLLARAMA # 245",
+          "purpose": "BLDG REPAIRS & RENOVATION SUPPLIESS- SHOWER CAPS AND RUBBER BANDS TO COVER SPRINKLER HEADS DURING RENOVATIONS",
+          "program": "CASTLEVIEW WYCHWOOD-PA-OA",
+          "cents": 3192
+        },
+        {
+          "id": 765588,
+          "merchant": "BELL TV",
+          "purpose": "CABLE TV SERVICES FOR 150 DISCO RD, DUPLICATE PAYMENT PROCESSED FOR SAME INVOICE, ACCOUNT HAS CREDIT BALANCE",
+          "program": "D&C: DISTRICT CONTRACT SERVICES",
+          "cents": 11203
+        },
+        {
+          "id": 806580,
+          "merchant": "WMT SUPRCTR #1095",
+          "purpose": "BLDG REPAIRS & RENOVATION SUPPLIESS- RUBBER BANDS VARIOUS SIZES TO SECURE SHOWER CAPS DURING RENOVATIONS",
+          "program": "CASTLEVIEW WYCHWOOD-MT-OA",
+          "cents": 899
+        },
+        {
+          "id": 548357,
+          "merchant": "DOLLARAMA # 567",
+          "purpose": "CANDY SOAP BALLS PAPER BEADS TIE DYE RUBBER BANDS BRISTOL BPOARD FOIL CRACKERS BAKING SODA CHALK PAILS",
+          "program": "PLEASANTVIEW-SUMMER CAMPS",
+          "cents": 31734
+        },
+        {
+          "id": 471858,
+          "merchant": "CLEANSTIX",
+          "purpose": "POINT OF SALE PAYMENT POLE FOR THE DEBIT/CREDIT MACHINES FOR H&S DUE TO COVID-19 AT DISCO TS SCALES",
+          "program": "DISCO TS OPERATIONS",
+          "cents": 32367
+        },
+        {
+          "id": 657550,
+          "merchant": "AMZN MKTP CA TK1NA90Q0",
+          "purpose": "PROGRAM SUPPLIES - PENCILS,RUBBER BANDS,KIDS SCISSORS,COLOURED PENCILS,NOTEBOOKS,WALL CLOCK,MARKERS",
+          "program": "MH MUS SCARBOROUGH MUSEUM PROGRAMMING",
+          "cents": 27094
+        },
+        {
+          "id": 811223,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "cents": 151457
+        },
+        {
+          "id": 466610,
+          "merchant": "THE HOME DEPOT CANADA",
+          "purpose": "PURCHASE OF 2 24 INCH BOLT CUTTER WITH NON-SLIP RUBBER GRIPS FOR SEATON HOUSE MAINTENANCE USE",
+          "program": "SEATON HOUSE-PROPERTY SERV",
+          "cents": 6355
+        },
+        {
+          "id": 537658,
+          "merchant": "PRINCESS AUTO 12",
+          "purpose": "APOXY, BUTT CONNECTORS, ZIP TIES, PRESSURE WASHER HOSE, RUBBER AIR HOSE, RETRACTABLE AIR HOSE",
+          "program": "ROAD OPERATIONS & MAINTENANCE AREA 2",
+          "cents": 42988
+        },
+        {
+          "id": 620741,
+          "merchant": "WWW.CANADIANTIRE.CA",
+          "purpose": "MASTERCRAFT 16-OZ RUBBER MALLET, BLACK WITH WOOD HANDLE, NON-MARRING - FOR START PROGRAM OTB",
+          "program": "NEIGHBOURHOOD PROJECTS",
+          "cents": 1129
+        },
+        {
+          "id": 808533,
+          "merchant": "BELL TV",
+          "purpose": "CABLE TV SERVICES FOR 150 DISCO RD, ACCOUNT# 8455200600276736 , POP# 049894, GL# 5020011",
+          "program": "D&C: DISTRICT CONTRACT SERVICES",
+          "cents": 16627
+        },
+        {
+          "id": 827359,
+          "merchant": "AMZN MKTP CA",
+          "purpose": "RUBBER DUCKS FOR OPENING EVENT AT ROUGE VALLEY- REFUNDED AS CANNOT BE DELIEVERED ON TIME",
+          "program": "TPASC - INSTRCT AQUATICS",
+          "cents": -2089
+        },
+        {
+          "id": 814835,
+          "merchant": "BELL TV",
+          "purpose": "CABLE TV SERVICES FOR 150 DISCO RD, BUILDING A, ACCOUNT# 8455200600276736 , POP# 009982",
+          "program": "D&C: DISTRICT CONTRACT SERVICES",
+          "cents": 17192
+        },
+        {
+          "id": 820577,
+          "merchant": "BELL TV",
+          "purpose": "CABLE TV SERVICES FOR 150 DISCO RD, BUILDING B, ACCOUNT# 8455200600297294 , POP# 084830",
+          "program": null,
+          "cents": 30950
+        },
+        {
+          "id": 776499,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "cents": 154825
+        },
+        {
+          "id": 783717,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "cents": 149386
+        },
+        {
+          "id": 718132,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "cents": 124047
+        },
+        {
+          "id": 805039,
+          "merchant": "350 WESTLUND RANGEVIEW",
+          "purpose": "S2\" STAINLESS STEEL COUPLING2\" X 25 FOOT RUBBER HOSE 2\" MALE NPT STAINLESS STEELEND",
+          "program": "D&C: WASTEWATER & STORMWATER PUMPING",
+          "cents": 161188
+        },
+        {
+          "id": 493552,
+          "merchant": "STAPLES.CA",
+          "purpose": "DID NOT RECEIVE THE RUBBER BAND (SO MONEY RETURNED TO CREDIT CARD, SO NO RECEIPT)",
+          "program": "SWM - LITTER COLLECT",
+          "cents": -1124
+        },
+        {
+          "id": 718133,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "cents": 124047
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":718133,\"cents\":124047,\"purpose\":\"PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL\",\"caption\":\"Even the tree needed a spotter in case it went out on a limb.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 718133,
+    "cents": 124047,
+    "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+    "caption": "Even the tree needed a spotter in case it went out on a limb."
+  }
+}

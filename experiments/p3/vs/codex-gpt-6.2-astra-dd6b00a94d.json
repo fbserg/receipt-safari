@@ -1,0 +1,171 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:07:50.302381+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR mascot OR wig OR \\\"fake moustache\\\"') AND cents > 0 ORDER BY length(purpose) DESC LIMIT 25\",\"candidates\":[{\"sql\":\"SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR mascot OR wig OR \\\"fake moustache\\\"') AND cents > 0 ORDER BY length(purpose) DESC LIMIT 25\",\"probability\":0.3},{\"sql\":\"SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'raccoon OR goose OR geese OR pigeon') AND cents > 0 ORDER BY length(purpose) DESC LIMIT 25\",\"probability\":0.25},{\"sql\":\"SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"rubber duck\\\" OR kazoo OR whoopee OR clown') AND cents > 0 ORDER BY length(purpose) DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'zombie OR skeleton OR vampire OR haunted') AND cents > 0 ORDER BY length(purpose) DESC LIMIT 25\",\"probability\":0.15},{\"sql\":\"SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'trophy OR tiara OR crown') AND cents > 0 ORDER BY length(purpose) DESC LIMIT 25\",\"probability\":0.1}]}",
+      "meta": {},
+      "sql": "SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR mascot OR wig OR \"fake moustache\"') AND cents > 0 ORDER BY length(purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 811223,
+          "cents": 151457,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21"
+        },
+        {
+          "id": 670230,
+          "cents": 5872,
+          "merchant": "AMZN MKTP CA RN8AW8Y70",
+          "purpose": "8 PCS HAT CLIPS, 2 PACKS OF WIG STANDS, DECOR FOR ASSEMBLY HALL VOLUNTEER APPRECIATION EVENT"
+        },
+        {
+          "id": 776499,
+          "cents": 154825,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7"
+        },
+        {
+          "id": 783717,
+          "cents": 149386,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29"
+        },
+        {
+          "id": 718132,
+          "cents": 124047,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL"
+        },
+        {
+          "id": 718133,
+          "cents": 124047,
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL"
+        },
+        {
+          "id": 634389,
+          "cents": 13558,
+          "merchant": "WWW.PARTYCITY.CA",
+          "purpose": "COSTUME AND DECORATIONS FOR FULL TIME AND PART TIME TRAINING EVENT"
+        },
+        {
+          "id": 431746,
+          "cents": 2875,
+          "merchant": "AMZN MKTP CA 2B7VF96B3",
+          "purpose": "PROGRAM SUPPLIES: SELF ADHESIVE MUSTACHES, FAKE BEARD, HAIR WIG"
+        },
+        {
+          "id": 758660,
+          "cents": 60832,
+          "merchant": "AMAZON  N29QL0WU1",
+          "purpose": "Eyeliner pen, nyx contour pallot, pencil brown, brown wig caps"
+        },
+        {
+          "id": 443266,
+          "cents": 9465,
+          "merchant": "AMZN MKTP CA TP49H17S3",
+          "purpose": "MARCH BREAK CAMP SUPPLIES - CAPTAIN COSTUME, CRUISE BACKDROP"
+        },
+        {
+          "id": 703171,
+          "cents": 3836,
+          "merchant": "# 815 PARTY CITY",
+          "purpose": "CAMP, FACE JEWELS, MULTI COLOURED GLITTER, 3D COSTUME TATTOO"
+        },
+        {
+          "id": 684872,
+          "cents": 14460,
+          "merchant": "AMZN MKTP CA O48GL85J3",
+          "purpose": "STUFFED CHAMELEONS FOR ADAPTED CAMP MASCOT FOREACH DISTRICT"
+        },
+        {
+          "id": 759810,
+          "cents": 3274,
+          "merchant": "AMZN MKTP CA NN0R785G1",
+          "purpose": "CRAFT SUPPLIES - 48PCS MAKEUP FOAM, WIG GLUE FOR FRONT LACE"
+        },
+        {
+          "id": 520113,
+          "cents": 20337,
+          "merchant": "CDN TIRE STORE #00621",
+          "purpose": "DURABLE RECREATIONAL SUPPLIES: COSTUME: RACKS AND HANGERS"
+        },
+        {
+          "id": 858088,
+          "cents": 8547,
+          "merchant": "AMZN MKTP CA 5K47R8HK3",
+          "purpose": "CAMP 2ND - FIRE FIGHTER COSTUME, BRACELETS, MORE STICKERS"
+        },
+        {
+          "id": 538307,
+          "cents": 429400,
+          "merchant": "PAYPAL  APPRAISALAS",
+          "purpose": "APPRAISAL OF COSTUME COLLECTION FOR DONATION TAX RECEIPT"
+        },
+        {
+          "id": 639099,
+          "cents": 5458,
+          "merchant": "AMZN MKTP CA TP6049HX1",
+          "purpose": "EERYA PACKS HOLFER CLAMP STAND HOLDER FOR COSETOLOGY WIG"
+        },
+        {
+          "id": 745981,
+          "cents": 7870,
+          "merchant": "AMZN MKTP CA 6T6VB4043",
+          "purpose": "MARCH BREAK SUPPLIES COSTUME GRANNY WIZARD HOODED ROBE"
+        },
+        {
+          "id": 836387,
+          "cents": 15241,
+          "merchant": "XCENTRIC BEAUTY SUPPLI",
+          "purpose": "HARI EXTENSINS FOR HAIR BRAIDING WEAVING AND WIG PRGRM"
+        },
+        {
+          "id": 552409,
+          "cents": 22577,
+          "merchant": "AMZN MKTP CA 8I7885J63",
+          "purpose": "SPIDERMAN COSPLAY COSTUME UNICRON COSTUME, INFLATABLE"
+        },
+        {
+          "id": 579307,
+          "cents": 4180,
+          "merchant": "AMZN MKTP CA HW8106Q30",
+          "purpose": "SANTA BELLY PAD XMAS COSTUME ACCESS. RED FABRIC TUMMY"
+        },
+        {
+          "id": 631244,
+          "cents": 128255,
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "CLEANING/REPAIR OF SPARKY MASCOT FOR PUB ED CNE EVENT"
+        },
+        {
+          "id": 371015,
+          "cents": 3389,
+          "merchant": "PARTY CITY #2028",
+          "purpose": "SANTA COSTUME SUPPLIES FOR COMMUNITY CHRISTMAS EVENT"
+        },
+        {
+          "id": 410650,
+          "cents": 8414,
+          "merchant": "FABRICLAND DISTRIBUTOR",
+          "purpose": "FABRIC AND NOTIONS FOR REPRODUCTION COSTUME BUILDING"
+        },
+        {
+          "id": 858089,
+          "cents": 10989,
+          "merchant": "AMZN MKTP CA XR1WX9563",
+          "purpose": "CAMP 2ND - FIRE FIGHTER COSTUME, TATTOOS, TABLECLOTH"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

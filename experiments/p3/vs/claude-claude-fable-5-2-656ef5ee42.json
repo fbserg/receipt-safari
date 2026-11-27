@@ -1,0 +1,228 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:05:12.362547+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\"candidates\":[{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR magician OR costume OR mascot OR balloon' LIMIT 25\",\"probability\":0.25},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'donuts OR pizza OR cake OR candy OR cupcakes' ORDER BY e.cents DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, cents FROM expenses WHERE cents > 0 AND purpose IS NOT NULL AND purpose <> '' ORDER BY cents ASC LIMIT 25\",\"probability\":0.15},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, cents FROM expenses WHERE purpose IS NOT NULL ORDER BY length(purpose) DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'raccoon OR goat OR llama OR pony OR squirrel OR pigeon' LIMIT 25\",\"probability\":0.2}],\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, cents FROM expenses WHERE purpose IS NOT NULL ORDER BY length(purpose) DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 335,
+          "output_tokens": 859
+        },
+        "cost_usd": 0.0398496
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, cents FROM expenses WHERE purpose IS NOT NULL ORDER BY length(purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 364564,
+          "transaction_date": "2018-10-03 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "ALI S NO FRILLS #3636",
+          "purpose": "**MORE**  NAPKINS,STIR STICKS,FOAM COFFEE CUPS - IIN RECRUITMENT&NETWORKING EVENT OCT4/18   115 JOB SEEKERS,30 AGENCY REPS",
+          "cents": 6533
+        },
+        {
+          "id": 382403,
+          "transaction_date": "2019-02-22 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "FORTINO S (QUEEN S PLA",
+          "purpose": "TEA,GRANOLA BARS,CRACKERS,JUICE,GRAPES,PASTERIES,BAGELS,COOKIES - JOINT INTERN PARTNER TAX ORIENTATION SESSION  FEB 27/19",
+          "cents": 12883
+        },
+        {
+          "id": 304269,
+          "transaction_date": "2017-10-16 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "LOBLAW TORONTO EGLINTO",
+          "purpose": "COFFEE CREAM,MILK & SWEETENER-INVESTING IN FAMILIES SESSIONS-1 MEETING/WEEK FOR 8 WEEKS STARTS OCT18/17 20-25 CLIENTS/WK",
+          "cents": 1407
+        },
+        {
+          "id": 309645,
+          "transaction_date": "2017-11-27 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "FOOD BASICS #878",
+          "purpose": "SNACKS FOR 20 CLIENTS PARTICIPATING IN FOOD HANDLING TRAINING PART OF THE INTENSIVE CASE MANAGEMENT INITIATIVE NOV 27/17",
+          "cents": 8041
+        },
+        {
+          "id": 310356,
+          "transaction_date": "2017-11-27 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "VIA RAIL",
+          "purpose": "TICKET FOR STAFF(1)-VIA RAIL FROM OAKVILLE TO LONDON ONTARIO TO ATTEND CITY OF LONDON COMMON ASSESSMENT PROGRAM NOV30/17",
+          "cents": 12317
+        },
+        {
+          "id": 311088,
+          "transaction_date": "2017-11-15 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "NOFRILLS SHERIFFS 270",
+          "purpose": "COOKIES,GRANOLA BARS,SUGAR,TEA,JUICE BOXES,CREAM-FOOD MANUFACTURING HIRING EVENT NOV16,50CLIENTS&IAM FOOD PILOT 20CLIENT",
+          "cents": 18850
+        },
+        {
+          "id": 313803,
+          "transaction_date": "2017-12-07 00:00:00",
+          "division": "CITY CLERK'S OFFICE",
+          "merchant": "INSTITUTE OF PUBLIC",
+          "purpose": "LEADERSHIP CONFERENCE WITH EMPHASIS ON PREPARING PUBLIC SECTOR INSTITUTIONS TO PROACTIVELY REACT TO CHANGING ENVIRONMENT",
+          "cents": 77500
+        },
+        {
+          "id": 314308,
+          "transaction_date": "2017-12-08 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "FORTINO S",
+          "purpose": "LRG FRUIT TRAY,VEG PIZZA &COOKIES FOR INTENSE CASE MANAGEMENT CPR COURSE FOR CLIENTS DEC7/17   13 CLIENTS AND INSTRUCTOR",
+          "cents": 4689
+        },
+        {
+          "id": 314394,
+          "transaction_date": "2017-12-13 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "TIM HORTONS 4365 QTH",
+          "purpose": "COFFEE,DONUTS&MUFFINS-SCARB ECONOMIC PLANNING TABLE MEETING WITH COMMUNITY AGENCIES DEC13_17(20 AGENCY REPS & RESIDENTS)",
+          "cents": 6683
+        },
+        {
+          "id": 315736,
+          "transaction_date": "2017-12-27 00:00:00",
+          "division": "CITY CLERK'S OFFICE",
+          "merchant": "AMCTO",
+          "purpose": "AMCTO CONFERENCE REGISTRATION (2) FINANCIAL OBLIGATIONS IN ELECTIONS. COMPLIANCE & AUDIT COMM. & THIRD-PARTY ADVERTISING",
+          "cents": 63099
+        },
+        {
+          "id": 315744,
+          "transaction_date": "2017-12-13 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "WWW.IKEA.CA",
+          "purpose": "2 WALL ORGANIZERS WITH FRAMES, BASKETS & RODS, PLUS 20 HANGERS FOR DONATED CLOTHES IN CLIENT LAUNDRY ROOM: ANNEX PROGRAM",
+          "cents": 95687
+        },
+        {
+          "id": 318455,
+          "transaction_date": "2018-01-15 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "NOFRILLS DICKIES 752",
+          "purpose": "APPLES,COFFEE CREAM,MUFFINS,PLASTIC FORKS&FOAM PLATES-TESS/ODSP RECEPTION ORIENTATION TRAINING  JAN16/18  30PARTICIPANTS",
+          "cents": 3596
+        },
+        {
+          "id": 318456,
+          "transaction_date": "2018-01-23 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "NOFRILLS DICKIES 752",
+          "purpose": "CEREAL BARS,CRACKERS,JUICE&APPLES-PF&R-YOUTH INFORMATION SESSION FOR SUMMER EMPLOYMENT  JAN23/18   20 YOUTH PARTICIPANTS",
+          "cents": 1745
+        },
+        {
+          "id": 322387,
+          "transaction_date": "2018-02-20 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "LOBLAW TORONTO EGLINTO",
+          "purpose": "TEA,GRANOLA BARS,MILK,COFFEE CREAM&CLEMENTINES-INTENSIVE CASE MANAGEMENT WORKSHOP WITH GATEHOUSE FEB20/17 11 PARTICIPANT",
+          "cents": 3858
+        },
+        {
+          "id": 322457,
+          "transaction_date": "2018-02-01 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "EVENTBRITE/WEBINARSERI",
+          "purpose": "WEBINAR REGISTRATION-PREPARING CLIENTS TO SUCCESSFULLY EMBRACE A NON-TRADITIONAL ENTREPREMEURIAL CAREER PATH FEB14,21,28",
+          "cents": 17967
+        },
+        {
+          "id": 323359,
+          "transaction_date": "2018-02-20 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "COSTCO WHOLESALE W535",
+          "purpose": "TEA,CREAMERS,JUICE,COFFEE,GRANOLA BARS,COOKIES,VEG TRAY&FRUIT TRAY-STOCK TRANSPORTATION EVENT&IIF LET'S TALK SESSIONS(4)",
+          "cents": 15579
+        },
+        {
+          "id": 326760,
+          "transaction_date": "2018-03-12 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "LOBLAW SUPERMARKET #10",
+          "purpose": "JUICE,JAM,NUTRIGRAIN BARS&GRANOLA BARS,CREAM CHEESE,BAGELS,FOAM PLATES-2 EVENTS,STRONG FAMILIES&PAYE YOUTH PREP SESSIONS",
+          "cents": 9431
+        },
+        {
+          "id": 326790,
+          "transaction_date": "2018-03-20 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "METRO #750",
+          "purpose": "JUICE,FOAM PLATES,NAPKINS,BAGELS&CREAM CHEESE-STRONG & SMART FAMILIES SESSIONS(1HR)MAR20,21,22,27,28 & APR3,4,5,11,18,25",
+          "cents": 5930
+        },
+        {
+          "id": 327486,
+          "transaction_date": "2018-03-28 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "WAL-MART # 1079",
+          "purpose": "**MORE**  10X$250 MCD'S AND 12X$50 TIM HORTON GIFT CARDS FOR B2H PROJECT MCSS FUNDED) TO HOUSE 25 DEVELOPMENTALLY DELAYE",
+          "cents": 338004
+        },
+        {
+          "id": 336227,
+          "transaction_date": "2018-05-14 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "WASTE CONNECTIONS OF C",
+          "purpose": "CONTAINER AND PICK-UP OF GARBAGE FROM LAMBTON ARENA RESPITE CENTRE: WAITING ON THE $65.74 CREDIT TO BE APPLIED NEXT MONT",
+          "cents": 50000
+        },
+        {
+          "id": 336294,
+          "transaction_date": "2018-05-27 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "COSTCO WHOLESALE W545",
+          "purpose": "HOT DOGS,HAMBURGERS&BUNS,MACARONI SALAD,POTATO SALAD,MIXED VEGETABLES,WATERMELON FOR EMPLOYEE RECOGNITION EVENT MAY28/18",
+          "cents": 7974
+        },
+        {
+          "id": 337608,
+          "transaction_date": "2018-05-29 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "WAL-MART #1004",
+          "purpose": "**MORE**  COOKIES,BAGELS,JAM,LEMONS,VARIOUS FRUITS,COFFEE CREAM&BEVERAGES FOR POES AGENCY FAIR/OPEN DOORS/CUSTOMER SERVI",
+          "cents": 7821
+        },
+        {
+          "id": 338216,
+          "transaction_date": "2018-05-29 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "THE BARGAINS GROUP",
+          "purpose": "ORDER 528 T-SHIRTS (M-2XL)AND 400-3 PK WHITE SOCKS. (BG SPLIT THE INVOICE INTO TWO PAYMETNS?) FOR DON MILLS CIVITAN RESP",
+          "cents": 157760
+        },
+        {
+          "id": 338217,
+          "transaction_date": "2018-05-29 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "THE BARGAINS GROUP",
+          "purpose": "ORDER 528 T-SHIRTS (M-2XL)AND 400-3 PK WHITE SOCKS. (BG SPLIT THE INVOICE INTO TWO PAYMETNS?) FOR DON MILLS CIVITAN RESP",
+          "cents": 157760
+        },
+        {
+          "id": 341536,
+          "transaction_date": "2018-06-01 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "THE BARGAINS GROUP",
+          "purpose": "FOR DON MILLS CIVITAN ARENA RESPITE: ASSORTED SIZES OF BOXERS (854)AND 49 SWEAT PANTS, PLUS ASSORTED FEMINAN HYGIENE PRO",
+          "cents": 440192
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

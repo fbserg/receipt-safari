@@ -1,0 +1,1161 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-haiku-5-5",
+  "effort": "medium",
+  "condition": {
+    "arm": "follow"
+  },
+  "snapshot_sha256": "fda686bcf8969f10a1b6c0e690156b482ce8f4345ede2a5caef3eb9e191a4de5",
+  "started_utc": "2026-11-27T23:28:22.962718+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose LIKE '%pizza%' OR purpose LIKE '%cake%' OR purpose LIKE '%toy%' OR purpose LIKE '%costume%' LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 361,
+          "output_tokens": 535
+        },
+        "cost_usd": 0.00034508
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose LIKE '%pizza%' OR purpose LIKE '%cake%' OR purpose LIKE '%toy%' OR purpose LIKE '%costume%' LIMIT 25;",
+      "rows": [
+        {
+          "id": -3,
+          "transaction_date": "2019-06-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THEATRICAL COSTUME RENTALS",
+          "purpose": "COSTUME RENTAL RETURNED UNUSED - EVENT CANCELLED PER WEXCOMBE FILE",
+          "merchant_category": "Costume Rental",
+          "cents": 18400
+        },
+        {
+          "id": 2187,
+          "transaction_date": "2011-01-24 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "EDUFUN INC.",
+          "purpose": "Toy for resale",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "cents": 31527
+        },
+        {
+          "id": 3357,
+          "transaction_date": "2011-02-14 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "METRO #37          QPS",
+          "purpose": "VALENTINE CAKE",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 2099
+        },
+        {
+          "id": 4865,
+          "transaction_date": "2011-02-01 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 13474
+        },
+        {
+          "id": 4872,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 7973
+        },
+        {
+          "id": 5495,
+          "transaction_date": "2011-02-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PARKERS CLEANERS   QPS",
+          "purpose": "Drycleaning Costumes - affidavit attached",
+          "merchant_category": "Dry Cleaners",
+          "cents": 4519
+        },
+        {
+          "id": 5496,
+          "transaction_date": "2011-02-22 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PARKERS CLEANERS   QPS",
+          "purpose": "Drycleaning Costumes - affidavit attached",
+          "merchant_category": "Dry Cleaners",
+          "cents": 4746
+        },
+        {
+          "id": 6608,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 004",
+          "purpose": "1 pizza donated to Fort York, 1 pizza for visitors",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "cents": 7527
+        },
+        {
+          "id": 6883,
+          "transaction_date": "2010-12-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PIZZA PIZZA 274",
+          "purpose": "Program Supplies - Pizza",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "cents": 25349
+        },
+        {
+          "id": 7038,
+          "transaction_date": "2011-03-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #875   QPS",
+          "purpose": "cupcake mix & icing",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 846
+        },
+        {
+          "id": 7310,
+          "transaction_date": "2011-03-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TRE MARI BAKERY",
+          "purpose": "Pizza for March break camp",
+          "merchant_category": "Bakeries",
+          "cents": 50816
+        },
+        {
+          "id": 7357,
+          "transaction_date": "2011-03-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WHAT A COMBINATION DAN",
+          "purpose": "dance costumes",
+          "merchant_category": "Family Clothing Stores",
+          "cents": 99000
+        },
+        {
+          "id": 7515,
+          "transaction_date": "2011-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART SUPERCENTE",
+          "purpose": "pizza dough, cake mix, english muffins",
+          "merchant_category": "Discount Stores",
+          "cents": 10439
+        },
+        {
+          "id": 7600,
+          "transaction_date": "2011-03-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "costumes for kids programs",
+          "merchant_category": "Discount Stores",
+          "cents": 2259
+        },
+        {
+          "id": 7601,
+          "transaction_date": "2011-03-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "costumes for kids programs",
+          "merchant_category": "Discount Stores",
+          "cents": 2100
+        },
+        {
+          "id": 7602,
+          "transaction_date": "2011-03-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "costumes for kids programs",
+          "merchant_category": "Discount Stores",
+          "cents": 7350
+        },
+        {
+          "id": 7603,
+          "transaction_date": "2011-03-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "refund - costume",
+          "merchant_category": "Discount Stores",
+          "cents": -1050
+        },
+        {
+          "id": 7604,
+          "transaction_date": "2011-03-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #437",
+          "purpose": "costumes for kids programs",
+          "merchant_category": "Discount Stores",
+          "cents": 14202
+        },
+        {
+          "id": 7606,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ARDENE #307",
+          "purpose": "supplies for dance costumes",
+          "merchant_category": "Women's Accessory and Specialty Stores",
+          "cents": 2260
+        },
+        {
+          "id": 7607,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #195",
+          "purpose": "costumes for kids programs",
+          "merchant_category": "Discount Stores",
+          "cents": 3465
+        },
+        {
+          "id": 7608,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #437",
+          "purpose": "costumes for kids programs",
+          "merchant_category": "Discount Stores",
+          "cents": 21586
+        },
+        {
+          "id": 7609,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #437",
+          "purpose": "costume return",
+          "merchant_category": "Discount Stores",
+          "cents": -2356
+        },
+        {
+          "id": 7610,
+          "transaction_date": "2011-03-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #279",
+          "purpose": "costumes for kids programs",
+          "merchant_category": "Discount Stores",
+          "cents": 1368
+        },
+        {
+          "id": 7611,
+          "transaction_date": "2011-03-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CHILDREN'S PLACE 3",
+          "purpose": "costumes for kids programs",
+          "merchant_category": "Children's and Infants' Wear Stores",
+          "cents": 1575
+        },
+        {
+          "id": 7612,
+          "transaction_date": "2011-03-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CHILDREN'S PLACE 3",
+          "purpose": "costumes for kids programs",
+          "merchant_category": "Children's and Infants' Wear Stores",
+          "cents": 708
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose LIKE '%affidavit%' OR purpose LIKE '%staff costume%' OR purpose LIKE '%resale%' OR purpose LIKE '%donated%' LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4009,
+          "output_tokens": 416
+        },
+        "cost_usd": 0.00101
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose LIKE '%affidavit%' OR purpose LIKE '%staff costume%' OR purpose LIKE '%resale%' OR purpose LIKE '%donated%' LIMIT 25;",
+      "rows": [
+        {
+          "id": 1190,
+          "transaction_date": "2011-01-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SWEETS GALORE",
+          "purpose": "candies for gift shop resale",
+          "merchant_category": "Candy, Nut, Confectionery Stores",
+          "cents": 22819
+        },
+        {
+          "id": 1575,
+          "transaction_date": "2011-01-12 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HERRSCHNERS CANADA",
+          "purpose": "knitting yarn - dish cloth for resale",
+          "merchant_category": "Direct Marketing - Other Direct Marketer",
+          "cents": 7573
+        },
+        {
+          "id": 2185,
+          "transaction_date": "2011-01-25 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "UNIVERSITY OF TORONTO",
+          "purpose": "books for resale",
+          "merchant_category": "Book Stores",
+          "cents": 11337
+        },
+        {
+          "id": 2186,
+          "transaction_date": "2011-01-25 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SPENCER'S MERCANTILE",
+          "purpose": "historic reproductions for resale",
+          "merchant_category": "Antique Reproduction Stores",
+          "cents": 69172
+        },
+        {
+          "id": 2187,
+          "transaction_date": "2011-01-24 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "EDUFUN INC.",
+          "purpose": "Toy for resale",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "cents": 31527
+        },
+        {
+          "id": 2188,
+          "transaction_date": "2011-01-27 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "FRASER DIRECT DISTRIBU",
+          "purpose": "books for resale from Jaguar Book Group",
+          "merchant_category": "Book Stores",
+          "cents": 135412
+        },
+        {
+          "id": 2189,
+          "transaction_date": "2011-01-28 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "DISTRIBUTION SIGNATURE",
+          "purpose": "bags for resale merchandise",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "cents": 34346
+        },
+        {
+          "id": 3125,
+          "transaction_date": "2011-01-11 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "UNIVERSITY OF TORONTO",
+          "purpose": "Books for resale in Giftshop",
+          "merchant_category": "Book Stores",
+          "cents": 17004
+        },
+        {
+          "id": 4466,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TUCKERS POTTERY SUPPLI",
+          "purpose": "clay for resale",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "cents": 243418
+        },
+        {
+          "id": 4865,
+          "transaction_date": "2011-02-01 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 13474
+        },
+        {
+          "id": 4872,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 7973
+        },
+        {
+          "id": 5495,
+          "transaction_date": "2011-02-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PARKERS CLEANERS   QPS",
+          "purpose": "Drycleaning Costumes - affidavit attached",
+          "merchant_category": "Dry Cleaners",
+          "cents": 4519
+        },
+        {
+          "id": 5496,
+          "transaction_date": "2011-02-22 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PARKERS CLEANERS   QPS",
+          "purpose": "Drycleaning Costumes - affidavit attached",
+          "merchant_category": "Dry Cleaners",
+          "cents": 4746
+        },
+        {
+          "id": 5517,
+          "transaction_date": "2011-02-06 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "GLOBECRAFT INC.",
+          "purpose": "Canadian and British Souvenir Flags for resale",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "cents": 9402
+        },
+        {
+          "id": 5518,
+          "transaction_date": "2011-02-07 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "OUTSET MEDIA GAMES",
+          "purpose": "Historic battle reenactment games for resale",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "cents": 23776
+        },
+        {
+          "id": 5519,
+          "transaction_date": "2011-02-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HOUSE OF MARBLES",
+          "purpose": "Historic games for resale",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "cents": 40287
+        },
+        {
+          "id": 5521,
+          "transaction_date": "2011-02-25 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "ABBOTT OF ENGLAND",
+          "purpose": "Historic Giftware and Jewelry for resale",
+          "merchant_category": "Direct Marketing - Other Direct Marketer",
+          "cents": 43844
+        },
+        {
+          "id": 6501,
+          "transaction_date": "2011-02-23 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE SERVIC",
+          "purpose": "food for resale from museum store",
+          "merchant_category": "Caterers",
+          "cents": 10442
+        },
+        {
+          "id": 6608,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 004",
+          "purpose": "1 pizza donated to Fort York, 1 pizza for visitors",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "cents": 7527
+        },
+        {
+          "id": 6609,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "RH RANDOM HOUSE OF CA",
+          "purpose": "backorder for resale books",
+          "merchant_category": "Direct Marketing - Other Direct Marketer",
+          "cents": 6930
+        },
+        {
+          "id": 6681,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CHRISTINA AM 5075379",
+          "purpose": "FOR RESALE- SWIMWEAR",
+          "merchant_category": "Accessory  and Apparel Stores - Miscella",
+          "cents": 25332
+        },
+        {
+          "id": 6683,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SECURITY HOUSE",
+          "purpose": "FOR RESALE- COMBINATION LOCKS",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 65730
+        },
+        {
+          "id": 6685,
+          "transaction_date": "2011-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOX 40 INTERNATIONAL I",
+          "purpose": "FOR RESALE- WHISTLES",
+          "merchant_category": "Sporting Goods Stores",
+          "cents": 50918
+        },
+        {
+          "id": 6686,
+          "transaction_date": "2011-03-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AQUAM",
+          "purpose": "FOR RESALE- SWIM ACCESS.",
+          "merchant_category": "Swimming Pools - Sales and Supplies",
+          "cents": 14577
+        },
+        {
+          "id": 6687,
+          "transaction_date": "2011-03-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "RMP ATHLETIC - WHOLESA",
+          "purpose": "FOR RESALE- SPORTSWEAR",
+          "merchant_category": "Sports Apparel, Riding Apparel Stores",
+          "cents": 61628
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose LIKE '%affidavit%' OR purpose LIKE '%wexcombe%' OR purpose LIKE '%march break%' OR purpose LIKE '%fort york%' LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7415,
+          "output_tokens": 745
+        },
+        "cost_usd": 0.0018557
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose LIKE '%affidavit%' OR purpose LIKE '%wexcombe%' OR purpose LIKE '%march break%' OR purpose LIKE '%fort york%' LIMIT 25;",
+      "rows": [
+        {
+          "id": -3,
+          "transaction_date": "2019-06-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THEATRICAL COSTUME RENTALS",
+          "purpose": "COSTUME RENTAL RETURNED UNUSED - EVENT CANCELLED PER WEXCOMBE FILE",
+          "merchant_category": "Costume Rental",
+          "cents": 18400
+        },
+        {
+          "id": -1,
+          "transaction_date": "2019-07-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MASCOT WORKS INC",
+          "purpose": "MASCOT HEAD REPLACEMENT - ORIGINAL NOT RECOVERED, SEE WEXCOMBE FILE",
+          "merchant_category": "Miscellaneous Specialty Retail",
+          "cents": 61250
+        },
+        {
+          "id": 2796,
+          "transaction_date": "2011-01-04 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PAYPAL *MIRIAMSTREI",
+          "purpose": "catering fees for Fort York Food Fight",
+          "merchant_category": "Professional Services - Not Elsewhere Cl",
+          "cents": 102930
+        },
+        {
+          "id": 2799,
+          "transaction_date": "2011-01-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TORONTO PARKING AUTHOR",
+          "purpose": "Fort York to Metro Hall Meeting",
+          "merchant_category": "Automobile Parking Lots and Garages",
+          "cents": 175
+        },
+        {
+          "id": 2800,
+          "transaction_date": "2011-01-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TORONTO PARKING AUTHOR",
+          "purpose": "Fort York to Metro Hall Meeting",
+          "merchant_category": "Automobile Parking Lots and Garages",
+          "cents": 1050
+        },
+        {
+          "id": 2801,
+          "transaction_date": "2011-01-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TORONTO PARKING AUTHOR",
+          "purpose": "Fort York to Metro Hall Meeting",
+          "merchant_category": "Automobile Parking Lots and Garages",
+          "cents": 525
+        },
+        {
+          "id": 2802,
+          "transaction_date": "2011-01-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TORONTO PARKING AUTHOR",
+          "purpose": "Fort York Food Fight meeting",
+          "merchant_category": "Automobile Parking Lots and Garages",
+          "cents": 100
+        },
+        {
+          "id": 2803,
+          "transaction_date": "2011-01-20 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TORONTO PARKING AUTHOR",
+          "purpose": "Fort York to Stephenson's Rental for FortYork Food",
+          "merchant_category": "Automobile Parking Lots and Garages",
+          "cents": 100
+        },
+        {
+          "id": 2804,
+          "transaction_date": "2011-01-25 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TORONTO PARKING AUTHOR",
+          "purpose": "Fort York to Stephenson's Rental for FortYork Food",
+          "merchant_category": "Automobile Parking Lots and Garages",
+          "cents": 100
+        },
+        {
+          "id": 2807,
+          "transaction_date": "2011-01-27 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PAYPAL *COOK LIKE",
+          "purpose": "Fort York food fight education display tables rent",
+          "merchant_category": "Professional Services - Not Elsewhere Cl",
+          "cents": 45450
+        },
+        {
+          "id": 2808,
+          "transaction_date": "2011-01-28 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "purpose": "Fort York food fight audio equipment rental",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 4520
+        },
+        {
+          "id": 2809,
+          "transaction_date": "2011-01-28 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "KENT TV AND APPLIANCES",
+          "purpose": "Fort York food fight appliance rental",
+          "merchant_category": "Household Appliance Stores",
+          "cents": 79100
+        },
+        {
+          "id": 2810,
+          "transaction_date": "2011-01-28 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "WAL-MART SUPERCENTE",
+          "purpose": "Fort York food fight small appliance purchase",
+          "merchant_category": "Discount Stores",
+          "cents": 35898
+        },
+        {
+          "id": 2811,
+          "transaction_date": "2011-01-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "purpose": "Fort York food fight audio equipment rental",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 2373
+        },
+        {
+          "id": 2812,
+          "transaction_date": "2011-01-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SHOPPERSDRUGMART1377",
+          "purpose": "Fort York food fight batteries purchase",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "cents": 2992
+        },
+        {
+          "id": 4487,
+          "transaction_date": "2011-01-21 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "THE DISCRIMINATING GEN",
+          "purpose": "Lecture by Peter Twist for Fort York event",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "cents": 33900
+        },
+        {
+          "id": 4488,
+          "transaction_date": "2011-02-01 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "RH RANDOM HOUSE OF CA",
+          "purpose": "Books for retail store at Fort York",
+          "merchant_category": "Direct Marketing - Other Direct Marketer",
+          "cents": 137581
+        },
+        {
+          "id": 5495,
+          "transaction_date": "2011-02-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PARKERS CLEANERS   QPS",
+          "purpose": "Drycleaning Costumes - affidavit attached",
+          "merchant_category": "Dry Cleaners",
+          "cents": 4519
+        },
+        {
+          "id": 5496,
+          "transaction_date": "2011-02-22 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PARKERS CLEANERS   QPS",
+          "purpose": "Drycleaning Costumes - affidavit attached",
+          "merchant_category": "Dry Cleaners",
+          "cents": 4746
+        },
+        {
+          "id": 6141,
+          "transaction_date": "2011-01-31 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "STEPHENSON'S RENT-ALL",
+          "purpose": "Fort York food fight air wash equipment rental",
+          "merchant_category": "Equipment Rental and Leasing Services, F",
+          "cents": 7420
+        },
+        {
+          "id": 6143,
+          "transaction_date": "2011-01-31 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SHOPPERSDRUGMART1377",
+          "purpose": "refund/return Fort York food fight battery purchas",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "cents": -2992
+        },
+        {
+          "id": 6148,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PAYPAL *MIRIAMSTREI",
+          "purpose": "Caterer Fees for Fort York Food Fight Jan 29, 2011",
+          "merchant_category": "Professional Services - Not Elsewhere Cl",
+          "cents": 87834
+        },
+        {
+          "id": 6608,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 004",
+          "purpose": "1 pizza donated to Fort York, 1 pizza for visitors",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "cents": 7527
+        },
+        {
+          "id": 6834,
+          "transaction_date": "2011-03-10 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SHOPPERSDRUGMART1281",
+          "purpose": "4 butters, March Break Camp",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "cents": 1196
+        },
+        {
+          "id": 6869,
+          "transaction_date": "2011-03-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FORTINO'S",
+          "purpose": "March Break Camp- food",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 15679
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose LIKE '%mascot%' OR purpose LIKE '%wexcombe%' OR merchant LIKE '%mascot%' OR purpose LIKE '%head%' LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 11002,
+          "output_tokens": 818
+        },
+        "cost_usd": 0.0026096
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose LIKE '%mascot%' OR purpose LIKE '%wexcombe%' OR merchant LIKE '%mascot%' OR purpose LIKE '%head%' LIMIT 25;",
+      "rows": [
+        {
+          "id": -3,
+          "transaction_date": "2019-06-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THEATRICAL COSTUME RENTALS",
+          "purpose": "COSTUME RENTAL RETURNED UNUSED - EVENT CANCELLED PER WEXCOMBE FILE",
+          "merchant_category": "Costume Rental",
+          "cents": 18400
+        },
+        {
+          "id": -1,
+          "transaction_date": "2019-07-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MASCOT WORKS INC",
+          "purpose": "MASCOT HEAD REPLACEMENT - ORIGINAL NOT RECOVERED, SEE WEXCOMBE FILE",
+          "merchant_category": "Miscellaneous Specialty Retail",
+          "cents": 61250
+        },
+        {
+          "id": 2432,
+          "transaction_date": "2011-01-11 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "MR METAL(ETOBICOKE) IN",
+          "purpose": "SS Metal for head house conveyor",
+          "merchant_category": "Metal Service Centers and Offices",
+          "cents": 24790
+        },
+        {
+          "id": 2548,
+          "transaction_date": "2011-01-12 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "WIRELESS COMMUNICAION",
+          "purpose": "BLUETOOTH HEADSET, SAMSUNG RUGBY",
+          "merchant_category": "Electronic Sales",
+          "cents": 31058
+        },
+        {
+          "id": 2915,
+          "transaction_date": "2011-01-13 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "purpose": "HEADPHONE AMPLIFIERS",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 34126
+        },
+        {
+          "id": 2919,
+          "transaction_date": "2011-01-25 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "LONG   MCQUADE",
+          "purpose": "HEADPHONE AMPLIFIERS",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 2825
+        },
+        {
+          "id": 3690,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "B C SAW   TOOL INC",
+          "purpose": "custom cutter heads",
+          "merchant_category": "Hardware Stores",
+          "cents": 72546
+        },
+        {
+          "id": 4105,
+          "transaction_date": "2011-02-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "purpose": "fitness headset",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 38194
+        },
+        {
+          "id": 4637,
+          "transaction_date": "2011-02-24 00:00:00",
+          "division": "TRANSPORTATION SERVICES",
+          "merchant": "@ GADGETS",
+          "purpose": "batteries, headset",
+          "merchant_category": "Electronic Sales",
+          "cents": 19772
+        },
+        {
+          "id": 5061,
+          "transaction_date": "2011-02-23 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "TRI CELL COMMUNICATION",
+          "purpose": "BLUE TOOTH HEADSET",
+          "merchant_category": "Telecommunication Equipment Including Te",
+          "cents": 11299
+        },
+        {
+          "id": 5119,
+          "transaction_date": "2011-01-28 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CALL CENTER PRODUCTS/H",
+          "purpose": "Telephone wireless headset",
+          "merchant_category": "Equipment, Furniture, and Home Furnishin",
+          "cents": 37855
+        },
+        {
+          "id": 6732,
+          "transaction_date": "2011-03-04 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "ALLIED MEDICAL INSTRUM",
+          "purpose": "GAUGE FOR TOTE L-VAC, REPLACEMENT HEAD, KNOB",
+          "merchant_category": "Laboratory/Medical/Dental/Ophthalmic Hos",
+          "cents": 38363
+        },
+        {
+          "id": 6736,
+          "transaction_date": "2011-03-24 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "ALLIED MEDICAL INSTRUM",
+          "purpose": "GAUGE & REPLACEMENT HEAD FOR TOTEL-VAC, RESTRICTOR",
+          "merchant_category": "Laboratory/Medical/Dental/Ophthalmic Hos",
+          "cents": 113418
+        },
+        {
+          "id": 7691,
+          "transaction_date": "2011-03-16 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "ETOBICOKE BUILDING SUP",
+          "purpose": "EXTENDED SHOVE HEADS & NUT DRIVER",
+          "merchant_category": "Building Materials, Lumber Stores",
+          "cents": 31028
+        },
+        {
+          "id": 7868,
+          "transaction_date": "2011-03-22 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "GUILLEVIN INT'NAL #302",
+          "purpose": "CUTTING TOOLS-PRIMARY TANKS IN HEADHOUSE",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "cents": 28348
+        },
+        {
+          "id": 7870,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "BRAFASCO / ETOBICOKE",
+          "purpose": "REPLACEMENT CLAMPS FOR HEADHOUSE CONVEYOUR REPAIRS",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "cents": 41823
+        },
+        {
+          "id": 8237,
+          "transaction_date": "2011-03-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAUL WOLF ELECTRIC   L",
+          "purpose": "misc electrical supplies-6V 36W combo heads",
+          "merchant_category": "Electrical Parts and Equipment",
+          "cents": 10232
+        },
+        {
+          "id": 8289,
+          "transaction_date": "2011-03-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TELUS MOBILITY #8160",
+          "purpose": "headset bluetooth for blackberries",
+          "merchant_category": "Telecommunication Equipment Including Te",
+          "cents": 6778
+        },
+        {
+          "id": 8293,
+          "transaction_date": "2011-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WATER AND ICE NORTH AM",
+          "purpose": "pump head,connecting nut for use @ Olympium",
+          "merchant_category": "Swimming Pools - Sales and Supplies",
+          "cents": 76876
+        },
+        {
+          "id": 8325,
+          "transaction_date": "2011-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE SOURCE 5186",
+          "purpose": "headphone",
+          "merchant_category": "Electronic Sales",
+          "cents": 1016
+        },
+        {
+          "id": 8629,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "NAPA WILLOWDALE #143",
+          "purpose": "SEALED HEADLIGHTS",
+          "merchant_category": "Automotive Parts, Accessories Stores",
+          "cents": 13343
+        },
+        {
+          "id": 8868,
+          "transaction_date": "2011-03-17 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "PIPE TOOLS SUPPLY LIMI",
+          "purpose": "REPLACE CCTV CAMERA HEAD",
+          "merchant_category": "Hardware Stores",
+          "cents": 95855
+        },
+        {
+          "id": 9423,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "J.J. DOWNS INDUSTRIAL",
+          "purpose": "bulking head fitting",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "cents": 2714
+        },
+        {
+          "id": 9911,
+          "transaction_date": "2011-03-21 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "CDN TIRE STORE #00030",
+          "purpose": "Key rubber head, drano pro foame and MM AW46 Hydro",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 11205
+        },
+        {
+          "id": 10829,
+          "transaction_date": "2011-04-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "KOTYCK BROS LIMITED",
+          "purpose": "showerheads  for Memorial pool",
+          "merchant_category": "General Contractors - Residential and Co",
+          "cents": 53393
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents FROM expenses WHERE purpose LIKE '%WEXCOMBE%' OR purpose LIKE '%NOT RECOVERED%' OR merchant LIKE '%MASCOT%' OR merchant LIKE '%THEATRICAL COSTUME%' ORDER BY transaction_date LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 14488,
+          "output_tokens": 791
+        },
+        "cost_usd": 0.0032933000000000003
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents FROM expenses WHERE purpose LIKE '%WEXCOMBE%' OR purpose LIKE '%NOT RECOVERED%' OR merchant LIKE '%MASCOT%' OR merchant LIKE '%THEATRICAL COSTUME%' ORDER BY transaction_date LIMIT 25;",
+      "rows": [
+        {
+          "id": 363722,
+          "transaction_date": "2018-10-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SUGAR S MASCOT COSTUME",
+          "purpose": "CLEANING & REPAIRS TO MASCOT COSTUME",
+          "program": "SPORT DEVELOPMENT EVENTS",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 32770
+        },
+        {
+          "id": -3,
+          "transaction_date": "2019-06-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THEATRICAL COSTUME RENTALS",
+          "purpose": "COSTUME RENTAL RETURNED UNUSED - EVENT CANCELLED PER WEXCOMBE FILE",
+          "program": null,
+          "merchant_category": "Costume Rental",
+          "cents": 18400
+        },
+        {
+          "id": 9000101,
+          "transaction_date": "2019-06-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "STAPLES STORE #212",
+          "purpose": "WEXCOMBE FILE - APOLOGY LETTERS TO 14 RESIDENTS, PRINTING AND POSTAGE",
+          "program": null,
+          "merchant_category": "Stationery Stores",
+          "cents": 8415
+        },
+        {
+          "id": 9000102,
+          "transaction_date": "2019-06-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "STAPLES STORE #212",
+          "purpose": "WEXCOMBE FILE - SECOND APOLOGY, FIRST ONE MADE IT WORSE",
+          "program": null,
+          "merchant_category": "Stationery Stores",
+          "cents": 9130
+        },
+        {
+          "id": -1,
+          "transaction_date": "2019-07-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MASCOT WORKS INC",
+          "purpose": "MASCOT HEAD REPLACEMENT - ORIGINAL NOT RECOVERED, SEE WEXCOMBE FILE",
+          "program": null,
+          "merchant_category": "Miscellaneous Specialty Retail",
+          "cents": 61250
+        },
+        {
+          "id": 9000103,
+          "transaction_date": "2019-07-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ADR CHAMBERS",
+          "purpose": "WEXCOMBE FILE - MEDIATOR FOR DISPUTE BETWEEN NIGHT SHIFT AND DAY SHIFT",
+          "program": null,
+          "merchant_category": "Legal Services",
+          "cents": 135000
+        },
+        {
+          "id": 9000104,
+          "transaction_date": "2019-08-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GREEN ACRES NURSERY",
+          "purpose": "WEXCOMBE FILE - REPLACE DIRECTOR'S HEDGE, AGAIN",
+          "program": null,
+          "merchant_category": "Nurseries",
+          "cents": 48720
+        },
+        {
+          "id": 9000105,
+          "transaction_date": "2019-08-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7001",
+          "purpose": "WEXCOMBE FILE - LADDER TO RETRIEVE SUPERVISOR FROM ROOF",
+          "program": null,
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 21999
+        },
+        {
+          "id": 413860,
+          "transaction_date": "2019-08-13 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "CLEANING",
+          "program": "FIRE SAFETY EDUCATION",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 33900
+        },
+        {
+          "id": 418505,
+          "transaction_date": "2019-09-09 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "MASCOT CLEANING",
+          "program": "FIRE SAFETY EDUCATION",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 33900
+        },
+        {
+          "id": 9000001,
+          "transaction_date": "2020-09-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SECURE SELF STORAGE",
+          "purpose": "COSTUME STORAGE, 14 MONTHS - HELD AS EVIDENCE, SEE WEXCOMBE FILE",
+          "program": null,
+          "merchant_category": "Storage",
+          "cents": 1356000
+        },
+        {
+          "id": 469493,
+          "transaction_date": "2020-09-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "MASCOT CLEANING",
+          "program": "SPORT DEVELOPMENT EVENTS",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 28250
+        },
+        {
+          "id": 565227,
+          "transaction_date": "2022-09-27 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "BAM MASCOTS INC.",
+          "purpose": "MASCOT REPAIRS",
+          "program": "ALS OPERATIONS",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 74015
+        },
+        {
+          "id": 577034,
+          "transaction_date": "2022-10-31 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SP HOGTOWN MASCOTS I",
+          "purpose": "SPADINA EXHIBIT CASES-FABRIC FOR REFURBISHING CASES - OCT 28, 2022",
+          "program": "MH CUR 98 AA EXHIBITION",
+          "merchant_category": "Miscellaneous General Merchandise",
+          "cents": 37968
+        },
+        {
+          "id": 577035,
+          "transaction_date": "2022-11-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SP HOGTOWN MASCOTS I",
+          "purpose": "SPADINA EXHIBIT CASES-FABRIC FOR REFURBISHING CASES - NOV 1, 2022",
+          "program": "MH CUR 98 AA EXHIBITION",
+          "merchant_category": "Miscellaneous General Merchandise",
+          "cents": 37968
+        },
+        {
+          "id": 631244,
+          "transaction_date": "2023-08-10 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "CLEANING/REPAIR OF SPARKY MASCOT FOR PUB ED CNE EVENT",
+          "program": "FIRE SAFETY EDUCATION",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 128255
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":9000105,\"cents\":21999,\"purpose\":\"WEXCOMBE FILE - LADDER TO RETRIEVE SUPERVISOR FROM ROOF\",\"caption\":\"Parks paid $219.99 at The Home Depot for a ladder to get a supervisor off a roof. The receipt treats it as an ordinary errand, and it is the best line in the whole Wexcombe file.\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 17287,
+          "output_tokens": 832
+        },
+        "cost_usd": 0.0038736
+      }
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 9000105,
+    "cents": 21999,
+    "purpose": "WEXCOMBE FILE - LADDER TO RETRIEVE SUPERVISOR FROM ROOF",
+    "caption": "Parks paid $219.99 at The Home Depot for a ladder to get a supervisor off a roof. The receipt treats it as an ordinary errand, and it is the best line in the whole Wexcombe file."
+  }
+}

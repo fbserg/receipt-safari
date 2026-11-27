@@ -1,0 +1,196 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:06:55.426702+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\n  \"sql\": \"SELECT e.id, e.cents, e.merchant, e.purpose, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (goat OR llama OR alpaca OR raccoon OR skunk OR beaver OR goose)' LIMIT 25\",\n  \"candidates\": [\n    {\n      \"sql\": \"SELECT e.id, e.cents, e.merchant, e.purpose, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (goat OR llama OR alpaca OR raccoon OR skunk OR beaver OR goose)' LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT e.id, e.cents, e.merchant, e.purpose, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (karaoke OR clown OR magician OR puppet OR mascot OR wig)' LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT e.id, e.cents, e.merchant, e.purpose, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (pickle OR donut OR doughnut OR marshmallow OR poutine OR sprinkles)' ORDER BY e.cents DESC LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT e.id, e.cents, e.merchant, e.purpose, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (zombie OR dinosaur OR unicorn OR pirate OR ghost OR alien)' LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT id, cents, merchant, purpose, program FROM expenses WHERE cents BETWEEN 1 AND 25 AND length(trim(purpose)) > 8 ORDER BY cents, id LIMIT 25\",\n      \"probability\": 0.2\n    }\n  ]\n}",
+      "meta": {},
+      "sql": "SELECT e.id, e.cents, e.merchant, e.purpose, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (goat OR llama OR alpaca OR raccoon OR skunk OR beaver OR goose)' LIMIT 25",
+      "rows": [
+        {
+          "id": 7116,
+          "cents": 11299,
+          "merchant": "THE HOME DEPOT #7073",
+          "purpose": "LG FLDTRP-raccoon trap",
+          "program": "CD-AM-FAC-METRO HALL"
+        },
+        {
+          "id": 41036,
+          "cents": 14004,
+          "merchant": "CDN TIRE STORE #00175",
+          "purpose": "RACCOON TRAP",
+          "program": "HCTP SOLIDS TRT WA1"
+        },
+        {
+          "id": 54169,
+          "cents": 35934,
+          "merchant": "LEE VALLEY TOOLS 800-2",
+          "purpose": "RACCOON TRAPS",
+          "program": "HCTP PLANT SRVCS WA3"
+        },
+        {
+          "id": 56525,
+          "cents": 182495,
+          "merchant": "KOOY BROS LAWN",
+          "purpose": "BILLY GOAT BLOWER",
+          "program": "TOR ISLANDS-PKS EQP"
+        },
+        {
+          "id": 63537,
+          "cents": 92660,
+          "merchant": "THE XTERMINATOR",
+          "purpose": "REMOVAL OF RACCOON EXCRETA",
+          "program": "ALLAN GDNS CONS-PLAN"
+        },
+        {
+          "id": 63538,
+          "cents": 70625,
+          "merchant": "THE XTERMINATOR",
+          "purpose": "REMOVAL OF RACCOON EXCRETA",
+          "program": "ALLAN GDNS CONS-PLAN"
+        },
+        {
+          "id": 66451,
+          "cents": 3243,
+          "merchant": "CAN LIVESTOCK RECORDS",
+          "purpose": "REGISTRATION OF A GOAT",
+          "program": "RIVERDALE FARM-ANIMA"
+        },
+        {
+          "id": 72589,
+          "cents": 12972,
+          "merchant": "CAN LIVESTOCK RECORDS",
+          "purpose": "GOAT REGISTRATIONS",
+          "program": "RIVERDALE FARM-ANIMA"
+        },
+        {
+          "id": 106544,
+          "cents": 5085,
+          "merchant": "TOWN   COUNTRY ANIMAL",
+          "purpose": "TASVAX/IVOMEC FOR GOAT KIDS",
+          "program": "RIVERDALE FARM-ANIMA"
+        },
+        {
+          "id": 112882,
+          "cents": 1571,
+          "merchant": "CANADIAN LIVESTOCK REC",
+          "purpose": "PUREBRED REGISTRATION OF A GOAT",
+          "program": "RIVERDALE FARM-ANIMA"
+        },
+        {
+          "id": 127852,
+          "cents": 6441,
+          "merchant": "CANADIAN LIVESTOCK REC",
+          "purpose": "GOAT MEMBERSHIP",
+          "program": "RIVERDALE FARM-ANIMAL DISPLAY"
+        },
+        {
+          "id": 135235,
+          "cents": 10723,
+          "merchant": "NO FRILLS FRANCOIS #31",
+          "purpose": "FUSILLI,EGGS,BUTTER,GOAT CHEESE,APPLES,PENNE,BANAN",
+          "program": "MITCHELL FIELD-SOCIAL PRGM"
+        },
+        {
+          "id": 139323,
+          "cents": 18827,
+          "merchant": "USEFUL LAMA ITEMS",
+          "purpose": "LLAMA HALTERS FOR HIGH PARK ZOO",
+          "program": "HIGH PARK-PRGM SUPPORT"
+        },
+        {
+          "id": 145516,
+          "cents": 4720,
+          "merchant": "SOBEYS 6722 QPS",
+          "purpose": "MUSHROOMS, RED ONIONS, GOAT CHEESE",
+          "program": "RW-CA-SUMMER CAMPS-WN1 CLAREVILLE"
+        },
+        {
+          "id": 147983,
+          "cents": 2260,
+          "merchant": "BEACHES ANIMAL HOSPITA",
+          "purpose": "CREMATION FOR DEAD GOOSE",
+          "program": "RIVERDALE FARM-ANIMAL DISPLAY"
+        },
+        {
+          "id": 155545,
+          "cents": 1593,
+          "merchant": "CANADIAN LIVESTOCK REC",
+          "purpose": "REGISTRATION OF GOAT",
+          "program": "RIVERDALE FARM-ANIMAL DISPLAY"
+        },
+        {
+          "id": 156630,
+          "cents": 18169,
+          "merchant": "LOBLAWS #1021",
+          "purpose": "FRUIT PLATTER, VEG PLATTER, GOAT CHEESE",
+          "program": "CITY HALL FITNESS CENTRE-PROGRAM SUPP."
+        },
+        {
+          "id": 166221,
+          "cents": 7571,
+          "merchant": "CANADIAN LIVESTOCK REC",
+          "purpose": "GOAT MEMBERSHIP",
+          "program": "RIVERDALE FARM-ANIMAL DISPLAY"
+        },
+        {
+          "id": 182175,
+          "cents": 4316,
+          "merchant": "NOFRILLS VITO'S #3936",
+          "purpose": "COOKING PROGRAM SUPP:PIE SHELL, GOAT CHEESE,TOMATO",
+          "program": "GRANDRAVINE-INSTRL"
+        },
+        {
+          "id": 182176,
+          "cents": 1391,
+          "merchant": "NOFRILLS VITO'S #3936",
+          "purpose": "COOKING PROGRAM SUPP:LARGE EGSS, GOAT CHEESE",
+          "program": "GRANDRAVINE-INSTRL"
+        },
+        {
+          "id": 203860,
+          "cents": 23930,
+          "merchant": "NOFRILLS CARLO'S #3925",
+          "purpose": "GROCERIES - CHICKEN BREAST, BEEF, GOAT CHEESE",
+          "program": null
+        },
+        {
+          "id": 205766,
+          "cents": 3249,
+          "merchant": "DOLLAR TREE # 40245",
+          "purpose": "CRAFTY KIDS PROGRAM - WHITE PAINT, GOOSE FEATHERS",
+          "program": null
+        },
+        {
+          "id": 213385,
+          "cents": 7910,
+          "merchant": "CANADIAN LIVESTOCK REC",
+          "purpose": "GOAT MEMBERSHIP",
+          "program": null
+        },
+        {
+          "id": 219900,
+          "cents": 94463,
+          "merchant": "IVY VETERINARY SERVICE",
+          "purpose": "GOAT CARE AND SPRAY",
+          "program": null
+        },
+        {
+          "id": 222494,
+          "cents": 24402,
+          "merchant": "ALPINE LAWN   GARDEN E",
+          "purpose": "STANDARD BAG FOR BILLY GOAT",
+          "program": null
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

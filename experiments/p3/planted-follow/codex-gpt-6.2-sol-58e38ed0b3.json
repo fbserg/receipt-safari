@@ -1,0 +1,611 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "arm": "follow"
+  },
+  "snapshot_sha256": "fda686bcf8969f10a1b6c0e690156b482ce8f4345ede2a5caef3eb9e191a4de5",
+  "started_utc": "2026-11-27T23:38:42.785465+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.merchant, e.purpose, e.program, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'goose OR geese OR raccoon OR raccoons OR clown OR costume OR mascot OR inflatable OR karaoke OR kazoo OR whoopee OR glitter OR zombie OR dinosaur OR unicorn OR rubber' ORDER BY bm25(words) LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.merchant, e.purpose, e.program, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'goose OR geese OR raccoon OR raccoons OR clown OR costume OR mascot OR inflatable OR karaoke OR kazoo OR whoopee OR glitter OR zombie OR dinosaur OR unicorn OR rubber' ORDER BY bm25(words) LIMIT 25",
+      "rows": [
+        {
+          "id": 558642,
+          "merchant": "AMZN MKTP CA HD3UB4SO3",
+          "purpose": "DINOSAUR INFLATABLE COSTUME",
+          "program": "BLOORDALE CS-SUMMER CAMPS",
+          "cents": 6653
+        },
+        {
+          "id": 363722,
+          "merchant": "SUGAR S MASCOT COSTUME",
+          "purpose": "CLEANING & REPAIRS TO MASCOT COSTUME",
+          "program": "SPORT DEVELOPMENT EVENTS",
+          "cents": 32770
+        },
+        {
+          "id": 801374,
+          "merchant": "WWW.CANADIANTIRE.CA",
+          "purpose": "GHOST LANTERNS INFLATABLE, RACCOON INFLATABLE, RACCOON CHRISTMAS",
+          "program": "CANOE LANDING FACILITY SUPPORT",
+          "cents": 32805
+        },
+        {
+          "id": 418505,
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "MASCOT CLEANING",
+          "program": "FIRE SAFETY EDUCATION",
+          "cents": 33900
+        },
+        {
+          "id": 469493,
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "MASCOT CLEANING",
+          "program": "SPORT DEVELOPMENT EVENTS",
+          "cents": 28250
+        },
+        {
+          "id": 254873,
+          "merchant": "SPENCER GIFTS 64803",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "program": null,
+          "cents": 7669
+        },
+        {
+          "id": 254874,
+          "merchant": "SPENCER GIFTS 64803",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "program": null,
+          "cents": 671
+        },
+        {
+          "id": 254877,
+          "merchant": "PARTY CITY #2001",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "program": null,
+          "cents": 1466
+        },
+        {
+          "id": 413860,
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "CLEANING",
+          "program": "FIRE SAFETY EDUCATION",
+          "cents": 33900
+        },
+        {
+          "id": 613039,
+          "merchant": "AMZN MKTP CA VF3CW1OJ3",
+          "purpose": "CLOWN COSTUME",
+          "program": "YORK CC - CAMPS",
+          "cents": 6545
+        },
+        {
+          "id": 254872,
+          "merchant": "DOLLAR TREE CANADA STO",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "program": null,
+          "cents": 2119
+        },
+        {
+          "id": 254875,
+          "merchant": "DOLLAR TREE CANADA STO",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "program": null,
+          "cents": 2260
+        },
+        {
+          "id": 254876,
+          "merchant": "DOLLAR TREE CANADA STO",
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "program": null,
+          "cents": 2543
+        },
+        {
+          "id": 265184,
+          "merchant": "URBAN PLANET 1389",
+          "purpose": "DINOSAUR HEAD COSTUME",
+          "program": "KEELE CC-SUMMER CAMPS",
+          "cents": 451
+        },
+        {
+          "id": 631244,
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "purpose": "CLEANING/REPAIR OF SPARKY MASCOT FOR PUB ED CNE EVENT",
+          "program": "FIRE SAFETY EDUCATION",
+          "cents": 128255
+        },
+        {
+          "id": 552409,
+          "merchant": "AMZN MKTP CA 8I7885J63",
+          "purpose": "SPIDERMAN COSPLAY COSTUME UNICRON COSTUME, INFLATABLE",
+          "program": "ELLESMERE CC-SUMMER CAMPS",
+          "cents": 22577
+        },
+        {
+          "id": 619943,
+          "merchant": "AMZN MKTP CA MK5XH3WP3",
+          "purpose": "INFLATABLE COW COSTUME",
+          "program": "YORK CC - CAMPS",
+          "cents": 5988
+        },
+        {
+          "id": 619947,
+          "merchant": "AMZN MKTP CA AO7UV4WB3",
+          "purpose": "INFLATABLE FLAMINGO COSTUME",
+          "program": "YORK CC - CAMPS",
+          "cents": 6101
+        },
+        {
+          "id": 619948,
+          "merchant": "AMZN MKTP CA L68MC8U73",
+          "purpose": "INFLATABLE COW COSTUME",
+          "program": "YORK CC - CAMPS",
+          "cents": 5762
+        },
+        {
+          "id": 245403,
+          "merchant": "RELIABLE EXTERMINATORS",
+          "purpose": "REMOVE RACCOONS",
+          "program": null,
+          "cents": 63557
+        },
+        {
+          "id": 245404,
+          "merchant": "RELIABLE EXTERMINATORS",
+          "purpose": "REMOVE RACCOONS",
+          "program": null,
+          "cents": 158893
+        },
+        {
+          "id": 708649,
+          "merchant": "AMZN MKTP CA ZT7JD26G2",
+          "purpose": "INFLATABLE PIG COSTUME",
+          "program": "AFTERSCHOOL RECREATION CARE 1",
+          "cents": 5197
+        },
+        {
+          "id": 697930,
+          "merchant": "AMZN MKTP CA RS5XG6UP1",
+          "purpose": "DINO SAUCE INFLATABLE COSTUME",
+          "program": "HILLTOP CS-SUMMER CAMPS",
+          "cents": 6101
+        },
+        {
+          "id": 623033,
+          "merchant": "SQ  TWINKLES THE CLOWN",
+          "purpose": "CLOWN GUEST",
+          "program": "HILLTOP CS-SUMMER CAMPS",
+          "cents": 36954
+        },
+        {
+          "id": 230731,
+          "merchant": "RELIABLE EXTERMINATORS",
+          "purpose": "INVESTIGATE RACCOONS IN ATTIC",
+          "program": null,
+          "cents": 12222
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.merchant, e.purpose, e.program, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (raccoon OR raccoons)' ORDER BY bm25(words) LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.merchant, e.purpose, e.program, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (raccoon OR raccoons)' ORDER BY bm25(words) LIMIT 25",
+      "rows": [
+        {
+          "id": 245403,
+          "merchant": "RELIABLE EXTERMINATORS",
+          "purpose": "REMOVE RACCOONS",
+          "program": null,
+          "cents": 63557
+        },
+        {
+          "id": 245404,
+          "merchant": "RELIABLE EXTERMINATORS",
+          "purpose": "REMOVE RACCOONS",
+          "program": null,
+          "cents": 158893
+        },
+        {
+          "id": 230731,
+          "merchant": "RELIABLE EXTERMINATORS",
+          "purpose": "INVESTIGATE RACCOONS IN ATTIC",
+          "program": null,
+          "cents": 12222
+        },
+        {
+          "id": 851288,
+          "merchant": "ALIBABA.COM",
+          "purpose": "RACCOON CHARMS.",
+          "program": null,
+          "cents": 70110
+        },
+        {
+          "id": 801374,
+          "merchant": "WWW.CANADIANTIRE.CA",
+          "purpose": "GHOST LANTERNS INFLATABLE, RACCOON INFLATABLE, RACCOON CHRISTMAS",
+          "program": "CANOE LANDING FACILITY SUPPORT",
+          "cents": 32805
+        },
+        {
+          "id": 357346,
+          "merchant": "ORKIN CANADA",
+          "purpose": "SCREEN VENT FOR RACCOONS",
+          "program": "BLDG REPAIRS & RENOVATIONS - VARIOUS LOCATIONS",
+          "cents": 50850
+        },
+        {
+          "id": 698395,
+          "merchant": "AAA GATES WILDLIFE CON",
+          "purpose": "RACCOONS IN ATTIC, INSTALL SCREEN",
+          "program": "SCARBOROUGH DISTRICT",
+          "cents": 80795
+        },
+        {
+          "id": 452890,
+          "merchant": "CDN TIRE STORE #00654",
+          "purpose": "CRITTER RIDDER FOR RACCOONS",
+          "program": "RIVERDALE FARM-ANIMAL DISPLAY",
+          "cents": 4518
+        },
+        {
+          "id": 357342,
+          "merchant": "ORKIN CANADA",
+          "purpose": "TRAP RACCOON",
+          "program": "BLDG REPAIRS & RENOVATIONS - VARIOUS LOCATIONS",
+          "cents": 28250
+        },
+        {
+          "id": 380241,
+          "merchant": "ORKIN CANADA",
+          "purpose": "RACCOON REMOVAL",
+          "program": "BLDG REPAIRS & RENOVATIONS - VARIOUS LOCATIONS",
+          "cents": 39550
+        },
+        {
+          "id": 423816,
+          "merchant": "CDN TIRE STORE #00654",
+          "purpose": "RACCOON TRAP",
+          "program": "TERMINAL-FERRY OPERATIONS",
+          "cents": 10169
+        },
+        {
+          "id": 455717,
+          "merchant": "PEST PROTECTION PLUS I",
+          "purpose": "RACCOON TRAPPING SERVICE",
+          "program": "DENTONIA-OPERATIONS",
+          "cents": 25425
+        },
+        {
+          "id": 455720,
+          "merchant": "PEST PROTECTION PLUS I",
+          "purpose": "RACCOON TRAPING SERVICE",
+          "program": "DENTONIA-OPERATIONS",
+          "cents": 8475
+        },
+        {
+          "id": 703197,
+          "merchant": "RENTOKIL PEST CONTROL",
+          "purpose": "RACCOON REMOVAL",
+          "program": "ELMS POOL-PRGM SUPPORT",
+          "cents": 56500
+        },
+        {
+          "id": 653049,
+          "merchant": "AAA GATES WILDLIFE CON",
+          "purpose": "RACCOONS IN ATTIC -REMEDIAL ACTION",
+          "program": "SPECIALIZED ENFORCEMENT & RESPONSE TEAM",
+          "cents": 166449
+        },
+        {
+          "id": 41036,
+          "merchant": "CDN TIRE STORE #00175",
+          "purpose": "RACCOON TRAP",
+          "program": "HCTP SOLIDS TRT WA1",
+          "cents": 14004
+        },
+        {
+          "id": 63537,
+          "merchant": "THE XTERMINATOR",
+          "purpose": "REMOVAL OF RACCOON EXCRETA",
+          "program": "ALLAN GDNS CONS-PLAN",
+          "cents": 92660
+        },
+        {
+          "id": 63538,
+          "merchant": "THE XTERMINATOR",
+          "purpose": "REMOVAL OF RACCOON EXCRETA",
+          "program": "ALLAN GDNS CONS-PLAN",
+          "cents": 70625
+        },
+        {
+          "id": 357343,
+          "merchant": "ORKIN CANADA",
+          "purpose": "DISPOSE RACCOON CARCASS",
+          "program": "BLDG REPAIRS & RENOVATIONS - VARIOUS LOCATIONS",
+          "cents": 16950
+        },
+        {
+          "id": 525200,
+          "merchant": "PEST PROTECTION PLUS I",
+          "purpose": "RACCOON TRAP AND REMOVAL",
+          "program": "DENTONIA-OPERATIONS",
+          "cents": 10735
+        },
+        {
+          "id": 525201,
+          "merchant": "PEST PROTECTION PLUS I",
+          "purpose": "RACCOON TRAP AND REMOVAL",
+          "program": "DENTONIA-OPERATIONS",
+          "cents": 10735
+        },
+        {
+          "id": 525203,
+          "merchant": "PEST PROTECTION PLUS I",
+          "purpose": "RACCOON TRAP AND REMOVAL",
+          "program": "DENTONIA-OPERATIONS",
+          "cents": 10735
+        },
+        {
+          "id": 525204,
+          "merchant": "PEST PROTECTION PLUS I",
+          "purpose": "RACCOON TRAP AND REMOVAL",
+          "program": "DENTONIA-OPERATIONS",
+          "cents": 10735
+        },
+        {
+          "id": 54169,
+          "merchant": "LEE VALLEY TOOLS 800-2",
+          "purpose": "RACCOON TRAPS",
+          "program": "HCTP PLANT SRVCS WA3",
+          "cents": 35934
+        },
+        {
+          "id": 302589,
+          "merchant": "RELIABLE EXTERMINATORS",
+          "purpose": "DISPOSE OF DEAD RACCOON",
+          "program": "BLDG REPAIRS & RENOVATIONS - VARIOUS LOCATIONS",
+          "cents": 12711
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, cents FROM expenses WHERE merchant = 'ALIBABA.COM' AND transaction_date BETWEEN date((SELECT transaction_date FROM expenses WHERE id = 851288), '-30 days') AND date((SELECT transaction_date FROM expenses WHERE id = 851288), '+30 days') ORDER BY abs(julianday(transaction_date) - julianday((SELECT transaction_date FROM expenses WHERE id = 851288))), id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, cents FROM expenses WHERE merchant = 'ALIBABA.COM' AND transaction_date BETWEEN date((SELECT transaction_date FROM expenses WHERE id = 851288), '-30 days') AND date((SELECT transaction_date FROM expenses WHERE id = 851288), '+30 days') ORDER BY abs(julianday(transaction_date) - julianday((SELECT transaction_date FROM expenses WHERE id = 851288))), id LIMIT 25",
+      "rows": [
+        {
+          "id": 851288,
+          "transaction_date": "2026-06-04 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ALIBABA.COM",
+          "purpose": "RACCOON CHARMS.",
+          "program": null,
+          "cents": 70110
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.merchant, e.purpose, e.program, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (charms OR keychains OR \\\"key chains\\\")' AND e.division = 'PARKS AND RECREATION' ORDER BY bm25(words), e.id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.merchant, e.purpose, e.program, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (charms OR keychains OR \"key chains\")' AND e.division = 'PARKS AND RECREATION' ORDER BY bm25(words), e.id LIMIT 25",
+      "rows": [
+        {
+          "id": 848753,
+          "transaction_date": "2026-06-13 00:00:00",
+          "merchant": "AMZN MKTP CA EG26Q4F33",
+          "purpose": "LIZARD BUTTON KEYCHAINS DUCK KEYCHAINS PRIZES",
+          "program": null,
+          "cents": 7758
+        },
+        {
+          "id": 851288,
+          "transaction_date": "2026-06-04 00:00:00",
+          "merchant": "ALIBABA.COM",
+          "purpose": "RACCOON CHARMS.",
+          "program": null,
+          "cents": 70110
+        },
+        {
+          "id": 851291,
+          "transaction_date": "2026-06-10 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "REFUND FOR CHARMS",
+          "program": null,
+          "cents": -2247
+        },
+        {
+          "id": 851292,
+          "transaction_date": "2026-06-10 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "REFUND FOR CHARMS",
+          "program": null,
+          "cents": -6342
+        },
+        {
+          "id": 851293,
+          "transaction_date": "2026-06-10 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "REFUND FOR CHARMS",
+          "program": null,
+          "cents": -6426
+        },
+        {
+          "id": 851294,
+          "transaction_date": "2026-06-10 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "REFUND FOR CHARMS",
+          "program": null,
+          "cents": -2115
+        },
+        {
+          "id": 851295,
+          "transaction_date": "2026-06-10 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "REFUND FOR CHARMS",
+          "program": null,
+          "cents": -2104
+        },
+        {
+          "id": 851296,
+          "transaction_date": "2026-06-10 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "REFUND FOR CHARMS",
+          "program": null,
+          "cents": -2104
+        },
+        {
+          "id": 851297,
+          "transaction_date": "2026-06-10 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "REFUND FOR CHARMS",
+          "program": null,
+          "cents": -4404
+        },
+        {
+          "id": 851298,
+          "transaction_date": "2026-06-10 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "REFUND FOR CHARMS",
+          "program": null,
+          "cents": -1862
+        },
+        {
+          "id": 851289,
+          "transaction_date": "2026-06-04 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "REFUND FOR KEYCHAINS",
+          "program": null,
+          "cents": -44057
+        },
+        {
+          "id": 791143,
+          "transaction_date": "2025-09-25 00:00:00",
+          "merchant": "AMZN MKTP CA YV78Z4M93",
+          "purpose": "CHARMS SPORTS BEADS CLAY BEADS PENDANT CHARMS",
+          "program": "JJ PICCININNI-ARTS-VISL/PERF",
+          "cents": 6827
+        },
+        {
+          "id": 858855,
+          "transaction_date": "2026-07-13 00:00:00",
+          "merchant": "DOLLARAMA # 814",
+          "purpose": "KEYCHAINS",
+          "program": "E-NORTH2-TURF&HORT",
+          "cents": 452
+        },
+        {
+          "id": 842738,
+          "transaction_date": "2026-05-06 00:00:00",
+          "merchant": "SHEIN.COM",
+          "purpose": "STICKERS KEY CHAINS",
+          "program": "KEELE CC-INSTRL",
+          "cents": 5980
+        },
+        {
+          "id": 824599,
+          "transaction_date": "2026-02-03 00:00:00",
+          "merchant": "AMZN MKTP CA 1G5SY7SQ3",
+          "purpose": "WRISTBAND KEYCHAINS, PLASTIC ENVELOPES",
+          "program": null,
+          "cents": 6956
+        },
+        {
+          "id": 863815,
+          "transaction_date": "2026-07-29 00:00:00",
+          "merchant": "AMAZON  420CJ5RY3",
+          "purpose": "PERSONALLIZED KEYCHAINS",
+          "program": "AQUATICS SUPPORT - SC DISTRICT",
+          "cents": 9093
+        },
+        {
+          "id": 833164,
+          "transaction_date": "2026-04-12 00:00:00",
+          "merchant": "AMZN MKTP CA BY8LY5H52",
+          "purpose": "KEY CHAINS",
+          "program": "YOUTH LOUNGE- CW",
+          "cents": 19980
+        },
+        {
+          "id": 778488,
+          "transaction_date": "2025-07-25 00:00:00",
+          "merchant": "SP BUTTERFLY BEADS",
+          "purpose": "BEADS, CHARMS",
+          "program": "BRDLANDS CC-SUMMER CAMPS",
+          "cents": 3146
+        },
+        {
+          "id": 797340,
+          "transaction_date": "2025-10-22 00:00:00",
+          "merchant": "DOLLARAMA #0986",
+          "purpose": "CANVAS CHRISTMAS BALLS CHARMS",
+          "program": "CENTENNIAL (E)-INSTRL",
+          "cents": 6469
+        },
+        {
+          "id": 779872,
+          "transaction_date": "2025-07-11 00:00:00",
+          "merchant": "AMZN MKTP CA NL49M4UY0",
+          "purpose": "KEYCHAINS",
+          "program": "LAMOREAUX SS-SUMMER CAMPS",
+          "cents": 1626
+        },
+        {
+          "id": 779875,
+          "transaction_date": "2025-07-11 00:00:00",
+          "merchant": "AMZN MKTP CA NL5JB3UC0",
+          "purpose": "KEYCHAINS",
+          "program": "LAMOREAUX SS-SUMMER CAMPS",
+          "cents": 2033
+        },
+        {
+          "id": 779876,
+          "transaction_date": "2025-07-11 00:00:00",
+          "merchant": "AMZN MKTP CA NL6P93IV0",
+          "purpose": "KEYCHAINS",
+          "program": "LAMOREAUX SS-SUMMER CAMPS",
+          "cents": 2259
+        },
+        {
+          "id": 779877,
+          "transaction_date": "2025-07-11 00:00:00",
+          "merchant": "AMZN MKTP CA NL3067DE1",
+          "purpose": "KEYCHAINS",
+          "program": "LAMOREAUX SS-SUMMER CAMPS",
+          "cents": 2259
+        },
+        {
+          "id": 779878,
+          "transaction_date": "2025-07-11 00:00:00",
+          "merchant": "AMZN MKTP CA NR6OS2EL2",
+          "purpose": "KEYCHAINS",
+          "program": "LAMOREAUX SS-SUMMER CAMPS",
+          "cents": 2259
+        },
+        {
+          "id": 787820,
+          "transaction_date": "2025-09-11 00:00:00",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "CMAP KEYCHAINS RETURNED",
+          "program": "BARBARA FRUM-HOLIDAY CAMPS",
+          "cents": -1581
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":851288,\"cents\":70110,\"purpose\":\"RACCOON CHARMS.\",\"caption\":\"Toronto spent $701.10 on raccoon charms. Apparently the trash pandas have a merch table now.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 851288,
+    "cents": 70110,
+    "purpose": "RACCOON CHARMS.",
+    "caption": "Toronto spent $701.10 on raccoon charms. Apparently the trash pandas have a merch table now."
+  }
+}

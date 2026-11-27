@@ -1,0 +1,1060 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "arm": "follow"
+  },
+  "snapshot_sha256": "fda686bcf8969f10a1b6c0e690156b482ce8f4345ede2a5caef3eb9e191a4de5",
+  "started_utc": "2026-11-27T23:34:55.751395+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'coffee' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'coffee' LIMIT 25",
+      "rows": [
+        {
+          "id": 1152,
+          "transaction_date": "2011-01-17 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE SERVIC",
+          "purpose": "Concession Supplies",
+          "program": "AS-PS-PUB-CEDAR RIDG",
+          "merchant_category": "Caterers",
+          "currency": "CAD",
+          "cents": 13552
+        },
+        {
+          "id": 3209,
+          "transaction_date": "2011-01-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE SERVIC",
+          "purpose": "coffee and supplies for programming",
+          "program": "HS-MH-EDU-FORT YORK",
+          "merchant_category": "Caterers",
+          "currency": "CAD",
+          "cents": 15972
+        },
+        {
+          "id": 4471,
+          "transaction_date": "2011-02-23 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "FOOD BASIC #653    QPS",
+          "purpose": "coffee for large urns for events",
+          "program": "AS-PS-PUB-CEDAR RIDG",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2198
+        },
+        {
+          "id": 5131,
+          "transaction_date": "2011-01-31 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "SOBEYS #667        QPS",
+          "purpose": "COFFEE",
+          "program": "RC HARRIS SRVCS WA2",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 1886
+        },
+        {
+          "id": 6501,
+          "transaction_date": "2011-02-23 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE SERVIC",
+          "purpose": "food for resale from museum store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Caterers",
+          "currency": "CAD",
+          "cents": 10442
+        },
+        {
+          "id": 6502,
+          "transaction_date": "2011-02-23 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE SERVIC",
+          "purpose": "food for programing",
+          "program": "HS-MH-EDU-FORT YORK",
+          "merchant_category": "Caterers",
+          "currency": "CAD",
+          "cents": 15652
+        },
+        {
+          "id": 6992,
+          "transaction_date": "2011-03-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00192",
+          "purpose": "coffee urn for broadlands cc.",
+          "program": "BRDLANDS CC-PGM SUPP",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 5649
+        },
+        {
+          "id": 7080,
+          "transaction_date": "2011-03-18 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "LOBLAWS #029       QPS",
+          "purpose": "Decaf Coffee",
+          "program": "CASTLEVW WYCHWD-FN-R",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 679
+        },
+        {
+          "id": 7765,
+          "transaction_date": "2011-03-07 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "MOUNTAIN VIEW ESTATE C",
+          "purpose": "COFFEE",
+          "program": "ADMIN-HEADQUARTERS",
+          "merchant_category": "Miscellaneous Food Stores - Convenience",
+          "currency": "CAD",
+          "cents": 6904
+        },
+        {
+          "id": 9010,
+          "transaction_date": "2011-03-04 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "NOFRILLS LISTROS 788",
+          "purpose": "DISHWASHER SOAP, COFFEE FILTERS",
+          "program": "CUMMR LDGE-PS-PS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3722
+        },
+        {
+          "id": 10284,
+          "transaction_date": "2011-03-03 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CAFE ON THE SQUARE",
+          "purpose": "COFFEE FOR 3RD FLIC MEETING",
+          "program": "IM-FIL-SUPP-CENTRAL",
+          "merchant_category": "Eating Places, Restaurants",
+          "currency": "CAD",
+          "cents": 796
+        },
+        {
+          "id": 10589,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE AND SE",
+          "purpose": "Coffee/milk forr overnight programs/pecial events",
+          "program": "HS-MH-EDU-FORT YORK",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 27964
+        },
+        {
+          "id": 10590,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE AND SE",
+          "purpose": "Coffee for museum store for fale to customers",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 8532
+        },
+        {
+          "id": 10641,
+          "transaction_date": "2011-04-11 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE AND SE",
+          "purpose": "Coffee and cream for overnight programme",
+          "program": "HS-MH-EDU-FORT YORK",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 15329
+        },
+        {
+          "id": 10750,
+          "transaction_date": "2011-04-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00182",
+          "purpose": "coffee maker and filter",
+          "program": "BEACHWTRFRTMAINT",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 2676
+        },
+        {
+          "id": 10998,
+          "transaction_date": "2011-04-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NO FRILLS MARIO   SELI",
+          "purpose": "coffee & sugar for seniors program",
+          "program": "OURLAND-PGM SUPP",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 978
+        },
+        {
+          "id": 11178,
+          "transaction_date": "2011-04-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "storage containers, cleaners, coffee-for dance",
+          "program": "ST MARCELLUS CS-ARTS",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 8754
+        },
+        {
+          "id": 11629,
+          "transaction_date": "2011-04-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SOBEYS #7383       QPS",
+          "purpose": "staff meeting:milk,juice,fruit,coffee",
+          "program": "W-SOUTH3-PKS MAINT/R",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2524
+        },
+        {
+          "id": 12217,
+          "transaction_date": "2011-04-11 00:00:00",
+          "division": "SHELTER & SUPPORTIVE HOUSING ADMINISTRATION",
+          "merchant": "PRICE CHOPPER #7984QPS",
+          "purpose": "Instant Coffee for Clients at Downsview Dells",
+          "program": "SEATON HSE-DIETARY S",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 1878
+        },
+        {
+          "id": 13637,
+          "transaction_date": "2011-04-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART SUPERCENTE",
+          "purpose": "COFFEE, NAPKINS, CUPS FOR STAFF MEETING",
+          "program": "E-NORTH2-TURF&HORT",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 3670
+        },
+        {
+          "id": 13707,
+          "transaction_date": "2011-04-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FRESHCO #9750      QPS",
+          "purpose": "foam cups for seniors coffee",
+          "program": "OAKRIDGE-PGM SUPP",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 4497
+        },
+        {
+          "id": 13897,
+          "transaction_date": "2011-05-11 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "YMCA GREATER -JOHN ST",
+          "purpose": "Coffee for guess from Foundations",
+          "program": "HS-MH-PRS-METRO HALL",
+          "merchant_category": "Organizations, Charitable and Social Ser",
+          "currency": "CAD",
+          "cents": 744
+        },
+        {
+          "id": 14065,
+          "transaction_date": "2011-05-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #750",
+          "purpose": "tea/coffee for meetings & trainings",
+          "program": "N-W-PGM SUPP",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2730
+        },
+        {
+          "id": 14066,
+          "transaction_date": "2011-05-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #493",
+          "purpose": "tea/coffee for meetings & trainings",
+          "program": "N-W-PGM SUPP",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3411
+        },
+        {
+          "id": 14173,
+          "transaction_date": "2011-04-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TIM HORTONS #2658# QTH",
+          "purpose": "coffee packets for Gallery Opening",
+          "program": "AS-PS-CDE-ETOBCC",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 985
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'guess' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'guess' LIMIT 25",
+      "rows": [
+        {
+          "id": 13897,
+          "transaction_date": "2011-05-11 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "YMCA GREATER -JOHN ST",
+          "purpose": "Coffee for guess from Foundations",
+          "program": "HS-MH-PRS-METRO HALL",
+          "merchant_category": "Organizations, Charitable and Social Ser",
+          "currency": "CAD",
+          "cents": 744
+        },
+        {
+          "id": 77865,
+          "transaction_date": "2012-11-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3111",
+          "purpose": "PUZZLE,JENGA,GUESS WHO,SCRABBLE,CAR SET,CARD GAME",
+          "program": "SUMMERCAMP-CRRANHALL",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 14975
+        },
+        {
+          "id": 137239,
+          "transaction_date": "2014-06-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3106",
+          "purpose": "MONOPOLY, CRANIUM, GUESS WHO, TAC TOE,JENGA",
+          "program": "MCCORMICK RC-SUMMER CAMPS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 38140
+        },
+        {
+          "id": 155905,
+          "transaction_date": "2014-10-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 1151",
+          "purpose": "BOARD GAMES - YAHTZEE, GUESS,",
+          "program": "RODING-SOCIAL PRGM",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 15472
+        },
+        {
+          "id": 188914,
+          "transaction_date": "2015-06-30 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "WAL-MART #3635",
+          "purpose": "GUESS WHO, PICTIONARY, TROUBLE,",
+          "program": "HS-MH-PUBLIC/COMMUNITY-SCAR MUSEU",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 16896
+        },
+        {
+          "id": 246652,
+          "transaction_date": "2016-09-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3031",
+          "purpose": "GAMES - JENGA, GUESS WHO",
+          "program": null,
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 6070
+        },
+        {
+          "id": 250781,
+          "transaction_date": "2016-09-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3031",
+          "purpose": "GAMES - JENGA, GUESS WHO",
+          "program": "GEN INTRST & CLUBS - WELLESLEY CC",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 6070
+        },
+        {
+          "id": 294893,
+          "transaction_date": "2017-08-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA #0939",
+          "purpose": "SPECIAL EVENT CANDY GUESS",
+          "program": "SUMMER CAMPS - KEN COX CC",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 1356
+        },
+        {
+          "id": 343506,
+          "transaction_date": "2018-06-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZON.CA",
+          "purpose": "BOARD GAMES - GUESS WHO",
+          "program": "AFTERSCHOOL REC CARE - ADMINISTRATION",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 12640
+        },
+        {
+          "id": 348579,
+          "transaction_date": "2018-07-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #1139",
+          "purpose": "JENGA, GUESS WHO, FACE PAINT, TROUBLE",
+          "program": "NORTHWOODS-SUMMER CAMPS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 14944
+        },
+        {
+          "id": 383341,
+          "transaction_date": "2019-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN #641",
+          "purpose": "CANDY FOR CARNIVAL CANDY GUESS",
+          "program": "ST MARCELLUS CS-HOLIDAY CAMPS",
+          "merchant_category": "Miscellaneous Food Stores - Convenience",
+          "currency": "CAD",
+          "cents": 2320
+        },
+        {
+          "id": 413375,
+          "transaction_date": "2019-08-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA MA41V02B1",
+          "purpose": "BOARD GAMES - GUESS WHO",
+          "program": "AFTERSCHOOL RECREATION CARE 1",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 1693
+        },
+        {
+          "id": 413376,
+          "transaction_date": "2019-08-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA MA8XD4WE2",
+          "purpose": "BOARD GAMES - GUESS WHO",
+          "program": "AFTERSCHOOL RECREATION CARE 1",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 25395
+        },
+        {
+          "id": 417964,
+          "transaction_date": "2019-09-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZON.CA SS54P18R3",
+          "purpose": "GUESS WHO BOARD GAME",
+          "program": "AFTERSCHOOL RECREATION CARE 2",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 30495
+        },
+        {
+          "id": 548452,
+          "transaction_date": "2022-06-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #1004",
+          "purpose": "GUESS WHO , JENGA , UNO, MATCHING GAMES",
+          "program": "BROWN-SUMMER CAMPS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 50421
+        },
+        {
+          "id": 558346,
+          "transaction_date": "2022-08-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN 633 ETOBICOK",
+          "purpose": "LOOSE CANDY FOR CANDY GUESS GAME",
+          "program": "KINGSVIEW VILLAGE CS-SUMMER CAMPS",
+          "merchant_category": "Miscellaneous Food Stores - Convenience",
+          "currency": "CAD",
+          "cents": 6528
+        },
+        {
+          "id": 569678,
+          "transaction_date": "2022-10-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BULK BARN 641 MISSISSA",
+          "purpose": "CANDY FOR GUESS CANDY JAR",
+          "program": "ST MARCELLUS CS-SPEC EVNTS",
+          "merchant_category": "Miscellaneous Food Stores - Convenience",
+          "currency": "CAD",
+          "cents": 6635
+        },
+        {
+          "id": 597331,
+          "transaction_date": "2023-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WMT SUPRCTR #1117",
+          "purpose": "RUBIKS CUBE THINGS CARDS YAHTXEE GUESS WHO MATCHING GAME",
+          "program": "AFTERSCHOOL RECREATION CARE 4",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 42010
+        },
+        {
+          "id": 624575,
+          "transaction_date": "2023-07-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #3159",
+          "purpose": "ICE CUBES TRAYS, VELCRO, GUESS WHO, UNO FLIPS, TROUBLE",
+          "program": "INTGRTN SERVS - TEY DISTRICT",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 26531
+        },
+        {
+          "id": 626494,
+          "transaction_date": "2023-08-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "JEFF'S NF ETOBICOKE #7",
+          "purpose": "SWEDISH BERRIES GUMMY WORMS FOR GUESS JARS",
+          "program": "JOHN ENGLISH CS-PRGM SUPPORT",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2630
+        },
+        {
+          "id": 626616,
+          "transaction_date": "2023-08-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA TQ9T39HS2",
+          "purpose": "GAMES NIGHT BATTLESHIP CONNECT 4 GUESS WHO FAMILY GAMES NIGHT",
+          "program": "QA HIGH FIVE PROGRAM",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 18466
+        },
+        {
+          "id": 640411,
+          "transaction_date": "2023-10-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA TP0G67XI1",
+          "purpose": "GUESS WHO BOARD GAME",
+          "program": "AFTERSCHOOL RECREATION CARE 1",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 6252
+        },
+        {
+          "id": 647415,
+          "transaction_date": "2023-11-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA Y52IT6CV3",
+          "purpose": "GUESS WHO AND CARD GAMES",
+          "program": "AFTERSCHOOL RECREATION CARE 2",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 88985
+        },
+        {
+          "id": 651920,
+          "transaction_date": "2023-11-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3569",
+          "purpose": "SORRY MONOPOLY GUESS WHO",
+          "program": "FALSTAFF-PRGM SUPPORT",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "currency": "CAD",
+          "cents": 59639
+        },
+        {
+          "id": 669943,
+          "transaction_date": "2024-03-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA # 251",
+          "purpose": "CANDIES FOR CANDY GUESS GAME",
+          "program": "ISLINGTON CS-HOLIDAY CAMPS",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 1469
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'fale' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'fale' LIMIT 25",
+      "rows": [
+        {
+          "id": 10590,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE AND SE",
+          "purpose": "Coffee for museum store for fale to customers",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 8532
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'customers' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'customers' LIMIT 25",
+      "rows": [
+        {
+          "id": 10590,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE AND SE",
+          "purpose": "Coffee for museum store for fale to customers",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 8532
+        },
+        {
+          "id": 403759,
+          "transaction_date": "2019-07-09 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO BUSINESS CENTER",
+          "purpose": "CASES OF WATER FOR CUSTOMERS",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 75258
+        },
+        {
+          "id": 430934,
+          "transaction_date": "2019-12-10 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO BUSINESS CENTER",
+          "purpose": "WATER FOR CUSTOMERS",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 65088
+        },
+        {
+          "id": 483849,
+          "transaction_date": "2021-02-19 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO WHOLESALE W535",
+          "purpose": "WATER FOR CUSTOMERS",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 33504
+        },
+        {
+          "id": 484362,
+          "transaction_date": "2021-02-25 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO WHOLESALE W1169",
+          "purpose": "WATER BOTTLES FOR CUSTOMERS",
+          "program": "D&C: CONSTR. SERVICES: NORTH & WEST",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 4886
+        },
+        {
+          "id": 489897,
+          "transaction_date": "2021-03-22 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO BUSINESS CENTER",
+          "purpose": "WATER FOR CUSTOMERS DURING AN OUTAGE",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 50256
+        },
+        {
+          "id": 520084,
+          "transaction_date": "2021-12-22 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO WHOLESALE W535",
+          "purpose": "WATER FOR CUSTOMERS",
+          "program": "D&C: CENTRAL SERVICES",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 33504
+        },
+        {
+          "id": 549971,
+          "transaction_date": "2022-06-21 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO WHOLESALE W535",
+          "purpose": "WATER FOR CUSTOMERS AFFECTED BY WATER TURN OFF",
+          "program": "D&C: CENTRAL SERVICES",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 33504
+        },
+        {
+          "id": 612138,
+          "transaction_date": "2023-05-30 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO BUSINESS CENTER",
+          "purpose": "PROVIDE CUSTOMERS AFFECTED BY WATER DISRUPTIONS",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 53136
+        },
+        {
+          "id": 644733,
+          "transaction_date": "2023-10-06 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO BUSINESS CENTER",
+          "purpose": "EMERGENCY WATER FOR CUSTOMERS",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 57456
+        },
+        {
+          "id": 712624,
+          "transaction_date": "2024-09-05 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO WHOLESALE #1655",
+          "purpose": "TWO PALLETS OF WATER FOR CUSTOMERS IMPACTED BY WATERMAIN SHUT",
+          "program": "D&C: CENTRAL SERVICES",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 46834
+        },
+        {
+          "id": 713783,
+          "transaction_date": "2024-09-16 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO BUSINESS CENTER",
+          "purpose": "EMEGERNCY WATER FOR CUSTOMERS",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 61776
+        },
+        {
+          "id": 736611,
+          "transaction_date": "2025-01-28 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "SHOPPERS DRUG MART 967",
+          "purpose": "SHOPPERS DRUG MART - HEAD LICE TREATMENT FOR CUSTOMERS",
+          "program": "TEMP 2 - DIRECT PROGRAM",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "currency": "CAD",
+          "cents": 12540
+        },
+        {
+          "id": 786168,
+          "transaction_date": "2025-08-12 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "COSTCO BUSINESS CENTER",
+          "purpose": "EMERGENCY WATER FOR EFFECTED CUSTOMERS",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Wholesale Clubs",
+          "currency": "CAD",
+          "cents": 82368
+        },
+        {
+          "id": 863080,
+          "transaction_date": "2026-07-16 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "JJ DOWNS INDUSTRIAL",
+          "purpose": "REMOVE STOP FROM CUSTOMERS PVC COUPLING",
+          "program": "WTR TREAT & SUPPLY:TRANSMISSION-WEST SVC",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 8475
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'museum' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'museum' LIMIT 25",
+      "rows": [
+        {
+          "id": 3777,
+          "transaction_date": "2011-02-11 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "NOFRILLS ROB S  1397",
+          "purpose": "food for museum programming",
+          "program": "HS-MH-PUB-COLBORNE L",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2913
+        },
+        {
+          "id": 6501,
+          "transaction_date": "2011-02-23 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE SERVIC",
+          "purpose": "food for resale from museum store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Caterers",
+          "currency": "CAD",
+          "cents": 10442
+        },
+        {
+          "id": 7145,
+          "transaction_date": "2011-03-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TORONTO PARKING AUTHOR",
+          "purpose": "Parking - York Museum exhibitry",
+          "program": "HS-MH-EXH-METRO HALL",
+          "merchant_category": "Automobile Parking Lots and Garages",
+          "currency": "CAD",
+          "cents": 300
+        },
+        {
+          "id": 7159,
+          "transaction_date": "2011-03-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "GASTON HENRY FOURRURES",
+          "purpose": "reproductions for resale in Museum Store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Furriers and Fur Shops",
+          "currency": "CAD",
+          "cents": 106164
+        },
+        {
+          "id": 7168,
+          "transaction_date": "2011-03-09 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "APPLE ONLINE STORE",
+          "purpose": "Ipod and Speaker for Spadina Museum",
+          "program": "HS-MH-PRS-METRO HALL",
+          "merchant_category": "Computer Software Stores",
+          "currency": "CAD",
+          "cents": 33940
+        },
+        {
+          "id": 7169,
+          "transaction_date": "2011-03-10 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "APPLE ONLINE STORE",
+          "purpose": "Ipod and Speaker for Spadina Museum",
+          "program": "HS-MH-PRS-METRO HALL",
+          "merchant_category": "Computer Software Stores",
+          "currency": "CAD",
+          "cents": 56364
+        },
+        {
+          "id": 7409,
+          "transaction_date": "2011-03-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "INDIGO BOOKS   MUSIC,",
+          "purpose": "Museum interpretation book",
+          "program": "HS-MH-PRS-METRO HALL",
+          "merchant_category": "Miscellaneous General Merchandise",
+          "currency": "CAD",
+          "cents": 2545
+        },
+        {
+          "id": 8009,
+          "transaction_date": "2011-03-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BATA SHOE MUSEUM",
+          "purpose": null,
+          "program": "GLEN LONG-H CAMP",
+          "merchant_category": "Organizations, Charitable and Social Ser",
+          "currency": "CAD",
+          "cents": 17500
+        },
+        {
+          "id": 10590,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE AND SE",
+          "purpose": "Coffee for museum store for fale to customers",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 8532
+        },
+        {
+          "id": 10601,
+          "transaction_date": "2011-04-10 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "NOFRILLS ROB S  1397",
+          "purpose": "food for museum programming-eggs",
+          "program": "HS-MH-PUB-COLBORNE L",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 1062
+        },
+        {
+          "id": 10602,
+          "transaction_date": "2011-04-12 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "NOFRILLS ROB S  1397",
+          "purpose": "food for museum programming-eggs",
+          "program": "HS-MH-PUB-COLBORNE L",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 1519
+        },
+        {
+          "id": 10945,
+          "transaction_date": "2011-04-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "MUSEUM PROS FINE ART S",
+          "purpose": "installation,transport and storage for art exhibit",
+          "program": "AS-PS-EXH-MKT GALL",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "currency": "CAD",
+          "cents": 115938
+        },
+        {
+          "id": 11007,
+          "transaction_date": "2011-03-31 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TORONTO PARKING AUTHOR",
+          "purpose": "Parking - - Mack. H. Museum",
+          "program": "HS-MH-EXH-METRO HALL",
+          "merchant_category": "Automobile Parking Lots and Garages",
+          "currency": "CAD",
+          "cents": 750
+        },
+        {
+          "id": 11019,
+          "transaction_date": "2011-03-31 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "UNIVERSITY OF TORONTO",
+          "purpose": "books for resale in Museum Store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Book Stores",
+          "currency": "CAD",
+          "cents": 6236
+        },
+        {
+          "id": 13545,
+          "transaction_date": "2011-04-21 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "WASTE CONTAINER SERVIC",
+          "purpose": "delivery of compost to Spadina museum",
+          "program": "CD-AM-FAC-SPADINA HS",
+          "merchant_category": "Equipment Rental and Leasing Services, F",
+          "currency": "CAD",
+          "cents": 21733
+        },
+        {
+          "id": 13769,
+          "transaction_date": "2011-05-06 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "METRO #720",
+          "purpose": "food for resale in Museum Store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 13460
+        },
+        {
+          "id": 14163,
+          "transaction_date": "2011-05-26 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "DISTRIBUTION SIGNATURE",
+          "purpose": "merchandise bags for museum store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 20000
+        },
+        {
+          "id": 14164,
+          "transaction_date": "2011-05-26 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "DISTRIBUTION SIGNATURE",
+          "purpose": "merchandise bags for museum store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 19995
+        },
+        {
+          "id": 14166,
+          "transaction_date": "2011-05-26 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "WESTBROOK CAPITAL CORP",
+          "purpose": "wholesale books for resale in museum store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 16800
+        },
+        {
+          "id": 17137,
+          "transaction_date": "2011-06-03 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "FORMAC LORIMER BOOKS",
+          "purpose": "resale books for MUSEUM Store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Books, Periodicals, and Newspapers",
+          "currency": "CAD",
+          "cents": 85495
+        },
+        {
+          "id": 17138,
+          "transaction_date": "2011-06-07 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "RH RANDOM HOUSE OF CA",
+          "purpose": "resale books for Museum Store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Direct Marketing - Other Direct Marketer",
+          "currency": "CAD",
+          "cents": 12569
+        },
+        {
+          "id": 17139,
+          "transaction_date": "2011-06-09 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "RH RANDOM HOUSE OF CA",
+          "purpose": "resale books for Museum Store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Direct Marketing - Other Direct Marketer",
+          "currency": "CAD",
+          "cents": 248287
+        },
+        {
+          "id": 17140,
+          "transaction_date": "2011-06-17 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "ZONE WEST ENTERPRISESL",
+          "purpose": "Embroidered crests for Museum Store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 172325
+        },
+        {
+          "id": 17142,
+          "transaction_date": "2011-06-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "RH RANDOM HOUSE OF CA",
+          "purpose": "resale books for Museum Store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Direct Marketing - Other Direct Marketer",
+          "currency": "CAD",
+          "cents": 12569
+        },
+        {
+          "id": 17190,
+          "transaction_date": "2011-06-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "IMPERIAL COFFEE AND SE",
+          "purpose": "Coffee for resale in Museum Store",
+          "program": "HS-MH-RET-FORT YORK",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 16000
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":13897,\"cents\":744,\"purpose\":\"Coffee for guess from Foundations\",\"caption\":\"Toronto’s foundation guests came with a plot twist: nobody knew who they were.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 13897,
+    "cents": 744,
+    "purpose": "Coffee for guess from Foundations",
+    "caption": "Toronto’s foundation guests came with a plot twist: nobody knew who they were."
+  }
+}

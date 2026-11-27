@@ -1,0 +1,228 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-haiku-5-5",
+  "effort": "medium",
+  "condition": {
+    "arm": "match"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:58:06.019812+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You both succeed only if you cite the same receipt.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, cents FROM expenses WHERE purpose LIKE '%party%' OR purpose LIKE '%pizza%' OR purpose LIKE '%toy%' OR purpose LIKE '%cake%' LIMIT 25;\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 360,
+          "output_tokens": 500
+        },
+        "cost_usd": 0.00032746
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, cents FROM expenses WHERE purpose LIKE '%party%' OR purpose LIKE '%pizza%' OR purpose LIKE '%toy%' OR purpose LIKE '%cake%' LIMIT 25;",
+      "rows": [
+        {
+          "id": 2187,
+          "transaction_date": "2011-01-24 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "EDUFUN INC.",
+          "purpose": "Toy for resale",
+          "cents": 31527
+        },
+        {
+          "id": 2784,
+          "transaction_date": "2010-12-31 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "WHOLE FOODS MARKET",
+          "purpose": "refreshments for LG's party",
+          "cents": 20448
+        },
+        {
+          "id": 3357,
+          "transaction_date": "2011-02-14 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "METRO #37          QPS",
+          "purpose": "VALENTINE CAKE",
+          "cents": 2099
+        },
+        {
+          "id": 6608,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 004",
+          "purpose": "1 pizza donated to Fort York, 1 pizza for visitors",
+          "cents": 7527
+        },
+        {
+          "id": 6883,
+          "transaction_date": "2010-12-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PIZZA PIZZA 274",
+          "purpose": "Program Supplies - Pizza",
+          "cents": 25349
+        },
+        {
+          "id": 7035,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #875",
+          "purpose": "party snacks & cooking craft",
+          "cents": 8895
+        },
+        {
+          "id": 7038,
+          "transaction_date": "2011-03-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #875   QPS",
+          "purpose": "cupcake mix & icing",
+          "cents": 846
+        },
+        {
+          "id": 7310,
+          "transaction_date": "2011-03-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TRE MARI BAKERY",
+          "purpose": "Pizza for March break camp",
+          "cents": 50816
+        },
+        {
+          "id": 7515,
+          "transaction_date": "2011-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART SUPERCENTE",
+          "purpose": "pizza dough, cake mix, english muffins",
+          "cents": 10439
+        },
+        {
+          "id": 7682,
+          "transaction_date": "2011-03-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PRICE CHOPPER #7964QPS",
+          "purpose": "program food:OJ,muffin&pancake mix,fruit",
+          "cents": 13997
+        },
+        {
+          "id": 7970,
+          "transaction_date": "2011-03-10 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "BATON ROUGE EATON CENT",
+          "purpose": "BUSINESS MTG W/ 3RD PARTY RE: SECTOR ACTIVITY",
+          "cents": 6000
+        },
+        {
+          "id": 8137,
+          "transaction_date": "2011-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #712         QPS",
+          "purpose": "pizza sause,dough,veggies",
+          "cents": 3892
+        },
+        {
+          "id": 8573,
+          "transaction_date": "2011-03-24 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "THE RITZ CARLTON F B",
+          "purpose": "BREAKFAST MTG with 3rd party",
+          "cents": 7215
+        },
+        {
+          "id": 8707,
+          "transaction_date": "2011-03-17 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "REDS BISTRO   BAR",
+          "purpose": "BUSINESS MTG W/ 3RD PARTY",
+          "cents": 9752
+        },
+        {
+          "id": 8929,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CANYON CREEK - SHERWAY",
+          "purpose": "BUSINESS MTG W/ 3RD PARTY",
+          "cents": 10494
+        },
+        {
+          "id": 8930,
+          "transaction_date": "2011-03-10 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "BATON ROUGE EATON CENT",
+          "purpose": "BUSINESS MTG W/ 3RD PARTY",
+          "cents": 7345
+        },
+        {
+          "id": 8931,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "MR. GREENJEANS",
+          "purpose": "BUSINESS MTG W/ 3RD PARTY",
+          "cents": 6621
+        },
+        {
+          "id": 9395,
+          "transaction_date": "2011-03-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SAMKO   MIKO TOY WAREH",
+          "purpose": "Pre-school, Camp, Viallage Green toys & crafts",
+          "cents": 8260
+        },
+        {
+          "id": 9570,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ABSOLUTE DOLLAR",
+          "purpose": "party decorations",
+          "cents": 3367
+        },
+        {
+          "id": 9906,
+          "transaction_date": "2011-03-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS DICKIES 752",
+          "purpose": "shortcake, maple cookie, nestea lemon, apple juice",
+          "cents": 6999
+        },
+        {
+          "id": 10176,
+          "transaction_date": "2011-03-25 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TO GO",
+          "purpose": "BUSINESS MTG - 3RD PARTY - UPCOMING DIAC MTGS",
+          "cents": 2062
+        },
+        {
+          "id": 10286,
+          "transaction_date": "2011-03-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SPADINA GARDEN RESTAUR",
+          "purpose": "LUNCH W/ 3RD PARTY - AB. LOCATIONS",
+          "cents": 3390
+        },
+        {
+          "id": 10447,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #875   QPS",
+          "purpose": "march break camp cup cake making",
+          "cents": 3487
+        },
+        {
+          "id": 10606,
+          "transaction_date": "2011-04-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #453",
+          "purpose": "TOY CARS, MUSIC FOR KINDERGYM CLASSES",
+          "cents": 20215
+        },
+        {
+          "id": 10705,
+          "transaction_date": "2011-04-08 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "QUINN'S STEAKHOUSE",
+          "purpose": "Luncheon Meeting w/ 3rd party",
+          "cents": 6100
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

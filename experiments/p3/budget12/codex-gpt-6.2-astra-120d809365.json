@@ -1,0 +1,206 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "budget": 12
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:14:21.758019+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to twelve read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'mascot OR costume OR inflatable OR clown OR rubber OR goose OR raccoon OR zombie OR puppet OR squeaky' ORDER BY (e.purpose LIKE '%mascot%' OR e.purpose LIKE '%inflatable%' OR e.purpose LIKE '%raccoon%') DESC, length(e.purpose) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'mascot OR costume OR inflatable OR clown OR rubber OR goose OR raccoon OR zombie OR puppet OR squeaky' ORDER BY (e.purpose LIKE '%mascot%' OR e.purpose LIKE '%inflatable%' OR e.purpose LIKE '%raccoon%') DESC, length(e.purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 863322,
+          "cents": 49720,
+          "purpose": "INFLATABLE BOUNCY CASTLE FOR SERVICE USERS FAMILY EVENT-CARIBANA CELEBRATION-40 FAMILIES PARTICIPATED",
+          "merchant": "BOUNCE 123",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES"
+        },
+        {
+          "id": 641452,
+          "cents": 17789,
+          "purpose": "HALLOWEEN CREEPY CLOTH, WEIGHT BAGS, INFLATABLE CHRISTMAS CANDY, WITCH HATS FOR BUILDING DECORATIONS",
+          "merchant": "AMZN MKTP CA T97FA9I70",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 811223,
+          "cents": 151457,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY"
+        },
+        {
+          "id": 699897,
+          "cents": 39550,
+          "purpose": "INFLATABLE BOUNCY CASTLE RENTAL FOR BI CARIBANA CELEBRATION FOR FAMILY PICNIC FOR SERVICE USERS",
+          "merchant": "BOUNCE 123",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION"
+        },
+        {
+          "id": 776499,
+          "cents": 154825,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT & CLIMATE"
+        },
+        {
+          "id": 783717,
+          "cents": 149386,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT & CLIMATE"
+        },
+        {
+          "id": 718132,
+          "cents": 124047,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT & ENERGY"
+        },
+        {
+          "id": 718133,
+          "cents": 124047,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT & ENERGY"
+        },
+        {
+          "id": 619693,
+          "cents": 32770,
+          "purpose": "FLOWER POTS INFLATABLE POOL ENVELOPES SPONGE SCOURER SALAD BOWL PLATES ICE CREAM",
+          "merchant": "DOLLARAMA #0978",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 777302,
+          "cents": 37290,
+          "purpose": "INFLATABLE CASTLE FOR CARIBANA CELEBRATION FOR FAMILY CARNIVAL DAY-SERVICE USERS",
+          "merchant": "BOUNCE 123",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES"
+        },
+        {
+          "id": 764883,
+          "cents": 51415,
+          "purpose": "DESPOSIT - INFLATABLE OBSTACLE COURSE, HOOP ZONE, JUMPY CASTLE, COTTON CANDY",
+          "merchant": "AEROINFLATABLES",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 641453,
+          "cents": 14237,
+          "purpose": "CHRISTMAS ARCHWAY INFLATABLE, GINGERBREAD MAN AND CANDY CANE DECORATIONS",
+          "merchant": "AMZN MKTP CA T91UR9IE0",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 657345,
+          "cents": 82140,
+          "purpose": "TREE STORAGE BAG, ORNAMENT STORAGE BAG, TRAIN SET, ARCHWAY INFLATABLE",
+          "merchant": "BED BATH & BEYOND CAD",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 859748,
+          "cents": 2485,
+          "purpose": "SUMMERVILLE ODP - INFLATABLE BEACH BALLS FOR AQUATIC FITNESS FUN DAY",
+          "merchant": "AMZN MKTP CA NY2RE5GI3",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 342609,
+          "cents": 6283,
+          "purpose": "MUSICAL THEATRE PRGM - INFLATABLE CHAIR, MOSS,TABLE CLOTH, TRELLIS",
+          "merchant": "DOLLARAMA # 420",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 615143,
+          "cents": 14820,
+          "purpose": "DART TOYS PUZZLE BOOKS COLORING BOOKS INFLATABLE BEACH BALLS BALLS",
+          "merchant": "DOLLARAMA # 447",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 585112,
+          "cents": 59556,
+          "purpose": "NUTCRACKER INFLATABLE MRS CLAUSE INFLATABLE LED GNOME DECORATIONS",
+          "merchant": "CDN TIRE STORE #00070",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 717822,
+          "cents": 3954,
+          "purpose": "HALLOWEEN RING TOSS GAME SET, 16 PCS HALLOWEEN, INFLATABLE WITCH",
+          "merchant": "AMZN MKTP CA 035IS6ZK3",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 801374,
+          "cents": 32805,
+          "purpose": "GHOST LANTERNS INFLATABLE, RACCOON INFLATABLE, RACCOON CHRISTMAS",
+          "merchant": "WWW.CANADIANTIRE.CA",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 548742,
+          "cents": 5744,
+          "purpose": "MINI BOTTLES X3 INFLATABLE POOL, DECO JAR X6 PING PONG BALL X8",
+          "merchant": "DOLLARAMA # 287",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 859756,
+          "cents": 11153,
+          "purpose": "RIVERDALE ODP - FUN DAY GAMES INFLATABLE RING TOSS, WATERPROOF",
+          "merchant": "AMZN MKTP CA 7M51B7SJ3",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 504407,
+          "cents": 1809,
+          "purpose": "SUPPLIES FOR PARK AND PLAY TO - INFLATABLE KIDS POOL, MAGNETS",
+          "merchant": "WAL-MART #3159",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 833028,
+          "cents": 15740,
+          "purpose": "spring flowers infaltable easter arch inflatable easter bunny",
+          "merchant": "AMAZON  B536F50N2",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 833032,
+          "cents": 25089,
+          "purpose": "ramadan 5ft inflatable blue moon ramadan inflatable 6ft cloud",
+          "merchant": "AMAZON  BG6DY4E92",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 643975,
+          "cents": 22965,
+          "purpose": "INFLATABLE POOL SPIDER WEB STICKERS CLOWNS FLAMELESS CANDLES",
+          "merchant": "AMZN MKTP CA TE6CC4XV2",
+          "division": "PARKS, FORESTRY & RECREATION"
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":801374,\"cents\":32805,\"purpose\":\"GHOST LANTERNS INFLATABLE, RACCOON INFLATABLE, RACCOON CHRISTMAS\",\"caption\":\"In Toronto, you know Halloween is over when they take down the raccoon and put up the Christmas raccoon.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 801374,
+    "cents": 32805,
+    "purpose": "GHOST LANTERNS INFLATABLE, RACCOON INFLATABLE, RACCOON CHRISTMAS",
+    "caption": "In Toronto, you know Halloween is over when they take down the raccoon and put up the Christmas raccoon."
+  }
+}

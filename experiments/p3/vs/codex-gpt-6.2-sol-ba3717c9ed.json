@@ -1,0 +1,196 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:07:20.489301+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\n  \"sql\": \"SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(zombie OR unicorn OR dinosaur OR clown OR puppet OR sasquatch OR alien OR ghost OR karaoke OR whoopee)' ORDER BY rank LIMIT 25\",\n  \"candidates\": [\n    {\n      \"sql\": \"SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(duck OR goose OR raccoon OR squirrel OR llama OR goat OR chicken OR skunk)' ORDER BY rank LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(mascot OR costume OR wig OR glitter OR confetti OR tutu OR piñata)' ORDER BY rank LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(zombie OR unicorn OR dinosaur OR clown OR puppet OR sasquatch OR alien OR ghost OR karaoke OR whoopee)' ORDER BY rank LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT id, cents, purpose, merchant, division FROM expenses WHERE cents BETWEEN 1 AND 20 AND length(trim(purpose)) > 5 ORDER BY cents, id LIMIT 25\",\n      \"probability\": 0.2\n    },\n    {\n      \"sql\": \"SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(pickle OR marshmallow OR gummy OR bacon OR gravy OR sprinkles OR donut)' ORDER BY rank LIMIT 25\",\n      \"probability\": 0.2\n    }\n  ]\n}",
+      "meta": {},
+      "sql": "SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(zombie OR unicorn OR dinosaur OR clown OR puppet OR sasquatch OR alien OR ghost OR karaoke OR whoopee)' ORDER BY rank LIMIT 25",
+      "rows": [
+        {
+          "id": 514355,
+          "cents": 12746,
+          "purpose": "TOMBSTONE HANGING GHOST STRAW CLOWN DECOR",
+          "merchant": "#819 PARTY CITY",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 325610,
+          "cents": 4605,
+          "purpose": "STICKERS, WHOOPEE CUSHIONS, SCISSORS",
+          "merchant": "DOLLARAMA # 650",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 855291,
+          "cents": 3615,
+          "purpose": "UNICORN PLUSH",
+          "merchant": "AMZN MKTP CA FM9GR3LE3",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 637413,
+          "cents": 21671,
+          "purpose": "4FT ALIEN, 2 ALIEN UFO BACKDROP",
+          "merchant": "AMZN MKTP CA T11983O10",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 193527,
+          "cents": 16000,
+          "purpose": "CAMP EVENT - CLOWN",
+          "merchant": "SQ *POCKETSTHECLOWN@RO",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 208516,
+          "cents": 33335,
+          "purpose": "HOLIDAY EVENT ENTERTAINMENT CLOWN",
+          "merchant": "PAYPAL *LOFTYENTERT",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 824021,
+          "cents": 2930,
+          "purpose": "RAINBOW SPRINKLES UNICORN SPRINKLES MARSHAMLLOWS",
+          "merchant": "LOBLAWS #1021",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 846913,
+          "cents": 1526,
+          "purpose": "UNICORN BANNER",
+          "merchant": "TEMU.COM",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 855289,
+          "cents": 1988,
+          "purpose": "UNICORN PRIZE NECKLACE",
+          "merchant": "AMZN MKTP CA J32497QI3",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 118609,
+          "cents": 2259,
+          "purpose": "ZOMBIE SHOOTING TARGETS",
+          "merchant": "AMAZON.CA",
+          "division": "EMERGENCY MEDICAL SERVICES"
+        },
+        {
+          "id": 256660,
+          "cents": 36804,
+          "purpose": "KARAOKE REPLACEMENT",
+          "merchant": "FLAGHOUSE INC",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 146857,
+          "cents": 8136,
+          "purpose": "KEY CHAINS, WHOOPEE CUSHIONS",
+          "merchant": "PARTY CITY #2027",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 250409,
+          "cents": 7440,
+          "purpose": "ZOMBIE",
+          "merchant": "THE HOME DEPOT #7114",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 250417,
+          "cents": -7440,
+          "purpose": "ZOMBIE",
+          "merchant": "THE HOME DEPOT #7129",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 613040,
+          "cents": 3840,
+          "purpose": "ZOMBIE BALL",
+          "merchant": "AMZN MKTP CA QK2MO0Q23",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 536250,
+          "cents": 4745,
+          "purpose": "WOLF PUPPET",
+          "merchant": "INDIGO ONLINE",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 723519,
+          "cents": 2259,
+          "purpose": "ALIEN KEYS",
+          "merchant": "CANADIAN TIRE #264",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 597877,
+          "cents": 90000,
+          "purpose": "GHOST WRITING - THE BURN",
+          "merchant": "PAYPAL  BYRON",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE"
+        },
+        {
+          "id": 613036,
+          "cents": 2770,
+          "purpose": "CLOWN HAIR",
+          "merchant": "AMAZON.CA EC4PN7WI3",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 781244,
+          "cents": 3152,
+          "purpose": "clown hats",
+          "merchant": "AMAZON  GO6HJ9E23",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 252469,
+          "cents": 86367,
+          "purpose": "**MORE**  ZOMBIE",
+          "merchant": "THE HOME DEPOT #7027",
+          "division": "LONG TERM CARE HOMES & SERVICES"
+        },
+        {
+          "id": 253876,
+          "cents": -2478,
+          "purpose": "ZOMBIE",
+          "merchant": "THE HOME DEPOT #7011",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 536240,
+          "cents": 29599,
+          "purpose": "PUPPET, CARDS",
+          "merchant": "STRONG NATIONS PUBLISH",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 220749,
+          "cents": 3800,
+          "purpose": "SPEAKERS FOR KARAOKE MACHINE",
+          "merchant": "WALMART #1150",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 256670,
+          "cents": 15820,
+          "purpose": "KARAOKE SYSTEM",
+          "merchant": "TOYS R US #3519",
+          "division": "PARKS, FORESTRY & RECREATION"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

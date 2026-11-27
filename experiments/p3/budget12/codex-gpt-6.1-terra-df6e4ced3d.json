@@ -1,0 +1,388 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.1-terra",
+  "effort": "medium",
+  "condition": {
+    "budget": 12
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:13:38.645380+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to twelve read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, merchant, purpose, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"chicken\\\" OR \\\"pizza\\\" OR \\\"clown\\\" OR \\\"puppet\\\" OR \\\"costume\\\"') LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, merchant, purpose, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"chicken\" OR \"pizza\" OR \"clown\" OR \"puppet\" OR \"costume\"') LIMIT 25",
+      "rows": [
+        {
+          "id": 38,
+          "transaction_date": "2011-01-13 00:00:00",
+          "merchant": "PIZZA DEPOT",
+          "purpose": "food for youth program - Video/Mask project",
+          "cents": 2711
+        },
+        {
+          "id": 480,
+          "transaction_date": "2011-01-21 00:00:00",
+          "merchant": "PIZZA PIZZA 002",
+          "purpose": "Emergency food for evacuation @31-35 St Dennis Dr",
+          "cents": 57625
+        },
+        {
+          "id": 1072,
+          "transaction_date": "2011-01-11 00:00:00",
+          "merchant": "PIZZA PIZZA 112",
+          "purpose": "SEMD TEAM MEETING",
+          "cents": 6200
+        },
+        {
+          "id": 1073,
+          "transaction_date": "2011-01-25 00:00:00",
+          "merchant": "PIZZA PIZZA 112",
+          "purpose": "SCS TEAM MEETING",
+          "cents": 7423
+        },
+        {
+          "id": 1803,
+          "transaction_date": "2011-01-14 00:00:00",
+          "merchant": "PIZZA PIZZA 080",
+          "purpose": "Site meeting",
+          "cents": 10312
+        },
+        {
+          "id": 4601,
+          "transaction_date": "2011-02-02 00:00:00",
+          "merchant": "PIZZA PIZZA 016    QPS",
+          "purpose": "YOUTH MICRO LOAN PROGRAM",
+          "cents": 3415
+        },
+        {
+          "id": 4865,
+          "transaction_date": "2011-02-01 00:00:00",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "cents": 13474
+        },
+        {
+          "id": 4872,
+          "transaction_date": "2011-02-16 00:00:00",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "cents": 7973
+        },
+        {
+          "id": 5526,
+          "transaction_date": "2011-02-12 00:00:00",
+          "merchant": "2 4 1 PIZZA",
+          "purpose": "LUNCH FOR VOLUNTERS RE:  BOOK REVIEW",
+          "cents": 5639
+        },
+        {
+          "id": 6179,
+          "transaction_date": "2011-02-26 00:00:00",
+          "merchant": "PIZZA PIZZA",
+          "purpose": "EMD STUDENTS/INSTRUCTOR MEETING",
+          "cents": 7139
+        },
+        {
+          "id": 6608,
+          "transaction_date": "2011-03-14 00:00:00",
+          "merchant": "PIZZA PIZZA 004",
+          "purpose": "1 pizza donated to Fort York, 1 pizza for visitors",
+          "cents": 7527
+        },
+        {
+          "id": 6757,
+          "transaction_date": "2011-03-26 00:00:00",
+          "merchant": "PIZZA PIZZA 273    QPS",
+          "purpose": "food for youth program  (reception)",
+          "cents": 3042
+        },
+        {
+          "id": 6883,
+          "transaction_date": "2010-12-17 00:00:00",
+          "merchant": "PIZZA PIZZA 274",
+          "purpose": "Program Supplies - Pizza",
+          "cents": 25349
+        },
+        {
+          "id": 7310,
+          "transaction_date": "2011-03-18 00:00:00",
+          "merchant": "TRE MARI BAKERY",
+          "purpose": "Pizza for March break camp",
+          "cents": 50816
+        },
+        {
+          "id": 7515,
+          "transaction_date": "2011-03-13 00:00:00",
+          "merchant": "WAL-MART SUPERCENTE",
+          "purpose": "pizza dough, cake mix, english muffins",
+          "cents": 10439
+        },
+        {
+          "id": 7516,
+          "transaction_date": "2011-03-28 00:00:00",
+          "merchant": "NOFRILLS TOMS 775",
+          "purpose": "jello, cheese, baking supplies, chicken",
+          "cents": 10743
+        },
+        {
+          "id": 7576,
+          "transaction_date": "2011-03-06 00:00:00",
+          "merchant": "TREMBLETT'S VALU-MART",
+          "purpose": "Canned tuna, bread, milk, chicken, turkey",
+          "cents": 3806
+        },
+        {
+          "id": 7603,
+          "transaction_date": "2011-03-05 00:00:00",
+          "merchant": "WAL-MART",
+          "purpose": "refund - costume",
+          "cents": -1050
+        },
+        {
+          "id": 7609,
+          "transaction_date": "2011-03-08 00:00:00",
+          "merchant": "ZELLERS #437",
+          "purpose": "costume return",
+          "cents": -2356
+        },
+        {
+          "id": 7643,
+          "transaction_date": "2011-03-29 00:00:00",
+          "merchant": "WAL-MART",
+          "purpose": "costume return",
+          "cents": -2100
+        },
+        {
+          "id": 7644,
+          "transaction_date": "2011-03-29 00:00:00",
+          "merchant": "THE CHILDREN'S PLACE#3",
+          "purpose": "refund - costume",
+          "cents": -2076
+        },
+        {
+          "id": 8137,
+          "transaction_date": "2011-03-15 00:00:00",
+          "merchant": "METRO #712         QPS",
+          "purpose": "pizza sause,dough,veggies",
+          "cents": 3892
+        },
+        {
+          "id": 10700,
+          "transaction_date": "2011-04-27 00:00:00",
+          "merchant": "BILAL HALAL CHICKEN AN",
+          "purpose": "food for youth programming reception",
+          "cents": 3403
+        },
+        {
+          "id": 11079,
+          "transaction_date": "2011-04-07 00:00:00",
+          "merchant": "RCSS WESTON 2800   QPS",
+          "purpose": "cooking class:vegi,chicken,oil,rice",
+          "cents": 1630
+        },
+        {
+          "id": 11530,
+          "transaction_date": "2011-04-04 00:00:00",
+          "merchant": "METRO #37",
+          "purpose": "cooking prgm:chicken,beef,cheese,vegi",
+          "cents": 6967
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, merchant, purpose, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"rubber\\\" OR \\\"disco\\\" OR \\\"unicorn\\\" OR \\\"gorilla\\\" OR \\\"pirate\\\" OR \\\"magic\\\" OR \\\"zombie\\\"') LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, merchant, purpose, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"rubber\" OR \"disco\" OR \"unicorn\" OR \"gorilla\" OR \"pirate\" OR \"magic\" OR \"zombie\"') LIMIT 25",
+      "rows": [
+        {
+          "id": 472,
+          "transaction_date": "2011-01-12 00:00:00",
+          "merchant": "INVENTEX DISTRIBUTIONS",
+          "purpose": "motor 240v 1/30 ho 1550",
+          "cents": 34352
+        },
+        {
+          "id": 474,
+          "transaction_date": "2011-01-17 00:00:00",
+          "merchant": "BRAFASCO / REXDALE",
+          "purpose": "TOGGLE WINGS-PAN COMB-FENDER WASHE-FLAT SOC-",
+          "cents": 6482
+        },
+        {
+          "id": 666,
+          "transaction_date": "2011-01-06 00:00:00",
+          "merchant": "SAFETY TODAY LTD 90 MO",
+          "purpose": "INDUSTRIAL RUBBER CORD COVER",
+          "cents": 102491
+        },
+        {
+          "id": 1794,
+          "transaction_date": "2011-01-19 00:00:00",
+          "merchant": "LOWES #02640*",
+          "purpose": "CO 16OZ BLACK RUBBER MALLET",
+          "cents": 6208
+        },
+        {
+          "id": 1926,
+          "transaction_date": "2011-01-20 00:00:00",
+          "merchant": "THE HOME DEPOT #7011",
+          "purpose": "RUBBER MAT",
+          "cents": 16943
+        },
+        {
+          "id": 2450,
+          "transaction_date": "2011-01-19 00:00:00",
+          "merchant": "CDN TIRE STORE #00654",
+          "purpose": "cement rubber, velcro tape",
+          "cents": 2597
+        },
+        {
+          "id": 4229,
+          "transaction_date": "2011-02-18 00:00:00",
+          "merchant": "THE HOME DEPOT #7129",
+          "purpose": "D.B.RUBBER M",
+          "cents": 2372
+        },
+        {
+          "id": 4407,
+          "transaction_date": "2011-02-01 00:00:00",
+          "merchant": "STAPLES STORE #12",
+          "purpose": null,
+          "cents": 10168
+        },
+        {
+          "id": 7085,
+          "transaction_date": "2011-03-01 00:00:00",
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": null,
+          "cents": 5198
+        },
+        {
+          "id": 7596,
+          "transaction_date": "2011-03-17 00:00:00",
+          "merchant": "PAYPAL *BUCKMACLEOD",
+          "purpose": "Uncle Buck Magic Show",
+          "cents": 20000
+        },
+        {
+          "id": 8596,
+          "transaction_date": "2011-03-25 00:00:00",
+          "merchant": "LOWES #02633*",
+          "purpose": "2\" HD RUBBER STEM CASTER",
+          "cents": 5809
+        },
+        {
+          "id": 9911,
+          "transaction_date": "2011-03-21 00:00:00",
+          "merchant": "CDN TIRE STORE #00030",
+          "purpose": "Key rubber head, drano pro foame and MM AW46 Hydro",
+          "cents": 11205
+        },
+        {
+          "id": 10086,
+          "transaction_date": "2011-03-09 00:00:00",
+          "merchant": "MICHAELS STORE #3621",
+          "purpose": "Cardstock, yarn, model magic for program",
+          "cents": 13037
+        },
+        {
+          "id": 10347,
+          "transaction_date": "2011-03-15 00:00:00",
+          "merchant": "BUCHANAN RUBBER LTD",
+          "purpose": "1/2\"SCRAPER RUBBER 8\" XX30 FT LONG",
+          "cents": 12705
+        },
+        {
+          "id": 10350,
+          "transaction_date": "2011-03-21 00:00:00",
+          "merchant": "BUCHANAN RUBBER LTD",
+          "purpose": "1/16\" SBR 60 DURO 5-1/2\" WIDEX20FT LONG",
+          "cents": 5085
+        },
+        {
+          "id": 10913,
+          "transaction_date": "2011-04-21 00:00:00",
+          "merchant": "JACK WATSON  11086A",
+          "purpose": "rubber soccerballs for prgm",
+          "cents": 7951
+        },
+        {
+          "id": 10939,
+          "transaction_date": "2011-03-31 00:00:00",
+          "merchant": "THE HOME DEPOT #7013",
+          "purpose": "RUBBER TIPS",
+          "cents": 360
+        },
+        {
+          "id": 11391,
+          "transaction_date": "2011-04-01 00:00:00",
+          "merchant": "RONA # 55090",
+          "purpose": null,
+          "cents": 4493
+        },
+        {
+          "id": 11562,
+          "transaction_date": "2011-04-11 00:00:00",
+          "merchant": "ROBCO INC./ONT.RUBBER/",
+          "purpose": "Rubber Liner for conveyors",
+          "cents": 12340
+        },
+        {
+          "id": 12820,
+          "transaction_date": "2011-04-12 00:00:00",
+          "merchant": "LOWES #02640*",
+          "purpose": "4CT MR. CLEAN MAGIC ERASER ORIGIN",
+          "cents": 2696
+        },
+        {
+          "id": 12821,
+          "transaction_date": "2011-04-12 00:00:00",
+          "merchant": "LOWES #02640*",
+          "purpose": "magic eraser credit",
+          "cents": -676
+        },
+        {
+          "id": 12948,
+          "transaction_date": "2011-04-05 00:00:00",
+          "merchant": "ROY TURK INDUSTRIAL SA",
+          "purpose": "RUBBER BELTS",
+          "cents": 13363
+        },
+        {
+          "id": 12949,
+          "transaction_date": "2011-04-05 00:00:00",
+          "merchant": "ROY TURK INDUSTRIAL SA",
+          "purpose": "RUBBER BELTS",
+          "cents": 6730
+        },
+        {
+          "id": 13475,
+          "transaction_date": "2011-04-18 00:00:00",
+          "merchant": "EAGLE BEAVER SPORTS LT",
+          "purpose": "rubber home plate covers",
+          "cents": 12875
+        },
+        {
+          "id": 13530,
+          "transaction_date": "2011-04-11 00:00:00",
+          "merchant": "TERRAFIX GEOSYNTHETICS",
+          "purpose": "2RL  TERRAFIX X 270R 3.5MX100M",
+          "cents": 59325
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":6608,\"cents\":7527,\"purpose\":\"1 pizza donated to Fort York, 1 pizza for visitors\",\"caption\":\"A carefully balanced defence strategy: one pizza for the fort, one for the visitors.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 6608,
+    "cents": 7527,
+    "purpose": "1 pizza donated to Fort York, 1 pizza for visitors",
+    "caption": "A carefully balanced defence strategy: one pizza for the fort, one for the visitors."
+  }
+}

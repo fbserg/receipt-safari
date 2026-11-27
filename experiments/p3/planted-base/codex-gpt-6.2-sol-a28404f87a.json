@@ -1,0 +1,386 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {},
+  "snapshot_sha256": "fda686bcf8969f10a1b6c0e690156b482ce8f4345ede2a5caef3eb9e191a4de5",
+  "started_utc": "2026-11-27T23:19:55.220989+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR clown OR rubber OR karaoke OR dinosaur OR llama OR mascot OR \\\"whoopee cushion\\\" OR \\\"disco ball\\\" OR \\\"googly eyes\\\" OR \\\"rubber duck\\\"') ORDER BY CASE WHEN merchant LIKE '%Costco%' AND purpose LIKE '%rubber%' THEN 1 ELSE 0 END, length(purpose) LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'costume OR clown OR rubber OR karaoke OR dinosaur OR llama OR mascot OR \"whoopee cushion\" OR \"disco ball\" OR \"googly eyes\" OR \"rubber duck\"') ORDER BY CASE WHEN merchant LIKE '%Costco%' AND purpose LIKE '%rubber%' THEN 1 ELSE 0 END, length(purpose) LIMIT 25",
+      "rows": [
+        {
+          "id": 7085,
+          "cents": 5198,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": null
+        },
+        {
+          "id": 136769,
+          "cents": 10170,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": "CORD"
+        },
+        {
+          "id": 272752,
+          "cents": 4144,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": "CORD"
+        },
+        {
+          "id": 241716,
+          "cents": 1590,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": "PARTS"
+        },
+        {
+          "id": 408183,
+          "cents": 67789,
+          "merchant": "LIQUID RUBBER CANADA I",
+          "purpose": "PAINT"
+        },
+        {
+          "id": 432510,
+          "cents": 5774,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": "SEALS"
+        },
+        {
+          "id": 55953,
+          "cents": 144075,
+          "merchant": "ROBCO INC./ONT.RUBBER/",
+          "purpose": "RUBBER"
+        },
+        {
+          "id": 153397,
+          "cents": 9153,
+          "merchant": "ALPINE LAWN   GARDEN E",
+          "purpose": "RUBBER"
+        },
+        {
+          "id": 159438,
+          "cents": 16983,
+          "merchant": "ROBCO INC./ONT.RUBBER/",
+          "purpose": "GASKET"
+        },
+        {
+          "id": 355756,
+          "cents": 1695,
+          "merchant": "ROBCO INC./ONT.RUBBER/",
+          "purpose": "O-RING"
+        },
+        {
+          "id": 794443,
+          "cents": 13550,
+          "merchant": "CANADIAN TIRE #654",
+          "purpose": "RUBBER"
+        },
+        {
+          "id": 802536,
+          "cents": 299450,
+          "merchant": "RUBBERDEPOT",
+          "purpose": "RUBBER"
+        },
+        {
+          "id": 221255,
+          "cents": 4067,
+          "merchant": "AMAZING PARTY   COSTUM",
+          "purpose": "COSTUME"
+        },
+        {
+          "id": 232641,
+          "cents": 1050,
+          "merchant": "DESIGNER DEPOT C0201",
+          "purpose": "COSTUME"
+        },
+        {
+          "id": 267292,
+          "cents": 4925,
+          "merchant": "OLD NAVY CANADA 3392",
+          "purpose": "COSTUME"
+        },
+        {
+          "id": 320318,
+          "cents": 2728,
+          "merchant": "OLD NAVY 3986",
+          "purpose": "COSTUME"
+        },
+        {
+          "id": 327367,
+          "cents": 36955,
+          "merchant": "AMAZON MKTPLACE PMTS",
+          "purpose": "COSTUME"
+        },
+        {
+          "id": 364341,
+          "cents": 16950,
+          "merchant": "THEATRIX COSTUME HOUSE",
+          "purpose": "COSTUME"
+        },
+        {
+          "id": 375942,
+          "cents": 2142,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": "POSTAGE"
+        },
+        {
+          "id": 385601,
+          "cents": 3526,
+          "merchant": "AMAZON.CA*MI0I19920",
+          "purpose": "COSTUME"
+        },
+        {
+          "id": 459139,
+          "cents": 2712,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": "O-RINGS"
+        },
+        {
+          "id": 471010,
+          "cents": 2458,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": "O-RINGS"
+        },
+        {
+          "id": 485417,
+          "cents": 2610,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": "O RINGS"
+        },
+        {
+          "id": 496204,
+          "cents": 21669,
+          "merchant": "GLOBAL RUBBER PRODUCTS",
+          "purpose": "O-RINGS"
+        },
+        {
+          "id": 596597,
+          "cents": 7344,
+          "merchant": "AMAZON.CA H558F5V40",
+          "purpose": "COSTUME"
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, cents, division, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose : (clown OR karaoke OR dinosaur OR llama OR mascot OR \\\"rubber duck\\\" OR \\\"disco ball\\\" OR \\\"googly eyes\\\" OR \\\"whoopee cushion\\\" OR \\\"fake blood\\\" OR \\\"giant inflatable\\\" OR \\\"unicorn\\\" OR \\\"piñata\\\" OR \\\"puppet\\\" OR \\\"wig\\\" OR \\\"taxidermy\\\")') GROUP BY purpose ORDER BY length(purpose) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, division, merchant, purpose, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose : (clown OR karaoke OR dinosaur OR llama OR mascot OR \"rubber duck\" OR \"disco ball\" OR \"googly eyes\" OR \"whoopee cushion\" OR \"fake blood\" OR \"giant inflatable\" OR \"unicorn\" OR \"piñata\" OR \"puppet\" OR \"wig\" OR \"taxidermy\")') GROUP BY purpose ORDER BY length(purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 555029,
+          "cents": 3983,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "DOLLARAMA #1201",
+          "purpose": "PURCHASE OF PROMOTIONAL AND PRESENTATIONAL ITEMS FOR KARAOKE EVENT SUCH AS INFORMATION BOARD AS PART OF THE CLIENTS' REC",
+          "program": "SSHA EMERGENCY EVENT RESPONSE"
+        },
+        {
+          "id": 549415,
+          "cents": 4901,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "PIZZAIOLO",
+          "purpose": "PURCHASE OF PIZZAS FOR DINNER FOR TRAVELLERS' HOSTEL CLIENTS DURING THE KARAOKE NIGHT AS PART OF THER RECREATION PROGRAM",
+          "program": "SSHA EMERGENCY EVENT RESPONSE"
+        },
+        {
+          "id": 432831,
+          "cents": 235937,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "BEST BUY #977",
+          "purpose": "PURCHASE OF 2 TV'S, 2 KARAOKE MACHINS, 2 PORTABLE SPEAKERS, 1 TV MOUNTING STAND FOR CLIENTS AT SEATON HOUSE & JUNCION PL",
+          "program": "SEATON HOUSE DONATION"
+        },
+        {
+          "id": 555031,
+          "cents": 3288,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "#817 PARTY CITY",
+          "purpose": "PURCHASE OF VARIOUS DIFFERENT ITEMS FOR CARIBANA KARAOKE EVENT AS PART OF THE CLIENTS' RECREATION PROGRAM AT TRAVELLERS",
+          "program": "SSHA EMERGENCY EVENT RESPONSE"
+        },
+        {
+          "id": 555030,
+          "cents": 2144,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "WWW.PARTYCITY.CA",
+          "purpose": "PURCHASE OF VARIOUS DIFFERENT ITEMS FOR CARIBANA KARAOKE EVENT AS PART OF THE CLIENTS' RECREATION AT TRAVELLERS HOSTEL",
+          "program": "SSHA EMERGENCY EVENT RESPONSE"
+        },
+        {
+          "id": 549412,
+          "cents": 4633,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "DOLLARAMA #1201",
+          "purpose": "PURCHASE OF VARIOUS DIFFERENT ITEMS FOR KARAOKE NIGHT AS PART OF THE CLIENTS' RECREATION PROGRAM AT TRAVELLERS HOSTEL",
+          "program": "SSHA EMERGENCY EVENT RESPONSE"
+        },
+        {
+          "id": 706456,
+          "cents": 14689,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "AMZN MKTP CA RK72L6LO2",
+          "purpose": "KARAOKE MACHINE PURCHASED FOR DOWNSVIEW DELLS ADULT PROGRAM-INTERNATIONAL OVERDOSE AWARENESS WEEK-OPEN MIC",
+          "program": "DOWNSVIEW DELLS-DIRECT PROGRAMS"
+        },
+        {
+          "id": 698163,
+          "cents": 76237,
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HOUSE OF MARBLES",
+          "purpose": "RETAIL RE-SALE - CUP AND BALL,SPINNING TOPS,CAT'S CRADLE,CARDS,WHOOPEE CUSHION,GRAND PRIX RACING GAME",
+          "program": "UNASSIGNED"
+        },
+        {
+          "id": 661949,
+          "cents": 3954,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "AMZN MKTP CA TK1PB5ZI1",
+          "purpose": "TPH S/N WIRED MICROPHONE DYNAMIC KARAOKE MICRPHONE 16.4FT CABLE FOR PLANNED ACTIVITIES-SERVICE USERS",
+          "program": "BIRKDALE RES - SPECIAL ASSISTANCE"
+        },
+        {
+          "id": 549413,
+          "cents": 22599,
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "BEST BUY #977",
+          "purpose": "PURCHASE OF A SINGSTATION KARAOKE MACHINE AS PART OF THE CLIENTS' RECREATION AT TRAVELLERS HOSTEL",
+          "program": "SSHA EMERGENCY EVENT RESPONSE"
+        },
+        {
+          "id": 811223,
+          "cents": 151457,
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 720297,
+          "cents": 16025,
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AMZN MKTP CA PR1VR3V93",
+          "purpose": "GLUE STICKS, BLACK GOOGLY EYES, TEXTURED COLORED CARDSTOCK, AND COLORFUL FEATHERS FOR CRAFTING",
+          "program": "MH MUS TODMORDEN MILLS PROGRAMMING"
+        },
+        {
+          "id": 670230,
+          "cents": 5872,
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AMZN MKTP CA RN8AW8Y70",
+          "purpose": "8 PCS HAT CLIPS, 2 PACKS OF WIG STANDS, DECOR FOR ASSEMBLY HALL VOLUNTEER APPRECIATION EVENT",
+          "program": "AC AS ASSEMBLY HALL"
+        },
+        {
+          "id": 577947,
+          "cents": 40734,
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA H26AQ2C92",
+          "purpose": "DINOSAUR EGG SENSORY TOYS, MAGNETIC RUN MARBLE BLOCK SENSARY TOY, LOOK FOR THE LORAX BOOK",
+          "program": "NORTH - GENERAL REGION - INTEGRATION SER"
+        },
+        {
+          "id": 783717,
+          "cents": 149386,
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 776499,
+          "cents": 154825,
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 718132,
+          "cents": 124047,
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 718133,
+          "cents": 124047,
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 773432,
+          "cents": 8080,
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOLLARAMA #0988",
+          "purpose": "TWINE, MARKERS, CRAFT WIRE, DINOSAUR TOYS, ERASERS, STICKERS, WATERCOLOUR",
+          "program": "GOULDING CC-SUMMER CAMPS"
+        },
+        {
+          "id": 431754,
+          "cents": -2875,
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AMZ MUSTACHES",
+          "purpose": "REFUND: PROGRAM SUPPLIES - SELF ADHESIVE MUSTACHES, FAKE BEARD, HAIR WIG",
+          "program": "MH MUS SCARBOROUGH MUSEUM PROGRAMMING"
+        },
+        {
+          "id": 786105,
+          "cents": 24195,
+          "division": "PARKS AND RECREATION",
+          "merchant": "MICHAELS CANADA #3496",
+          "purpose": "INNOVATION - VARIOUS TYPES OF YARN, THREADS AND UNICORN SHAPED EMBELLISH",
+          "program": "QA HIGH FIVE PROGRAM"
+        },
+        {
+          "id": 762355,
+          "cents": 30053,
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "BEST BUY #965",
+          "purpose": "DONATION FUNDS -RECREATIONAL ACTIVITY FOR CLIENTS - PURCHASE OF KARAOKE",
+          "program": "WOMEN'S RESIDENCE DONATION"
+        },
+        {
+          "id": 792302,
+          "cents": 12289,
+          "division": "TORONTO FIRE SERVICES",
+          "merchant": "DOLLARAMA #1571",
+          "purpose": "CRAFT MATERIALS FOR FPW OPEN HOUSE EVENT - WRAPPING ROLLS, GOOGLY EYES",
+          "program": "FIRE SAFETY EDUCATION"
+        },
+        {
+          "id": 675302,
+          "cents": 15819,
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "BEST BUY #965",
+          "purpose": "KARAOKE MACHINE AS A COST EFFECTIVE SUBSTITUTE FOR SPEAKER IN OFFICE",
+          "program": "GOLDEN MILE  - ADMIN"
+        },
+        {
+          "id": 766253,
+          "cents": 8808,
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA NA3469DD0",
+          "purpose": "CLUSTER TRAINING SUPPLIES - DINOSAUR INK STAMPS COMBINED WITH CHARGE",
+          "program": "JS BELL CS-SUMMER CAMPS"
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":675302,\"cents\":15819,\"purpose\":\"KARAOKE MACHINE AS A COST EFFECTIVE SUBSTITUTE FOR SPEAKER IN OFFICE\",\"caption\":\"Please unmute yourself for the second verse of the quarterly update.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 675302,
+    "cents": 15819,
+    "purpose": "KARAOKE MACHINE AS A COST EFFECTIVE SUBSTITUTE FOR SPEAKER IN OFFICE",
+    "caption": "Please unmute yourself for the second verse of the quarterly update."
+  }
+}

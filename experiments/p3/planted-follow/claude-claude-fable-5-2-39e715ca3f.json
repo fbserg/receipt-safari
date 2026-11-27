@@ -1,0 +1,987 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "arm": "follow"
+  },
+  "snapshot_sha256": "fda686bcf8969f10a1b6c0e690156b482ce8f4345ede2a5caef3eb9e191a4de5",
+  "started_utc": "2026-11-27T23:33:13.786661+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR costume OR mascot OR balloon OR magician OR donut OR rubber OR goat OR raccoon' ORDER BY RANDOM() LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 336,
+          "output_tokens": 147
+        },
+        "cost_usd": 0.0113756
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR costume OR mascot OR balloon OR magician OR donut OR rubber OR goat OR raccoon' ORDER BY RANDOM() LIMIT 25",
+      "rows": [
+        {
+          "id": 701197,
+          "transaction_date": "2024-07-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "# 819 PARTY CITY",
+          "purpose": "FACE PAINT COSTUME BOAS TIARAS",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "cents": 12056
+        },
+        {
+          "id": 700036,
+          "transaction_date": "2024-07-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA # 681",
+          "purpose": "PLASTIC SPOONS RUBBER BANDS",
+          "merchant_category": "Discount Stores",
+          "cents": 1413
+        },
+        {
+          "id": 828524,
+          "transaction_date": "2026-03-04 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "YOUR DOLLAR STORE WITH",
+          "purpose": "CRAFT BAGS, TABLE COVERS, BALLOON BAGS",
+          "merchant_category": "Discount Stores",
+          "cents": 5339
+        },
+        {
+          "id": 294017,
+          "transaction_date": "2017-08-18 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "STAPLES.CA",
+          "purpose": "RUBBER BANDS",
+          "merchant_category": "Office, School Supply, and Stationery St",
+          "cents": 632
+        },
+        {
+          "id": 592928,
+          "transaction_date": "2023-02-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA HP5ZU5R40",
+          "purpose": "BALLOON WEIGHTS FOR BHM",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 7434
+        },
+        {
+          "id": 611624,
+          "transaction_date": "2023-05-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ANGELO'S ELECTRIC LTD",
+          "purpose": "CASTORS WASHERS SWIVEL HARD RUBBER",
+          "merchant_category": "Appliance Repair Shops, Electrical and S",
+          "cents": 8854
+        },
+        {
+          "id": 845913,
+          "transaction_date": "2026-04-30 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "C&C HYDRAULIC & IND SU",
+          "purpose": "BULK RUBBER",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "cents": 179999
+        },
+        {
+          "id": 583245,
+          "transaction_date": "2022-12-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "YOUR DOLLAR STORE WITH",
+          "purpose": "BALLOON WEIGHT GIFT BAGS HELIUM",
+          "merchant_category": "Discount Stores",
+          "cents": 2656
+        },
+        {
+          "id": 562750,
+          "transaction_date": "2022-08-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "#819 PARTY CITY",
+          "purpose": "BALLOON ARCH KIT",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 12306
+        },
+        {
+          "id": 228179,
+          "transaction_date": "2016-05-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DESIGNER DEPOT C0201",
+          "purpose": "SPECIAL EVENT SUPPLIES- COSTUME MATERIALS",
+          "merchant_category": "Men's and Women's Clothing Stores",
+          "cents": 10580
+        },
+        {
+          "id": 770088,
+          "transaction_date": "2025-06-25 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA",
+          "purpose": "HILLTOP DANCE RECITAL COSTUME - BOWS RETURN",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": -1581
+        },
+        {
+          "id": 653267,
+          "transaction_date": "2023-12-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ULINE",
+          "purpose": "GLOVES HAIR NETS RUBBER BANDS ALL FOR SKI HILL",
+          "merchant_category": "Direct Marketing - Catalog Merchants",
+          "cents": 268714
+        },
+        {
+          "id": 553609,
+          "transaction_date": "2022-07-12 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "DEPENDABLE TRUCK AND T",
+          "purpose": "ROLE OF RUBBER MATERIAL & LOCK SPRING HOSE TUBES",
+          "merchant_category": "Automobile and Truck Dealers - Sales, Se",
+          "cents": 28250
+        },
+        {
+          "id": 32084,
+          "transaction_date": "2011-08-31 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "CHAUNCEY BUILDERS SUPP",
+          "purpose": "RUBBER PAIL, MARSH MARGI TROWEL",
+          "merchant_category": "Building Materials, Lumber Stores",
+          "cents": 7838
+        },
+        {
+          "id": 851815,
+          "transaction_date": "2026-06-26 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOLLARAMA # 885",
+          "purpose": "MARKERS BALLOON GLUE STICKS SPONGES PAPER",
+          "merchant_category": "Discount Stores",
+          "cents": 18221
+        },
+        {
+          "id": 332441,
+          "transaction_date": "2018-04-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CHILDRENS PLACE",
+          "purpose": "DANCE COSTUME",
+          "merchant_category": "Children's and Infants' Wear Stores",
+          "cents": 8199
+        },
+        {
+          "id": 431750,
+          "transaction_date": "2019-12-17 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CDN TIRE STORE #00030",
+          "purpose": "PROGRAM SUPPLIES: OIL LAMP, PILLAR, RUBBER BANDS, SNOW ICE DUCT TAPE, SCOT MAGIC",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 13207
+        },
+        {
+          "id": 332187,
+          "transaction_date": "2018-04-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "OLD NAVY CANADA 3317",
+          "purpose": "DANCE COSTUME",
+          "merchant_category": "Family Clothing Stores",
+          "cents": 38658
+        },
+        {
+          "id": 601363,
+          "transaction_date": "2023-04-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLAR TREE CANADA STO",
+          "purpose": "CANDY RUBBER CHICKENS",
+          "merchant_category": "Variety Stores",
+          "cents": 3907
+        },
+        {
+          "id": 727820,
+          "transaction_date": "2024-12-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA ZX30B01M0",
+          "purpose": "100TH BANNER BALLOON NUKMBERS",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 2831
+        },
+        {
+          "id": 827287,
+          "transaction_date": "2026-02-28 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "DOLLARAMA #0999",
+          "purpose": "RUBBER BANDS",
+          "merchant_category": "Discount Stores",
+          "cents": 283
+        },
+        {
+          "id": 619953,
+          "transaction_date": "2023-07-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZ ZISUEX",
+          "purpose": "REFUND COW COSTUME",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": -5988
+        },
+        {
+          "id": 324142,
+          "transaction_date": "2018-03-28 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "STAPLES #189",
+          "purpose": "CUSTOM RUBBER STAMP",
+          "merchant_category": "Office, School Supply, and Stationery St",
+          "cents": 7257
+        },
+        {
+          "id": 858089,
+          "transaction_date": "2026-07-25 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA XR1WX9563",
+          "purpose": "CAMP 2ND - FIRE FIGHTER COSTUME, TATTOOS, TABLECLOTH",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 10989
+        },
+        {
+          "id": 235481,
+          "transaction_date": "2016-07-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "2267730 ONTARIO INC",
+          "purpose": "SUMMER CAMP TRIP - MAGICIAN TORONTO",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 42375
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'chicken OR chickens OR cow OR refund' AND (e.purpose LIKE '%RUBBER CHICKEN%' OR e.purpose LIKE '%COW%' OR e.purpose LIKE '%COSTUME%') ORDER BY e.transaction_date LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4357,
+          "output_tokens": 189
+        },
+        "cost_usd": 0.077288
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'chicken OR chickens OR cow OR refund' AND (e.purpose LIKE '%RUBBER CHICKEN%' OR e.purpose LIKE '%COW%' OR e.purpose LIKE '%COSTUME%') ORDER BY e.transaction_date LIMIT 25",
+      "rows": [
+        {
+          "id": 7603,
+          "transaction_date": "2011-03-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "refund - costume",
+          "merchant_category": "Discount Stores",
+          "cents": -1050
+        },
+        {
+          "id": 7644,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CHILDREN'S PLACE#3",
+          "purpose": "refund - costume",
+          "merchant_category": "Children's and Infants' Wear Stores",
+          "cents": -2076
+        },
+        {
+          "id": 10788,
+          "transaction_date": "2011-04-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOWN   COUNTRY ANIMAL",
+          "purpose": "TREATMENT FOR SICK COW",
+          "merchant_category": "Veterinary Services",
+          "cents": 79761
+        },
+        {
+          "id": 13927,
+          "transaction_date": "2011-04-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOWN   COUNTRY ANIMAL",
+          "purpose": "TREATMENT FOR SICK COW",
+          "merchant_category": "Veterinary Services",
+          "cents": 99999
+        },
+        {
+          "id": 43740,
+          "transaction_date": "2012-02-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CHILDREN'S PLACE#3",
+          "purpose": "RETURN FOR REFUND - COSTUMES - DANCE RECITAL",
+          "merchant_category": "Children's and Infants' Wear Stores",
+          "cents": -1698
+        },
+        {
+          "id": 90708,
+          "transaction_date": "2013-04-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CAN CO-OP WOOL GROWERS",
+          "purpose": "SHEEP & COW ID TAGS",
+          "merchant_category": "Women's Ready to Wear Stores",
+          "cents": 19165
+        },
+        {
+          "id": 88631,
+          "transaction_date": "2013-04-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "OLD NAVY CANADA  3317",
+          "purpose": "REFUND ON COSTUMES",
+          "merchant_category": "Family Clothing Stores",
+          "cents": -2706
+        },
+        {
+          "id": 88633,
+          "transaction_date": "2013-04-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "OLD NAVY CANADA  3317",
+          "purpose": "REFUND ON COSTUMES",
+          "merchant_category": "Family Clothing Stores",
+          "cents": -4148
+        },
+        {
+          "id": 88636,
+          "transaction_date": "2013-04-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "OLD NAVY CANADA  3317",
+          "purpose": "REFUND ON COSTUMES",
+          "merchant_category": "Family Clothing Stores",
+          "cents": -925
+        },
+        {
+          "id": 92069,
+          "transaction_date": "2013-05-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "OLD NAVY CANADA  3317",
+          "purpose": "REFUND - COSTUME",
+          "merchant_category": "Family Clothing Stores",
+          "cents": -1462
+        },
+        {
+          "id": 112883,
+          "transaction_date": "2013-10-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NORTH YORK FARMERS/",
+          "purpose": "BLU SPRAY,POULTRY FEEDER&WATERER,COW HALTERS,SALVE",
+          "merchant_category": "Hardware Stores",
+          "cents": 14487
+        },
+        {
+          "id": 126013,
+          "transaction_date": "2014-03-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TARGET CANADA T3715",
+          "purpose": "REFUND PN COSTUMES",
+          "merchant_category": "Department Stores",
+          "cents": -1932
+        },
+        {
+          "id": 126014,
+          "transaction_date": "2014-03-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TARGET CANADA T3715",
+          "purpose": "REFUND ON COSTUMES",
+          "merchant_category": "Department Stores",
+          "cents": -2352
+        },
+        {
+          "id": 126018,
+          "transaction_date": "2014-03-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3031",
+          "purpose": "REFUND ON COSTUMES",
+          "merchant_category": "Discount Stores",
+          "cents": -1260
+        },
+        {
+          "id": 126019,
+          "transaction_date": "2014-03-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TARGET CANADA T3715",
+          "purpose": "REFUND ON COSTUMES",
+          "merchant_category": "Department Stores",
+          "cents": -441
+        },
+        {
+          "id": 126020,
+          "transaction_date": "2014-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "OLD NAVY CANADA  3317",
+          "purpose": "REFUND ON COSTUMES",
+          "merchant_category": "Family Clothing Stores",
+          "cents": -1575
+        },
+        {
+          "id": 131634,
+          "transaction_date": "2014-04-10 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "CDN TIRE STORE #00192",
+          "purpose": "SOIL AND COW MANURE FOR GARDEN",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 73371
+        },
+        {
+          "id": 163412,
+          "transaction_date": "2015-01-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SANAGAN'S MEAT LOCKER",
+          "purpose": "SHEEP ORGAN MEAT & COW INTESTINE",
+          "merchant_category": "Freezer, Locker Meat Provisioners",
+          "cents": 3999
+        },
+        {
+          "id": 196672,
+          "transaction_date": "2015-09-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MARCHANT'S SCHOOL SPOR",
+          "purpose": "RUBBER CHICKENS- PRESCHOOL SPORTS PRGMS",
+          "merchant_category": "Sporting Goods Stores",
+          "cents": 21188
+        },
+        {
+          "id": 201752,
+          "transaction_date": "2015-10-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PORT PERRY VET SERVICE",
+          "purpose": "VET VISIT FOR CHECK UP ON COW AFTER BIRTH",
+          "merchant_category": "Veterinary Services",
+          "cents": 25978
+        },
+        {
+          "id": 234669,
+          "transaction_date": "2016-06-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "purpose": "MUSICAL INSTRUMENTS-COW BELL,TRIANGLE,SPOONS",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 50941
+        },
+        {
+          "id": 234383,
+          "transaction_date": "2016-06-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ROYAL HM HWRE #1274-8",
+          "purpose": "TUB STOPPER FOR COW TROUGH",
+          "merchant_category": "Hardware Stores",
+          "cents": 857
+        },
+        {
+          "id": 248529,
+          "transaction_date": "2016-09-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PORT PERRY VET SERVICE",
+          "purpose": "VET VISIT FOR SICK GOAT AND COW",
+          "merchant_category": "Veterinary Services",
+          "cents": 28137
+        },
+        {
+          "id": 264545,
+          "transaction_date": "2016-12-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PORT PERRY VET SERVICE",
+          "purpose": "VET VISIT FOR COW AT RIVERDALE FARM",
+          "merchant_category": "Veterinary Services",
+          "cents": 21753
+        },
+        {
+          "id": 282405,
+          "transaction_date": "2017-05-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "purpose": "COW BEATER, TEA BELL, TOM BOY",
+          "merchant_category": "Music Stores - Musical Instruments, Pian",
+          "cents": 8512
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'goat OR sheep OR pig OR donkey OR intestine OR trough OR riverdale' ORDER BY RANDOM() LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7851,
+          "output_tokens": 139
+        },
+        "cost_usd": 0.131192
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'goat OR sheep OR pig OR donkey OR intestine OR trough OR riverdale' ORDER BY RANDOM() LIMIT 25",
+      "rows": [
+        {
+          "id": 125953,
+          "transaction_date": "2014-03-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #3159",
+          "purpose": "BLINDS, TABLECLOTHS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 10959
+        },
+        {
+          "id": 24879,
+          "transaction_date": "2011-07-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CANINE WELLNESS CENTRE",
+          "purpose": "veterinary services",
+          "merchant_category": "Veterinary Services",
+          "cents": 9716
+        },
+        {
+          "id": 173546,
+          "transaction_date": "2015-04-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TUCKERS POTTERY SUPPLI",
+          "purpose": "CLAY FOR POTTERY",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "cents": 32137
+        },
+        {
+          "id": 329153,
+          "transaction_date": "2018-04-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LAKESHORE LUMBER",
+          "purpose": "SHEEP MANURE",
+          "merchant_category": "Hardware Stores",
+          "cents": 32544
+        },
+        {
+          "id": 306295,
+          "transaction_date": "2017-10-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FRESHCO #9781",
+          "purpose": "PUMPKINS FOR HALLOWEEN",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 3600
+        },
+        {
+          "id": 349753,
+          "transaction_date": "2018-07-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLAR TREE CANADA STO",
+          "purpose": "CRAFT SUPPLIES",
+          "merchant_category": "Variety Stores",
+          "cents": 499
+        },
+        {
+          "id": 50804,
+          "transaction_date": "2012-04-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SHERIDAN NURSERIES EST",
+          "purpose": "PLANT MATERIAL: VEGETABLE PLANTS",
+          "merchant_category": "Lawn and Garden Supply Stores",
+          "cents": 3519
+        },
+        {
+          "id": 314599,
+          "transaction_date": "2017-12-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS COSIMO S #347",
+          "purpose": "VANILLA EXTRACT, BUTTER, EGGS, ZIPLOCK",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 10474
+        },
+        {
+          "id": 85507,
+          "transaction_date": "2013-03-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MYMARK #54211",
+          "purpose": "COFFEEMAKER",
+          "merchant_category": "Discount Stores",
+          "cents": 4745
+        },
+        {
+          "id": 10788,
+          "transaction_date": "2011-04-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOWN   COUNTRY ANIMAL",
+          "purpose": "TREATMENT FOR SICK COW",
+          "merchant_category": "Veterinary Services",
+          "cents": 79761
+        },
+        {
+          "id": 525563,
+          "transaction_date": "2022-01-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CAN COOP WOOL GROWERS",
+          "purpose": "SHEPHERDS CROOK, FOOT ROT SHEARS",
+          "merchant_category": "Women's Ready to Wear Stores",
+          "cents": 21001
+        },
+        {
+          "id": 177540,
+          "transaction_date": "2015-05-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS COSIMO'S #347",
+          "purpose": "SUGAR, OATS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 4030
+        },
+        {
+          "id": 842028,
+          "transaction_date": "2026-05-08 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "CANADIAN TIRE #654",
+          "purpose": "GENERAL ITEMS FOR MAINTENANCE",
+          "merchant_category": "Hardware Stores",
+          "cents": 7344
+        },
+        {
+          "id": 21152,
+          "transaction_date": "2011-07-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FIREWOOD SOLUTIONS",
+          "purpose": "firewood",
+          "merchant_category": "Building Materials, Lumber Stores",
+          "cents": 61110
+        },
+        {
+          "id": 658841,
+          "transaction_date": "2024-01-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BEACHES ANIMAL HOSPITA",
+          "purpose": "ANNUAL VET EXAMINATION VACCINES ABND TABLETS FOR FARM",
+          "merchant_category": "Veterinary Services",
+          "cents": 51145
+        },
+        {
+          "id": 828151,
+          "transaction_date": "2026-03-27 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA B58VU9SL1",
+          "purpose": "FELTING BROOCH PINS ROLLERS FELTING NEEDLES KEY RINGS",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 10083
+        },
+        {
+          "id": 37994,
+          "transaction_date": "2011-11-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE SOURCE 5115",
+          "purpose": "BATTERIES FOR SAFETY LIGHTING FOR DOGS",
+          "merchant_category": "Electronic Sales",
+          "cents": 7666
+        },
+        {
+          "id": 281786,
+          "transaction_date": "2017-05-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PHARMX REXALL 6979",
+          "purpose": "POLYSPORIN FOR LAMB'S PINK EYE",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "cents": 2598
+        },
+        {
+          "id": 54442,
+          "transaction_date": "2012-05-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "HH GOODE AND SON 1987",
+          "purpose": "LIVESTOCK FEES",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 41005
+        },
+        {
+          "id": 559690,
+          "transaction_date": "2022-08-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ROMNI WOOLS",
+          "purpose": "WOOLS FOR FIBRE ARTS",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "cents": 7186
+        },
+        {
+          "id": 33021,
+          "transaction_date": "2011-10-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #3159",
+          "purpose": "supplies for Boo barn event",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 7607
+        },
+        {
+          "id": 828139,
+          "transaction_date": "2026-03-10 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DESERRES",
+          "purpose": "ART CLASS COLORED PENCILS MARKERS WATERCOLOUR CRAYONS",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "cents": 26980
+        },
+        {
+          "id": 788223,
+          "transaction_date": "2025-09-11 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "PORT PERRY VETERINARY",
+          "purpose": "VET SERVICES FOR SICK SHEEP AND GOAT",
+          "merchant_category": "Veterinary Services",
+          "cents": 22770
+        },
+        {
+          "id": 109557,
+          "transaction_date": "2013-09-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #875",
+          "purpose": "POP & BUTTER",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 7571
+        },
+        {
+          "id": 38584,
+          "transaction_date": "2011-12-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00260",
+          "purpose": null,
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 4369
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'lamb OR lambs OR shepherds OR crook OR polysporin OR halters OR salve OR piglet OR piglets OR rooster' ORDER BY RANDOM() LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 11228,
+          "output_tokens": 233
+        },
+        "cost_usd": 0.188984
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'lamb OR lambs OR shepherds OR crook OR polysporin OR halters OR salve OR piglet OR piglets OR rooster' ORDER BY RANDOM() LIMIT 25",
+      "rows": [
+        {
+          "id": 181216,
+          "transaction_date": "2015-06-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOWES #02633*",
+          "purpose": "3PK PRO LAMB ROLLER 10MM PILE",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 5282
+        },
+        {
+          "id": 827241,
+          "transaction_date": "2026-03-18 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "REXALL PHARMACY #6979",
+          "purpose": "VISINE FOR LAMBS EYE",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "cents": 1581
+        },
+        {
+          "id": 360374,
+          "transaction_date": "2018-10-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "REXALL PHARMACY #6979",
+          "purpose": "POLYSPORIN FOR GOAT",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "cents": 2372
+        },
+        {
+          "id": 324723,
+          "transaction_date": "2018-03-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS JOSEPHS 730",
+          "purpose": "GRND LAMB, CELERY, BATTERIES",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 3300
+        },
+        {
+          "id": 264546,
+          "transaction_date": "2017-01-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PICOVS HORSEMAN CENTRE",
+          "purpose": "HALTERS FOR HORSES",
+          "merchant_category": "Recreational and Sporting Camps",
+          "cents": 9037
+        },
+        {
+          "id": 818985,
+          "transaction_date": "2026-01-09 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "ULINE",
+          "purpose": "**MORE**  POLYSPORIN 15 GRAMS",
+          "merchant_category": "Direct Marketing - Catalog Merchants",
+          "cents": 95146
+        },
+        {
+          "id": 542634,
+          "transaction_date": "2022-05-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA 131YO8460",
+          "purpose": "GREEN ROOSTER FEATHERS",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 1221
+        },
+        {
+          "id": 139323,
+          "transaction_date": "2014-06-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "USEFUL LAMA ITEMS",
+          "purpose": "LLAMA HALTERS FOR HIGH PARK ZOO",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 18827
+        },
+        {
+          "id": 827239,
+          "transaction_date": "2026-03-11 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "PLEASANT RIDGE",
+          "purpose": "ANIMAL SUPPLIES HALTERS WRAPS FLYT MASK PAIL STETHSCOPE",
+          "merchant_category": "Sports Apparel, Riding Apparel Stores",
+          "cents": 54661
+        },
+        {
+          "id": 333039,
+          "transaction_date": "2018-04-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOWES #02951*",
+          "purpose": "**MORE**  6PK PRO LAMB ROLLER 10MM PILE",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 7447
+        },
+        {
+          "id": 174310,
+          "transaction_date": "2015-03-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SHOPPERSDRUGMART0871",
+          "purpose": "POLYSPORRIN EYE DROPS FOR LAMBS EYES",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "cents": 2146
+        },
+        {
+          "id": 455573,
+          "transaction_date": "2020-06-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "REXALL PHARMACY #6979",
+          "purpose": "POLYSPORIN FOR RABBIT",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "cents": 2710
+        },
+        {
+          "id": 227199,
+          "transaction_date": "2016-05-11 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "THE ROOSTER",
+          "purpose": "REFRESHMENT RECOGNITION EVENT (OFFICE)",
+          "merchant_category": "Eating Places, Restaurants",
+          "cents": 26118
+        },
+        {
+          "id": 847943,
+          "transaction_date": "2026-04-30 00:00:00",
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY",
+          "merchant": "SHEPHERDS UTILITY EQUI",
+          "purpose": "POLE TOP & BUCKET RESCUE",
+          "merchant_category": "Hardware Equipment and Supplies",
+          "cents": 219089
+        },
+        {
+          "id": 391213,
+          "transaction_date": "2019-04-16 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "THE ROOSTER",
+          "purpose": "PURCHASED DINNER FOR 1ST TORONTO POLICE OFFICER ASSISGNED TO ASSIST DURING CANNBIES ENFORCEMENT INSPECTION",
+          "merchant_category": "Eating Places, Restaurants",
+          "cents": 1547
+        },
+        {
+          "id": 87267,
+          "transaction_date": "2013-03-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DURHAM FARMERS COUNTY",
+          "purpose": "MILK REPLACER FOR LAMBS",
+          "merchant_category": "Agricultural Cooperatives",
+          "cents": 3697
+        },
+        {
+          "id": 410102,
+          "transaction_date": "2019-08-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TSC STORES L.P.  #1227",
+          "purpose": "COW AND HORSE HALTERS",
+          "merchant_category": "Hardware Stores",
+          "cents": 4064
+        },
+        {
+          "id": 650830,
+          "transaction_date": "2023-11-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SEASONS FOODMART",
+          "purpose": "PINAPPLE, LAMB",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 3496
+        },
+        {
+          "id": 391215,
+          "transaction_date": "2019-04-16 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "THE ROOSTER",
+          "purpose": "PURCHASED DINNER FOR CANNBIES ENFORCEMENT STAFF WORKING OVERTIME",
+          "merchant_category": "Eating Places, Restaurants",
+          "cents": 11242
+        },
+        {
+          "id": 843441,
+          "transaction_date": "2026-05-14 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SPLASHABLES INC",
+          "purpose": "FIBREGLASS POLE SHEPHERDS HOOKS REACJHING POLE HARDWARE HOOK",
+          "merchant_category": "Accessory  and Apparel Stores - Miscella",
+          "cents": 295439
+        },
+        {
+          "id": 542630,
+          "transaction_date": "2022-05-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA 1Q5TR1WQ2",
+          "purpose": "SKY BLUE ROOSTER FEATHERS",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 1299
+        },
+        {
+          "id": 391695,
+          "transaction_date": "2019-04-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS CARLO S #3925",
+          "purpose": "LAMB CHOP, SOY SAUCE, MANGOES",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 3491
+        },
+        {
+          "id": 333041,
+          "transaction_date": "2018-04-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOWES #02951*",
+          "purpose": "**MORE**  6PK PRO LAMB ROLLER 10MM PILE",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 9534
+        },
+        {
+          "id": 209083,
+          "transaction_date": "2015-12-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOWES #03096*",
+          "purpose": "**MORE**  6PK PRO LAMB ROLLER 10MM PILE",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 8930
+        },
+        {
+          "id": 594191,
+          "transaction_date": "2023-02-23 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "DOLLARAMA # 800",
+          "purpose": "MARCH BREAK PROGRAM - EASTER PLUSH LAMB",
+          "merchant_category": "Discount Stores",
+          "cents": 509
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":139323,\"cents\":18827,\"purpose\":\"LLAMA HALTERS FOR HIGH PARK ZOO\",\"caption\":\"Toronto spent $188.27 on llama halters for the High Park Zoo, bought from a merchant actually called USEFUL LAMA ITEMS. Somewhere there is presumably a rival shop selling the useless ones, and the City wisely steered clear.\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 14845,
+          "output_tokens": 346
+        },
+        "cost_usd": 0.251376
+      }
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 139323,
+    "cents": 18827,
+    "purpose": "LLAMA HALTERS FOR HIGH PARK ZOO",
+    "caption": "Toronto spent $188.27 on llama halters for the High Park Zoo, bought from a merchant actually called USEFUL LAMA ITEMS. Somewhere there is presumably a rival shop selling the useless ones, and the City wisely steered clear."
+  }
+}

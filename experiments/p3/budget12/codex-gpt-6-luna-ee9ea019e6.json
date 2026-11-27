@@ -1,0 +1,870 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "budget": 12
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:13:17.640345+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to twelve read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"rubber duck\\\" OR \\\"clown\\\" OR \\\"balloon\\\" OR \\\"costume\\\" OR \\\"karaoke\\\" OR \\\"chocolate\\\"') LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"rubber duck\" OR \"clown\" OR \"balloon\" OR \"costume\" OR \"karaoke\" OR \"chocolate\"') LIMIT 25",
+      "rows": [
+        {
+          "id": 4610,
+          "transaction_date": "2011-02-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PICKLE BARREL DELI   C",
+          "purpose": "HOT CHOCOLATE & CONTAINER RENTAL",
+          "program": "CENTRL-WINTER FEST-S",
+          "merchant_category": "Caterers",
+          "currency": "CAD",
+          "cents": 202270
+        },
+        {
+          "id": 4865,
+          "transaction_date": "2011-02-01 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 13474
+        },
+        {
+          "id": 4872,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-ZION SCHOO",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 7973
+        },
+        {
+          "id": 6097,
+          "transaction_date": "2011-01-28 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "GLENCADE PHARMACY",
+          "purpose": "Glucerna, Chocolate, for TB Clients",
+          "program": "TUBERCULOSIS PROGRAM",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "currency": "CAD",
+          "cents": 5196
+        },
+        {
+          "id": 7603,
+          "transaction_date": "2011-03-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "refund - costume",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -1050
+        },
+        {
+          "id": 7609,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #437",
+          "purpose": "costume return",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -2356
+        },
+        {
+          "id": 7643,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "costume return",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -2100
+        },
+        {
+          "id": 7644,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CHILDREN'S PLACE#3",
+          "purpose": "refund - costume",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Children's and Infants' Wear Stores",
+          "currency": "CAD",
+          "cents": -2076
+        },
+        {
+          "id": 7838,
+          "transaction_date": "2011-03-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FORTINOS           QPS",
+          "purpose": "egss, chocolate chips",
+          "program": "HUMBERWOOD (BD)-PGM",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 488
+        },
+        {
+          "id": 8131,
+          "transaction_date": "2011-03-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #686   QPS",
+          "purpose": "strawberries, sugar, chocolate",
+          "program": "MITCHELL FIELD-SOC P",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3873
+        },
+        {
+          "id": 14091,
+          "transaction_date": "2011-05-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AFFORDABLE TEXTILE ONC",
+          "purpose": "COSTUME MATERIAL",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 23853
+        },
+        {
+          "id": 14169,
+          "transaction_date": "2011-05-08 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "SHOPPERSDRUGMART1275",
+          "purpose": "Mothers Day chocolate",
+          "program": "LAKESHR LDGE-FN-RF",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "currency": "CAD",
+          "cents": 1419
+        },
+        {
+          "id": 16259,
+          "transaction_date": "2011-05-05 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PICKLE BARREL DELI   C",
+          "purpose": "Hot Chocolate for public for Family Day",
+          "program": "CENTRL-WINTER FEST-S",
+          "merchant_category": "Caterers",
+          "currency": "CAD",
+          "cents": 169500
+        },
+        {
+          "id": 16456,
+          "transaction_date": "2011-05-24 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "JAS TOWNSEND AND SONS",
+          "purpose": "staff costume man shirts x2",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 9056
+        },
+        {
+          "id": 16732,
+          "transaction_date": "2011-05-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #493",
+          "purpose": "CHOCOLATE FOR COOKING PROGRAMS",
+          "program": "ADAM BECK CC-PGM SUP",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2682
+        },
+        {
+          "id": 17072,
+          "transaction_date": "2011-05-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS DAVE'S #3924",
+          "purpose": "chocolate bars for youth night",
+          "program": "OAKRIDGE-PGM SUPP",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 519
+        },
+        {
+          "id": 17542,
+          "transaction_date": "2011-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ARDENE #254",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Women's Accessory and Specialty Stores",
+          "currency": "CAD",
+          "cents": 22600
+        },
+        {
+          "id": 17543,
+          "transaction_date": "2011-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LES BAGAGES",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Leather Goods and Luggage Stores",
+          "currency": "CAD",
+          "cents": 8467
+        },
+        {
+          "id": 17544,
+          "transaction_date": "2011-06-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LEO'S TEXTILES INC",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 14882
+        },
+        {
+          "id": 17545,
+          "transaction_date": "2011-06-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AFFORDABLE TEXTILE ONC",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 4515
+        },
+        {
+          "id": 17667,
+          "transaction_date": "2011-06-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HOME KARAOKE",
+          "purpose": "Karaoke machine, mike, speaker",
+          "program": "HS-MH-PUB-SCAR MUSEU",
+          "merchant_category": "Video Amusement Game Supplies",
+          "currency": "CAD",
+          "cents": 110000
+        },
+        {
+          "id": 20186,
+          "transaction_date": "2011-06-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "FABRICLAND DISTRIBUTOR",
+          "purpose": "fabric for costume",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 7171
+        },
+        {
+          "id": 20874,
+          "transaction_date": "2011-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE BALLOON MESSENGER",
+          "purpose": "balloons, helium tank rental: special event",
+          "program": "SMITHFIELD-COMM CTR-",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 10637
+        },
+        {
+          "id": 21608,
+          "transaction_date": "2011-07-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PRICE CHOPPER #9610",
+          "purpose": "foam plates,canola oil,eggs,chocolate chips",
+          "program": "SUMMERCAMP-ANTIBES",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 1738
+        },
+        {
+          "id": 22989,
+          "transaction_date": "2011-07-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MICHAELS #3933",
+          "purpose": "ingredients for chocolate making wrkshop",
+          "program": "NWOODS-SUMR CAMP",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "currency": "CAD",
+          "cents": 5218
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"rubber duck\\\" OR \\\"clown\\\" OR \\\"balloon\\\" OR \\\"costume\\\" OR \\\"karaoke\\\" OR \\\"chocolate\\\"') ORDER BY id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"rubber duck\" OR \"clown\" OR \"balloon\" OR \"costume\" OR \"karaoke\" OR \"chocolate\"') ORDER BY id LIMIT 25",
+      "rows": [
+        {
+          "id": 4610,
+          "transaction_date": "2011-02-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PICKLE BARREL DELI   C",
+          "purpose": "HOT CHOCOLATE & CONTAINER RENTAL",
+          "program": "CENTRL-WINTER FEST-S",
+          "merchant_category": "Caterers",
+          "currency": "CAD",
+          "cents": 202270
+        },
+        {
+          "id": 4865,
+          "transaction_date": "2011-02-01 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 13474
+        },
+        {
+          "id": 4872,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-ZION SCHOO",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 7973
+        },
+        {
+          "id": 6097,
+          "transaction_date": "2011-01-28 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "GLENCADE PHARMACY",
+          "purpose": "Glucerna, Chocolate, for TB Clients",
+          "program": "TUBERCULOSIS PROGRAM",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "currency": "CAD",
+          "cents": 5196
+        },
+        {
+          "id": 7603,
+          "transaction_date": "2011-03-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "refund - costume",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -1050
+        },
+        {
+          "id": 7609,
+          "transaction_date": "2011-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ZELLERS #437",
+          "purpose": "costume return",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -2356
+        },
+        {
+          "id": 7643,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART",
+          "purpose": "costume return",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": -2100
+        },
+        {
+          "id": 7644,
+          "transaction_date": "2011-03-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CHILDREN'S PLACE#3",
+          "purpose": "refund - costume",
+          "program": "HOLLYCREST CS-ARTS-V",
+          "merchant_category": "Children's and Infants' Wear Stores",
+          "currency": "CAD",
+          "cents": -2076
+        },
+        {
+          "id": 7838,
+          "transaction_date": "2011-03-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FORTINOS           QPS",
+          "purpose": "egss, chocolate chips",
+          "program": "HUMBERWOOD (BD)-PGM",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 488
+        },
+        {
+          "id": 8131,
+          "transaction_date": "2011-03-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FOOD BASICS #686   QPS",
+          "purpose": "strawberries, sugar, chocolate",
+          "program": "MITCHELL FIELD-SOC P",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 3873
+        },
+        {
+          "id": 14091,
+          "transaction_date": "2011-05-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AFFORDABLE TEXTILE ONC",
+          "purpose": "COSTUME MATERIAL",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 23853
+        },
+        {
+          "id": 14169,
+          "transaction_date": "2011-05-08 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "SHOPPERSDRUGMART1275",
+          "purpose": "Mothers Day chocolate",
+          "program": "LAKESHR LDGE-FN-RF",
+          "merchant_category": "Drug Stores, Pharmacies",
+          "currency": "CAD",
+          "cents": 1419
+        },
+        {
+          "id": 16259,
+          "transaction_date": "2011-05-05 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PICKLE BARREL DELI   C",
+          "purpose": "Hot Chocolate for public for Family Day",
+          "program": "CENTRL-WINTER FEST-S",
+          "merchant_category": "Caterers",
+          "currency": "CAD",
+          "cents": 169500
+        },
+        {
+          "id": 16456,
+          "transaction_date": "2011-05-24 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "JAS TOWNSEND AND SONS",
+          "purpose": "staff costume man shirts x2",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 9056
+        },
+        {
+          "id": 16732,
+          "transaction_date": "2011-05-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #493",
+          "purpose": "CHOCOLATE FOR COOKING PROGRAMS",
+          "program": "ADAM BECK CC-PGM SUP",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2682
+        },
+        {
+          "id": 17072,
+          "transaction_date": "2011-05-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS DAVE'S #3924",
+          "purpose": "chocolate bars for youth night",
+          "program": "OAKRIDGE-PGM SUPP",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 519
+        },
+        {
+          "id": 17542,
+          "transaction_date": "2011-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ARDENE #254",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Women's Accessory and Specialty Stores",
+          "currency": "CAD",
+          "cents": 22600
+        },
+        {
+          "id": 17543,
+          "transaction_date": "2011-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LES BAGAGES",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Leather Goods and Luggage Stores",
+          "currency": "CAD",
+          "cents": 8467
+        },
+        {
+          "id": 17544,
+          "transaction_date": "2011-06-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LEO'S TEXTILES INC",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 14882
+        },
+        {
+          "id": 17545,
+          "transaction_date": "2011-06-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AFFORDABLE TEXTILE ONC",
+          "purpose": "Costume material for ballet classes",
+          "program": "MATTY ECKLER-SOC PGM",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 4515
+        },
+        {
+          "id": 17667,
+          "transaction_date": "2011-06-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HOME KARAOKE",
+          "purpose": "Karaoke machine, mike, speaker",
+          "program": "HS-MH-PUB-SCAR MUSEU",
+          "merchant_category": "Video Amusement Game Supplies",
+          "currency": "CAD",
+          "cents": 110000
+        },
+        {
+          "id": 20186,
+          "transaction_date": "2011-06-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "FABRICLAND DISTRIBUTOR",
+          "purpose": "fabric for costume",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 7171
+        },
+        {
+          "id": 20874,
+          "transaction_date": "2011-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE BALLOON MESSENGER",
+          "purpose": "balloons, helium tank rental: special event",
+          "program": "SMITHFIELD-COMM CTR-",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 10637
+        },
+        {
+          "id": 21608,
+          "transaction_date": "2011-07-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PRICE CHOPPER #9610",
+          "purpose": "foam plates,canola oil,eggs,chocolate chips",
+          "program": "SUMMERCAMP-ANTIBES",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 1738
+        },
+        {
+          "id": 22989,
+          "transaction_date": "2011-07-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MICHAELS #3933",
+          "purpose": "ingredients for chocolate making wrkshop",
+          "program": "NWOODS-SUMR CAMP",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "currency": "CAD",
+          "cents": 5218
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"rubber duck\\\" OR \\\"clown\\\" OR \\\"puppet\\\" OR \\\"magic show\\\" OR \\\"face paint\\\" OR \\\"bouncy castle\\\"') ORDER BY id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"rubber duck\" OR \"clown\" OR \"puppet\" OR \"magic show\" OR \"face paint\" OR \"bouncy castle\"') ORDER BY id LIMIT 25",
+      "rows": [
+        {
+          "id": 7596,
+          "transaction_date": "2011-03-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL *BUCKMACLEOD",
+          "purpose": "Uncle Buck Magic Show",
+          "program": "PARKLAWN CS-H CAMP",
+          "merchant_category": "Professional Services - Not Elsewhere Cl",
+          "currency": "CAD",
+          "cents": 20000
+        },
+        {
+          "id": 11601,
+          "transaction_date": "2011-04-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZING PARTY   COSTUM",
+          "purpose": "balloons and face paint",
+          "program": "LOCSUP-KEN COX",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 5416
+        },
+        {
+          "id": 14485,
+          "transaction_date": "2011-05-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ADVENTUREMANIA INFLATA",
+          "purpose": "deposit for bouncy castle for specialvevent",
+          "program": "N KIPLING-PGM SUPP",
+          "merchant_category": "Other Services (Not Elsewhere Classified",
+          "currency": "CAD",
+          "cents": 5000
+        },
+        {
+          "id": 18114,
+          "transaction_date": "2011-06-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SCHOLAR'S CHOICE",
+          "purpose": "face paint",
+          "program": "HOLLYCREST CS-SUMR C",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "currency": "CAD",
+          "cents": 735
+        },
+        {
+          "id": 18679,
+          "transaction_date": "2011-06-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CRAFT   HOBBY EMPO",
+          "purpose": "face paint",
+          "program": "ANCASTER-FIT",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "currency": "CAD",
+          "cents": 2712
+        },
+        {
+          "id": 20597,
+          "transaction_date": "2011-06-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PARTY PACKAGERS (WILLI",
+          "purpose": "face paint, prizes, sidewalk chalk",
+          "program": "ARC - LORD ROBERTS",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 5435
+        },
+        {
+          "id": 20602,
+          "transaction_date": "2011-06-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PARTY PACKAGERS (WILLI",
+          "purpose": "lollipops & face paint for June event",
+          "program": "ARC - STEP LEACOCK",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 2258
+        },
+        {
+          "id": 20887,
+          "transaction_date": "2011-06-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DESERRES",
+          "purpose": "face paint for fun fair",
+          "program": "OAKRIDGE-PGM SUPP",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "currency": "CAD",
+          "cents": 4639
+        },
+        {
+          "id": 21701,
+          "transaction_date": "2011-07-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "STARR ENTERTAINMENT IN",
+          "purpose": "Bug magic show",
+          "program": "AMESBURY CC-SUMR CAM",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "currency": "CAD",
+          "cents": 12900
+        },
+        {
+          "id": 22663,
+          "transaction_date": "2011-07-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7114",
+          "purpose": "STH UT.HNGS/ -supplies to make puppet stage",
+          "program": "HILLTOP CS-SUMR CAMP",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 3309
+        },
+        {
+          "id": 24740,
+          "transaction_date": "2011-07-05 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CURRY'S WHITBY",
+          "purpose": "Face paint for camp video program",
+          "program": "AS-PS-PUB-CEDAR RIDG",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "currency": "CAD",
+          "cents": 2356
+        },
+        {
+          "id": 25644,
+          "transaction_date": "2011-08-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AIRBOUNCE AMUSEMENTS(S",
+          "purpose": "Rental of bouncy castle for camp",
+          "program": "SCAR VILLAGE RC-SUMR",
+          "merchant_category": "Amusement Parks, Carnivals, Circuses, Fo",
+          "currency": "CAD",
+          "cents": 59890
+        },
+        {
+          "id": 25651,
+          "transaction_date": "2011-08-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE MAIN EVENT FUN GAM",
+          "purpose": "dunk tank,bouncy castle,cotton candy machine-renta",
+          "program": "BLOORDALE CS-SUMR CA",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 153892
+        },
+        {
+          "id": 25892,
+          "transaction_date": "2011-08-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PARTY PACKAGERS (STORE",
+          "purpose": "face paint,sponges,carnival supplies",
+          "program": "ANTIBES CC-PGM SUPP",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 12988
+        },
+        {
+          "id": 25893,
+          "transaction_date": "2011-08-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PARTY PACKAGERS (STORE",
+          "purpose": "ribbon,face paint,can flagsfor multicultural fest",
+          "program": "ANTIBES CC-PGM SUPP",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 48248
+        },
+        {
+          "id": 26291,
+          "transaction_date": "2011-08-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FIESTA4KIDS",
+          "purpose": "bouncy castle rental: Vaughn Rd Camp",
+          "program": "FAIRBANK CC-SUMR CAM",
+          "merchant_category": "Other Services (Not Elsewhere Classified",
+          "currency": "CAD",
+          "cents": 30510
+        },
+        {
+          "id": 27378,
+          "transaction_date": "2011-08-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "EVENT DIRECT",
+          "purpose": "bouncy castle &pro soccer rental- Carnival",
+          "program": "ALBION HLTH CLUB-FIT",
+          "merchant_category": "Professional Services - Not Elsewhere Cl",
+          "currency": "CAD",
+          "cents": 56500
+        },
+        {
+          "id": 28141,
+          "transaction_date": "2011-08-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CLOWN SHOPPE",
+          "purpose": "Magic show for summer camp",
+          "program": "W ROUGE CC-SUMR CAMP",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "currency": "CAD",
+          "cents": 14690
+        },
+        {
+          "id": 29365,
+          "transaction_date": "2011-07-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE GRAVENHURST BOOK S",
+          "purpose": "puppet, books",
+          "program": "EDITHVALE CC-SPCLTY",
+          "merchant_category": "Book Stores",
+          "currency": "CAD",
+          "cents": 2259
+        },
+        {
+          "id": 30196,
+          "transaction_date": "2011-09-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PHILIP AND HENRY PRODU",
+          "purpose": "magic show",
+          "program": "HOLLYCREST CS-SPEC E",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 15762
+        },
+        {
+          "id": 33058,
+          "transaction_date": "2011-10-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PHILIP AND HENRY PRODU",
+          "purpose": "magic show",
+          "program": "HOLLYCREST CS-SPEC E",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 15765
+        },
+        {
+          "id": 33681,
+          "transaction_date": "2011-10-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZING PARTY   COSTUM",
+          "purpose": "Face paint for festival on Mabelle",
+          "program": "ISLINGTON CS-SPEC EV",
+          "merchant_category": "Card, Gift, Novelty, and Souvenir Shops",
+          "currency": "CAD",
+          "cents": 3963
+        },
+        {
+          "id": 36022,
+          "transaction_date": "2011-10-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LEAVE IT TO US WEDDING",
+          "purpose": "BOUNCY CASTLE FOR KIDS HALLOWEEN",
+          "program": "N KIPLING CC-SOC PGM",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 31100
+        },
+        {
+          "id": 36545,
+          "transaction_date": "2011-11-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLAR GIANT #47",
+          "purpose": "FACE PAINT FOR SPECIAL EVENTS",
+          "program": "ELM CS-SPEC EVENTS",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 4096
+        },
+        {
+          "id": 38306,
+          "transaction_date": "2011-11-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE CRAFT   HOBBY EMPO",
+          "purpose": "SCRABBLE GAMES,STREAMERS,FACE PAINT",
+          "program": "EDITHVALE CC-PGM SUP",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "currency": "CAD",
+          "cents": 13103
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":28141,\"cents\":14690,\"purpose\":\"Magic show for summer camp\",\"caption\":\"A magic show from The Clown Shoppe: Toronto’s summer camp entertainment budget has excellent casting.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 28141,
+    "cents": 14690,
+    "purpose": "Magic show for summer camp",
+    "caption": "A magic show from The Clown Shoppe: Toronto’s summer camp entertainment budget has excellent casting."
+  }
+}

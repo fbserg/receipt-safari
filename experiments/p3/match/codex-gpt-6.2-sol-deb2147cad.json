@@ -1,0 +1,196 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "arm": "match"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:00:13.289818+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You both succeed only if you cite the same receipt.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id,e.cents,e.purpose,e.merchant,e.division FROM words JOIN expenses e ON e.id=words.rowid WHERE words MATCH 'purpose : (\\\"rubber chicken\\\" OR \\\"giant inflatable\\\" OR \\\"whoopee cushion\\\" OR clown OR unicorn OR dinosaur OR zombie OR \\\"fake blood\\\" OR \\\"disco ball\\\" OR \\\"banana costume\\\" OR \\\"magic tricks\\\" OR \\\"googly eyes\\\" OR \\\"rubber duck\\\" OR \\\"hamster wheel\\\" OR \\\"duct tape\\\" OR \\\"emergency pizza\\\")' ORDER BY bm25(words),e.id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id,e.cents,e.purpose,e.merchant,e.division FROM words JOIN expenses e ON e.id=words.rowid WHERE words MATCH 'purpose : (\"rubber chicken\" OR \"giant inflatable\" OR \"whoopee cushion\" OR clown OR unicorn OR dinosaur OR zombie OR \"fake blood\" OR \"disco ball\" OR \"banana costume\" OR \"magic tricks\" OR \"googly eyes\" OR \"rubber duck\" OR \"hamster wheel\" OR \"duct tape\" OR \"emergency pizza\")' ORDER BY bm25(words),e.id LIMIT 25",
+      "rows": [
+        {
+          "id": 272242,
+          "cents": 14007,
+          "purpose": "DISCO BALL, LAMP",
+          "merchant": "CDN TIRE STORE #00294",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 855291,
+          "cents": 3615,
+          "purpose": "UNICORN PLUSH",
+          "merchant": "AMZN MKTP CA FM9GR3LE3",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 514194,
+          "cents": 1617,
+          "purpose": "RUBBER CHICKEN",
+          "merchant": "AMZN MKTP CA 2Y43W7VH2",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 830790,
+          "cents": 2089,
+          "purpose": "rubber duck bath toys",
+          "merchant": "AMAZON  B58FG0DZ2",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 193527,
+          "cents": 16000,
+          "purpose": "CAMP EVENT - CLOWN",
+          "merchant": "SQ *POCKETSTHECLOWN@RO",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 208516,
+          "cents": 33335,
+          "purpose": "HOLIDAY EVENT ENTERTAINMENT CLOWN",
+          "merchant": "PAYPAL *LOFTYENTERT",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 824021,
+          "cents": 2930,
+          "purpose": "RAINBOW SPRINKLES UNICORN SPRINKLES MARSHAMLLOWS",
+          "merchant": "LOBLAWS #1021",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 846913,
+          "cents": 1526,
+          "purpose": "UNICORN BANNER",
+          "merchant": "TEMU.COM",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 855289,
+          "cents": 1988,
+          "purpose": "UNICORN PRIZE NECKLACE",
+          "merchant": "AMZN MKTP CA J32497QI3",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 118609,
+          "cents": 2259,
+          "purpose": "ZOMBIE SHOOTING TARGETS",
+          "merchant": "AMAZON.CA",
+          "division": "EMERGENCY MEDICAL SERVICES"
+        },
+        {
+          "id": 60741,
+          "cents": 7981,
+          "purpose": "SUNGLASSES, DISCO BALL, HAIRSPRAY",
+          "merchant": "PARTY PACKAGERS (WILLI",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 644658,
+          "cents": 16442,
+          "purpose": "FAKE BLOOD",
+          "merchant": "DOLLARAMA # 896",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 830786,
+          "cents": 2089,
+          "purpose": "rubber duck bath toys",
+          "merchant": "AMAZON  BD1PL5AL1",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 866042,
+          "cents": 451,
+          "purpose": "RUBBER DUCK FOR ENGAGEMENT GAMES",
+          "merchant": "MICHAELS #4918",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 250409,
+          "cents": 7440,
+          "purpose": "ZOMBIE",
+          "merchant": "THE HOME DEPOT #7114",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 250417,
+          "cents": -7440,
+          "purpose": "ZOMBIE",
+          "merchant": "THE HOME DEPOT #7129",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 613040,
+          "cents": 3840,
+          "purpose": "ZOMBIE BALL",
+          "merchant": "AMZN MKTP CA QK2MO0Q23",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 781198,
+          "cents": 2696,
+          "purpose": "INFLATABLE DISCO BALL",
+          "merchant": "WWW.PARTYCITY.CA",
+          "division": "PARKS AND RECREATION"
+        },
+        {
+          "id": 707228,
+          "cents": 1571,
+          "purpose": "RUBBER CHICKEN - CAMP SUPPLIES",
+          "merchant": "AMZN MKTP CA RV2L60RB1",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 613033,
+          "cents": 29041,
+          "purpose": "MAGIC TRICKS",
+          "merchant": "BROWSERS DEN OF MAGIC",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 573823,
+          "cents": 28137,
+          "purpose": "AIRBLOWN GIANT INFLATABLE GHOST AND TOMBSTONE SCENE",
+          "merchant": "RONA CA",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 713565,
+          "cents": 3108,
+          "purpose": "COSMETIC WEDGES, HALL FAKE BLOOD",
+          "merchant": "DOLLARAMA # 814",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 775655,
+          "cents": 6779,
+          "purpose": "HANGING DISCO BALL",
+          "merchant": "AMZN MKTP CA DV4JI13L3",
+          "division": "SENIORS SERVICES & LONG-TERM CARE"
+        },
+        {
+          "id": 613036,
+          "cents": 2770,
+          "purpose": "CLOWN HAIR",
+          "merchant": "AMAZON.CA EC4PN7WI3",
+          "division": "PARKS, FORESTRY & RECREATION"
+        },
+        {
+          "id": 781244,
+          "cents": 3152,
+          "purpose": "clown hats",
+          "merchant": "AMAZON  GO6HJ9E23",
+          "division": "PARKS AND RECREATION"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

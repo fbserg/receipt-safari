@@ -1,0 +1,141 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "arm": "differ"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:03:47.749821+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id,cents,purpose,merchant FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'accordion OR bagpipe* OR kazoo* OR yodel* OR ukulele* OR theremin OR cowbell* OR didgeridoo* OR washboard*') ORDER BY length(purpose) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id,cents,purpose,merchant FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'accordion OR bagpipe* OR kazoo* OR yodel* OR ukulele* OR theremin OR cowbell* OR didgeridoo* OR washboard*') ORDER BY length(purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 650658,
+          "cents": 9917,
+          "purpose": "PROGRAM SUPPLIES - MUSICAL INSTRUMENTS FOR VISITOR USE - SINGING BOWL SET,ACCORDION",
+          "merchant": "AMZN MKTP CA SY5884DY3"
+        },
+        {
+          "id": 860504,
+          "cents": 21381,
+          "purpose": "PIN THE TAIL COWBELL BANDANAS PAINT PENS BLACK STAFF NETWORK TPS EVENT",
+          "merchant": "AMZN MKTP CA OK74T8XY3"
+        },
+        {
+          "id": 853997,
+          "cents": 54339,
+          "purpose": "ENTERTAINMENT -ITALIAN ACCORDION FOR FOR VOLUNTEER APPRECIATION DAY",
+          "merchant": "PAYPAL  TON_TER"
+        },
+        {
+          "id": 436625,
+          "cents": 4409,
+          "purpose": "**MORE**  PROGRAMMING - REFRESHMENTS FOR UKULELE NIGHT - NO HST",
+          "merchant": "LOBLAWS 1099"
+        },
+        {
+          "id": 650656,
+          "cents": 3744,
+          "purpose": "PROGRAM SUPPLIES - UKULELES FOR VISITOR USE",
+          "merchant": "AMZN MKTP CA LE1WW46K3"
+        },
+        {
+          "id": 712904,
+          "cents": 10386,
+          "purpose": "ZOO ANIMALS MERMAID BRACELET LARGE KAZOOS",
+          "merchant": "# 837 PARTY CITY"
+        },
+        {
+          "id": 469668,
+          "cents": -8494,
+          "purpose": "RETURN OF ACCORDION FOLDER",
+          "merchant": "ULINE"
+        },
+        {
+          "id": 469665,
+          "cents": 8494,
+          "purpose": "A-Z ACCORDION FILE FOLDER",
+          "merchant": "ULINE"
+        },
+        {
+          "id": 469667,
+          "cents": 8494,
+          "purpose": "A-Z ACCORDION FILE FOLDER",
+          "merchant": "ULINE"
+        },
+        {
+          "id": 670183,
+          "cents": 2822,
+          "purpose": "UKULELE INSTRUCTION BOOK",
+          "merchant": "SP RSL AWARDS LTD 1245"
+        },
+        {
+          "id": 708650,
+          "cents": -3275,
+          "purpose": "ACCORDION FILE FOLDER",
+          "merchant": "AMZN MKTP CA"
+        },
+        {
+          "id": 708651,
+          "cents": -5373,
+          "purpose": "ACCORDION FILE FOLDER",
+          "merchant": "AMZN MKTP CA"
+        },
+        {
+          "id": 795253,
+          "cents": 7730,
+          "purpose": "SOPRANO UKULELE",
+          "merchant": "AMZN MKTP CA NJ2QK9SJ2"
+        },
+        {
+          "id": 386208,
+          "cents": 3998,
+          "purpose": "ACCORDION FILE",
+          "merchant": "AMZN MKTP CA*MI9GK1IU2"
+        },
+        {
+          "id": 796766,
+          "cents": 4356,
+          "purpose": "Toy accordion",
+          "merchant": "AMAZON  NU89W6K62"
+        },
+        {
+          "id": 647560,
+          "cents": 1784,
+          "purpose": "UKULELE BOOK",
+          "merchant": "AMAZON.CA ZM36C7XT3"
+        },
+        {
+          "id": 230158,
+          "cents": 61006,
+          "purpose": "UKULELES",
+          "merchant": "LONG   MCQUADE LIMITED"
+        },
+        {
+          "id": 389661,
+          "cents": 2824,
+          "purpose": "COWBELLS",
+          "merchant": "AMZN MKTP CA*MW8GI5QW2"
+        },
+        {
+          "id": 810523,
+          "cents": 1803,
+          "purpose": "COWBELLS",
+          "merchant": "WAL-MART #1004"
+        },
+        {
+          "id": 647553,
+          "cents": 5310,
+          "purpose": "UKULELE",
+          "merchant": "AMZN MKTP CA YF9H11HC3"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

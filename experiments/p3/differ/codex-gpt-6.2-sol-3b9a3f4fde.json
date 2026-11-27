@@ -1,0 +1,171 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "arm": "differ"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:03:20.356989+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id,cents,purpose,merchant FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(mascot OR unicycle OR kazoo OR whoopee OR clown OR piñata OR pinata OR puppet OR mime OR ukulele OR stilts OR juggling OR yodeling OR pogo OR karaoke OR \\\"rubber duck\\\" OR \\\"disco ball\\\" OR \\\"fake snow\\\" OR \\\"googly eyes\\\")') AND purpose IS NOT NULL ORDER BY CASE WHEN lower(purpose) LIKE '%mascot%' THEN 1 ELSE 0 END, length(purpose) ASC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id,cents,purpose,merchant FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(mascot OR unicycle OR kazoo OR whoopee OR clown OR piñata OR pinata OR puppet OR mime OR ukulele OR stilts OR juggling OR yodeling OR pogo OR karaoke OR \"rubber duck\" OR \"disco ball\" OR \"fake snow\" OR \"googly eyes\")') AND purpose IS NOT NULL ORDER BY CASE WHEN lower(purpose) LIKE '%mascot%' THEN 1 ELSE 0 END, length(purpose) ASC LIMIT 25",
+      "rows": [
+        {
+          "id": 281937,
+          "cents": 2175,
+          "purpose": "STILTS",
+          "merchant": "TUCKERS POTTERY SUPPLI"
+        },
+        {
+          "id": 328915,
+          "cents": 2259,
+          "purpose": "PINATA",
+          "merchant": "PARTY CITY #2001"
+        },
+        {
+          "id": 409966,
+          "cents": 2598,
+          "purpose": "PINATA",
+          "merchant": "PARTY CITY #2007"
+        },
+        {
+          "id": 699149,
+          "cents": 4179,
+          "purpose": "PINATA",
+          "merchant": "# 820 PARTY CITY"
+        },
+        {
+          "id": 647553,
+          "cents": 5310,
+          "purpose": "UKULELE",
+          "merchant": "AMZN MKTP CA YF9H11HC3"
+        },
+        {
+          "id": 581394,
+          "cents": 1441,
+          "purpose": "FAKE SNOW",
+          "merchant": "DOLLARAMA # 814"
+        },
+        {
+          "id": 417378,
+          "cents": 17593,
+          "purpose": "CLOWN SHOW",
+          "merchant": "SQ  SQ  TWINKLES THE C"
+        },
+        {
+          "id": 613036,
+          "cents": 2770,
+          "purpose": "CLOWN HAIR",
+          "merchant": "AMAZON.CA EC4PN7WI3"
+        },
+        {
+          "id": 781244,
+          "cents": 3152,
+          "purpose": "clown hats",
+          "merchant": "AMAZON  GO6HJ9E23"
+        },
+        {
+          "id": 200017,
+          "cents": 8075,
+          "purpose": "KARAOKE CDS",
+          "merchant": "WAL-MART #3159"
+        },
+        {
+          "id": 293655,
+          "cents": 36472,
+          "purpose": "PUPPET SHOW",
+          "merchant": "INT*IN *APPLEFUN PUPPE"
+        },
+        {
+          "id": 305720,
+          "cents": 4740,
+          "purpose": "GOOGLY EYES",
+          "merchant": "MICHAELS #3990"
+        },
+        {
+          "id": 316013,
+          "cents": 565,
+          "purpose": "GOOGLY EYES",
+          "merchant": "YOUR DOLLAR STORE WITH"
+        },
+        {
+          "id": 350728,
+          "cents": 33900,
+          "purpose": "PUPPET SHOW",
+          "merchant": "SQ *SQ *VUJADE ENTERTA"
+        },
+        {
+          "id": 384956,
+          "cents": 3999,
+          "purpose": "KARAOKE MIC",
+          "merchant": "AMZN MKTP CA*MI99E4QE2"
+        },
+        {
+          "id": 385838,
+          "cents": 424,
+          "purpose": "GOOGLY EYES",
+          "merchant": "DOLLAR TREE CANADA STO"
+        },
+        {
+          "id": 407918,
+          "cents": 24092,
+          "purpose": "PUPPET SHOW",
+          "merchant": "INT*IN *APPLEFUN PUPPE"
+        },
+        {
+          "id": 503464,
+          "cents": 1694,
+          "purpose": "GOOGLY EYES",
+          "merchant": "AMZN MKTP CA 2E7VS7YQ0"
+        },
+        {
+          "id": 536250,
+          "cents": 4745,
+          "purpose": "WOLF PUPPET",
+          "merchant": "INDIGO ONLINE"
+        },
+        {
+          "id": 613037,
+          "cents": 6383,
+          "purpose": "CLOWN SHOES",
+          "merchant": "AMZN MKTP CA 9W3VO4VP3"
+        },
+        {
+          "id": 623033,
+          "cents": 36954,
+          "purpose": "CLOWN GUEST",
+          "merchant": "SQ  TWINKLES THE CLOWN"
+        },
+        {
+          "id": 628394,
+          "cents": 1581,
+          "purpose": "CLOWN NOSES",
+          "merchant": "AMZN MKTP CA TH28359R0"
+        },
+        {
+          "id": 629975,
+          "cents": 1017,
+          "purpose": "GOOGLY EYES",
+          "merchant": "DOLLARAMA # 386"
+        },
+        {
+          "id": 797311,
+          "cents": 1237,
+          "purpose": "GOOGLY EYES",
+          "merchant": "AMZN MKTP CA NU4E73891"
+        },
+        {
+          "id": 152227,
+          "cents": 119328,
+          "purpose": "KARAOKE UNIT",
+          "merchant": "HOME KARAOKE"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

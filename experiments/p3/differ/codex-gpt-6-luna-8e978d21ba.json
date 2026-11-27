@@ -1,0 +1,296 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "arm": "differ"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:02:29.633014+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'beer') LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'beer') LIMIT 25",
+      "rows": [
+        {
+          "id": 3441,
+          "transaction_date": "2011-02-04 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "DUFFLET PASTRIES",
+          "purpose": "brownies for beer pairing for Winterlicious",
+          "program": "HS-MH-PRS-TODMORDEN",
+          "merchant_category": "Bakeries",
+          "currency": "CAD",
+          "cents": 8400
+        },
+        {
+          "id": 6717,
+          "transaction_date": "2011-03-03 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "METRO #37          QPS",
+          "purpose": "NON-ALCOHOLIC BEER",
+          "program": "TRU DAVIDSN A-PS-PS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 1580
+        },
+        {
+          "id": 45815,
+          "transaction_date": "2012-03-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DES-THE BEER STORE #55",
+          "purpose": "DRAUGHT LINE CLEANING FOR BAR",
+          "program": "LEASIDE CURLING-SPEC",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": null,
+          "cents": 16679
+        },
+        {
+          "id": 48765,
+          "transaction_date": "2012-04-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "R.G. HENDERSON   SON L",
+          "purpose": "REPAIRS TO DRAFT BEER FRIDGE",
+          "program": "LEASIDE CURLING-SPEC",
+          "merchant_category": "Equipment, Furniture, and Home Furnishin",
+          "currency": "CAD",
+          "cents": 44739
+        },
+        {
+          "id": 48767,
+          "transaction_date": "2012-04-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "R.G. HENDERSON   SON L",
+          "purpose": "REPAIRS TO DRAFT BEER FRIDGE",
+          "program": "LEASIDE CURLING-SPEC",
+          "merchant_category": "Equipment, Furniture, and Home Furnishin",
+          "currency": "CAD",
+          "cents": 25595
+        },
+        {
+          "id": 76891,
+          "transaction_date": "2012-12-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DES-THE BEER STORE #55",
+          "purpose": "LINE CLEANER",
+          "program": "LEASIDE CURLING-SPEC",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": 3921
+        },
+        {
+          "id": 85567,
+          "transaction_date": "2013-03-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 5831",
+          "purpose": "CREAM CHEESE,LIME, ROOT BEER, SAUCE",
+          "program": "EARL BALES-SOC PGM",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2885
+        },
+        {
+          "id": 156322,
+          "transaction_date": "2014-10-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #37",
+          "purpose": "GRND BEER, SPICES, MILK",
+          "program": "GENERAL LEADERSHIP - OAKRIDGE CRC",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 4318
+        },
+        {
+          "id": 207771,
+          "transaction_date": "2015-12-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE BEER STORE #2361",
+          "purpose": "ICE",
+          "program": null,
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": 1800
+        },
+        {
+          "id": 264709,
+          "transaction_date": "2016-12-30 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LCBO/RAO #0404",
+          "purpose": "RETURN OF LEFT OVER BEER",
+          "program": "HS-MH-COLLECTION MGMT-GIBSON HOU",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": -1340
+        },
+        {
+          "id": 265450,
+          "transaction_date": "2017-02-17 00:00:00",
+          "division": "LONG TERM CARE HOMES & SERVICES",
+          "merchant": "NOFRILLS LEO'S 701",
+          "purpose": "MOLSON EXEL BEER / COCA-COLA",
+          "program": null,
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2029
+        },
+        {
+          "id": 300672,
+          "transaction_date": "2017-09-10 00:00:00",
+          "division": "LONG TERM CARE HOMES & SERVICES",
+          "merchant": "THE BEER STORE #2469",
+          "purpose": "PUB NIGHT SUPPLIES",
+          "program": "TRUE DAVIDSON ACRES-PS-PS",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": 1345
+        },
+        {
+          "id": 310930,
+          "transaction_date": "2017-11-03 00:00:00",
+          "division": "LONG TERM CARE HOMES & SERVICES",
+          "merchant": "FOOD BASICS #686",
+          "purpose": "CHIPS FOR BINGO & DEALCOHOLIZED BEER FOR BSU",
+          "program": "CUMMER LODGE-PS-PS",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 2257
+        },
+        {
+          "id": 311280,
+          "transaction_date": "2017-11-02 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "THE BEER STORE #2410",
+          "purpose": "EVENT SUPPLIES",
+          "program": "ST.LAWRENCE MARKET-ADS FUND-LEASING",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": 231760
+        },
+        {
+          "id": 311288,
+          "transaction_date": "2017-11-18 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "THE BEER STORE #2410",
+          "purpose": "EVENT SUPPLIES RETURN",
+          "program": "ST.LAWRENCE MARKET-ADS FUND-LEASING",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": -19180
+        },
+        {
+          "id": 311289,
+          "transaction_date": "2017-11-18 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "THE BEER STORE #2410",
+          "purpose": "EVENT SUPPLIES RETURN",
+          "program": "ST.LAWRENCE MARKET-ADS FUND-LEASING",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": -104895
+        },
+        {
+          "id": 313732,
+          "transaction_date": "2017-12-27 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LOBLAW SUPERMARKET #10",
+          "purpose": "GINGER BEER, PLAID SERVIETTES",
+          "program": "HS-MH-COLLECTION MGMT-GIBSON HOU",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 1523
+        },
+        {
+          "id": 352447,
+          "transaction_date": "2018-08-30 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CDN TIRE STORE #00600",
+          "purpose": "OUTSIDE LIGHTING FOR EVENING BEER TASTING",
+          "program": "MH OS MACKENZIE HOUSE FACILITY OPERATION",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 12990
+        },
+        {
+          "id": 354570,
+          "transaction_date": "2018-08-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "METRO #759",
+          "purpose": "INGREDIENTS FOR FOOD AT BEER TASTING EVENT",
+          "program": "MH MUS MACKENZIE HOUSE PROGRAMMING",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "currency": "CAD",
+          "cents": 6416
+        },
+        {
+          "id": 357165,
+          "transaction_date": "2018-09-10 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "INT*IN *2347347 ONTARI",
+          "purpose": "BEER TASTING PROGRAM INCLUDING SPEAKER AND BEER SAMPLES",
+          "program": "MH MUS MACKENZIE HOUSE PROGRAMMING",
+          "merchant_category": "Bars, Cocktail Lounges, Discotheques, Ni",
+          "currency": "CAD",
+          "cents": 63911
+        },
+        {
+          "id": 368469,
+          "transaction_date": "2018-11-05 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "THE BEER STORE #2410",
+          "purpose": "ALCOHOL FOR EVENING AT THE MARKET",
+          "program": "ST.LAWRENCE MARKET-ADS FUND-LEASING",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": 91500
+        },
+        {
+          "id": 368470,
+          "transaction_date": "2018-11-05 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "THE BEER STORE #2410",
+          "purpose": "ALCOHOL FOR EVENING AT THE MARKET",
+          "program": "ST.LAWRENCE MARKET-ADS FUND-LEASING",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": 100000
+        },
+        {
+          "id": 399594,
+          "transaction_date": "2019-06-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LAYLOW BEER BAR AND EA",
+          "purpose": "PROP FOR EXHIBITION",
+          "program": "MH CUR CHIEF CURATOR'S OFFICE",
+          "merchant_category": "Bars, Cocktail Lounges, Discotheques, Ni",
+          "currency": "CAD",
+          "cents": 1000
+        },
+        {
+          "id": 405115,
+          "transaction_date": "2019-07-22 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "WAV BEER DIVERSITY",
+          "purpose": "TALK ON BEER DIVERSITY",
+          "program": "MH MUS MONTGOMERY'S INN PROGRAMMING",
+          "merchant_category": "Consulting, Management, and Public Relat",
+          "currency": "CAD",
+          "cents": 25000
+        },
+        {
+          "id": 440649,
+          "transaction_date": "2020-02-03 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LCBO/RAO #0532",
+          "purpose": "BEER FOR GALLERY EVENT",
+          "program": "MH MUS MARKET GALLERY ADMINISTRATION",
+          "merchant_category": "Package Stores, Beer, Wine, Liquor",
+          "currency": "CAD",
+          "cents": 22990
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

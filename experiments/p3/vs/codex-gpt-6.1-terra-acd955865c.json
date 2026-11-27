@@ -1,0 +1,171 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.1-terra",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:06:41.777688+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, merchant, purpose, cents FROM expenses WHERE lower(purpose) LIKE '%zoo%' OR lower(purpose) LIKE '%animal%' LIMIT 25\",\"candidates\":[{\"sql\":\"SELECT id, merchant, purpose, cents FROM expenses WHERE lower(purpose) LIKE '%zoo%' OR lower(purpose) LIKE '%animal%' LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, merchant, purpose, cents FROM expenses WHERE lower(purpose) LIKE '%costume%' OR lower(purpose) LIKE '%clown%' LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, merchant, purpose, cents FROM expenses WHERE lower(purpose) LIKE '%pizza%' OR lower(purpose) LIKE '%donut%' LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, merchant, purpose, cents FROM expenses WHERE lower(purpose) LIKE '%ghost%' OR lower(purpose) LIKE '%magic%' LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT id, merchant, purpose, cents FROM expenses WHERE lower(purpose) LIKE '%mascot%' OR lower(purpose) LIKE '%puppet%' LIMIT 25\",\"probability\":0.2}]}",
+      "meta": {},
+      "sql": "SELECT id, merchant, purpose, cents FROM expenses WHERE lower(purpose) LIKE '%zoo%' OR lower(purpose) LIKE '%animal%' LIMIT 25",
+      "rows": [
+        {
+          "id": 6807,
+          "merchant": "AQUAM",
+          "purpose": "ribbed diving ring, diving animals, floats",
+          "cents": 30772
+        },
+        {
+          "id": 6861,
+          "merchant": "NOFRILLS LUCIANO'S #39",
+          "purpose": "apples, carrots - farm animal feed",
+          "cents": 315
+        },
+        {
+          "id": 6865,
+          "merchant": "NORTH YORK FARMERS/",
+          "purpose": "farm animal feed",
+          "cents": 6260
+        },
+        {
+          "id": 10189,
+          "merchant": "PET VALU #79",
+          "purpose": "animal treatment & supplies",
+          "cents": 46251
+        },
+        {
+          "id": 10190,
+          "merchant": "KING WEST VETERINARY C",
+          "purpose": "animal treatment & supplies",
+          "cents": 30762
+        },
+        {
+          "id": 10191,
+          "merchant": "CANINE WELLNESS CENTRE",
+          "purpose": "animal supplies",
+          "cents": 11868
+        },
+        {
+          "id": 10192,
+          "merchant": "KING WEST VETERINARY C",
+          "purpose": "animal treatment & supplies",
+          "cents": 94427
+        },
+        {
+          "id": 10195,
+          "merchant": "CANINE WELLNESS CENTRE",
+          "purpose": "animal supplies",
+          "cents": 3786
+        },
+        {
+          "id": 10196,
+          "merchant": "KING WEST VETERINARY C",
+          "purpose": "animal supplies",
+          "cents": 4747
+        },
+        {
+          "id": 10197,
+          "merchant": "KING WEST VETERINARY C",
+          "purpose": "animal supplies",
+          "cents": 11067
+        },
+        {
+          "id": 10198,
+          "merchant": "PET VALU #2142",
+          "purpose": "animal treatment & supplies",
+          "cents": 2925
+        },
+        {
+          "id": 10199,
+          "merchant": "PET VALU",
+          "purpose": "animal treatment & supplies",
+          "cents": 3614
+        },
+        {
+          "id": 12034,
+          "merchant": "PJ'S PET CENTRES #19",
+          "purpose": "pet care supplies for high park zoo",
+          "cents": 15354
+        },
+        {
+          "id": 12084,
+          "merchant": "HH GOODE AND SON 1987",
+          "purpose": "mineral oil for animals",
+          "cents": 1695
+        },
+        {
+          "id": 13868,
+          "merchant": "NORTH YORK FARMERS/",
+          "purpose": "misc. animal care supplies",
+          "cents": 42111
+        },
+        {
+          "id": 13869,
+          "merchant": "LOBLAWS #79",
+          "purpose": "lettuce and apples for animals",
+          "cents": 3887
+        },
+        {
+          "id": 13870,
+          "merchant": "NORTH YORK FARMERS/",
+          "purpose": "misc. animal care supplies, food",
+          "cents": 42011
+        },
+        {
+          "id": 15893,
+          "merchant": "LOBLAWS #79",
+          "purpose": "apples for animals",
+          "cents": 3712
+        },
+        {
+          "id": 16742,
+          "merchant": "CANINE WELLNESS CENTRE",
+          "purpose": "animal treatment",
+          "cents": 53675
+        },
+        {
+          "id": 16743,
+          "merchant": "KING WEST VETERINARY C",
+          "purpose": "animal treatment & supplies",
+          "cents": 21131
+        },
+        {
+          "id": 16744,
+          "merchant": "PET VALU #2197",
+          "purpose": "animal supplies",
+          "cents": 6153
+        },
+        {
+          "id": 16745,
+          "merchant": "KING WEST VETERINARY C",
+          "purpose": "animal treatment & supplies",
+          "cents": 3636
+        },
+        {
+          "id": 16747,
+          "merchant": "PET VALU #79",
+          "purpose": "animal supplies",
+          "cents": 44528
+        },
+        {
+          "id": 16748,
+          "merchant": "KING WEST VETERINARY C",
+          "purpose": "animal treatment & supplies",
+          "cents": 24379
+        },
+        {
+          "id": 16749,
+          "merchant": "CAN CO-OP WOOL GROWERS",
+          "purpose": "animal treatment & supplies",
+          "cents": 12605
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

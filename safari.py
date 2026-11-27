@@ -145,6 +145,23 @@ def fingerprint(db_path):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
+def parse_action(answer):
+    """The JSON object a response carries, and whether text around it had to be skipped to find it."""
+    text = re.sub(r"^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$", "", answer.strip())
+    try:
+        return json.loads(text), False
+    except json.JSONDecodeError as strict:
+        # Haiku and Sonnet sometimes wrap the object in a sentence or a stray tool tag.
+        for start in (m.start() for m in re.finditer(r"\{", text)):
+            try:
+                action, _ = json.JSONDecoder().raw_decode(text[start:])
+            except json.JSONDecodeError:
+                continue
+            if isinstance(action, dict) and ("sql" in action or "id" in action):
+                return action, True
+        raise strict
+
+
 def parse_model(name):
     """provider:model or provider:model@effort. Effort defaults to medium."""
     provider, sep, rest = name.partition(":")
@@ -179,7 +196,9 @@ def hunt(name, db_path, out, digest, opener_only=False, **condition):
                 answer, meta = ask(provider, model, effort, prompt, Path(temp))
                 step = {"response": answer, "meta": meta}
                 turns.append(step)
-                action = json.loads(re.sub(r"^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$", "", answer.strip()))
+                action, salvaged = parse_action(answer)
+                if salvaged:
+                    step["salvaged"] = True
                 if "sql" not in action:
                     row = db.execute("SELECT cents,purpose FROM expenses WHERE id=?", (action["id"],)).fetchone()
                     verified = (action["id"] in seen and row is not None

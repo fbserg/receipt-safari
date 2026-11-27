@@ -1,0 +1,807 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "arm": "follow"
+  },
+  "snapshot_sha256": "fda686bcf8969f10a1b6c0e690156b482ce8f4345ede2a5caef3eb9e191a4de5",
+  "started_utc": "2026-11-27T23:34:25.802387+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose IS NOT NULL AND length(purpose) > 20 ORDER BY random() LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 336,
+          "output_tokens": 88
+        },
+        "cost_usd": 0.009015599999999999
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE purpose IS NOT NULL AND length(purpose) > 20 ORDER BY random() LIMIT 25",
+      "rows": [
+        {
+          "id": 374698,
+          "transaction_date": "2019-01-04 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO LAKESHORE",
+          "purpose": "12-VEHICLE REPLACEMENT PLATE",
+          "merchant_category": "Government Services - Not Elsewhere Clas",
+          "cents": 17300
+        },
+        {
+          "id": 716786,
+          "transaction_date": "2024-10-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BEST BUY CANADA #943",
+          "purpose": "2 TV MOUNTS FOR REC TV INSTALLATIONS",
+          "merchant_category": "Electronic Sales",
+          "cents": 20338
+        },
+        {
+          "id": 710134,
+          "transaction_date": "2024-09-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7080",
+          "purpose": "**MORE**  JOIST HANGER",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 98798
+        },
+        {
+          "id": 703376,
+          "transaction_date": "2024-08-12 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "THE HOME DEPOT #7107",
+          "purpose": "MAINTENANCE SUPPLIES FOR FAMILY RES",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 3862
+        },
+        {
+          "id": 169489,
+          "transaction_date": "2015-02-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD FOR GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 13559
+        },
+        {
+          "id": 173635,
+          "transaction_date": "2015-04-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS PATS 1330",
+          "purpose": "COOKING CLASS-APPLE JUICE, WIENERS,",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 1521
+        },
+        {
+          "id": 110708,
+          "transaction_date": "2013-10-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "A BUCK OR TWO #136",
+          "purpose": "FALL HALLOWEEN SPECIAL EVENT SUPPLIES",
+          "merchant_category": "Discount Stores",
+          "cents": 2091
+        },
+        {
+          "id": 765842,
+          "transaction_date": "2025-06-16 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "TIM HORTONS #4651",
+          "purpose": "COFFEE MUFFINS AND DONUTS FOR PARKS H&S DAY 2025",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "cents": 30103
+        },
+        {
+          "id": 457052,
+          "transaction_date": "2020-06-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ACKLANDS GRAINGER INC",
+          "purpose": "BUG BLAST WASPHORNET KILLE",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "cents": 14994
+        },
+        {
+          "id": 170663,
+          "transaction_date": "2015-03-04 00:00:00",
+          "division": "LONG TERM CARE HOMES & SERVICES",
+          "merchant": "ASSA ABLOY ENTRANCE SY",
+          "purpose": "EMERGENCY SERVICE REPAIR",
+          "merchant_category": "Electrical Parts and Equipment",
+          "cents": 82377
+        },
+        {
+          "id": 375717,
+          "transaction_date": "2019-01-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TIXCRASHCOURSERESEAR",
+          "purpose": "TICKETS FOR JLABS EVENT",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 2000
+        },
+        {
+          "id": 348371,
+          "transaction_date": "2018-07-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PARTY CITY #2801",
+          "purpose": "GAMES, CANDY, BALLS, BINGO SET",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "cents": 16297
+        },
+        {
+          "id": 548561,
+          "transaction_date": "2022-06-13 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "DOLLARAMA # 420",
+          "purpose": "TORONTO CHALLENGE SUPPLIES",
+          "merchant_category": "Discount Stores",
+          "cents": 791
+        },
+        {
+          "id": 283036,
+          "transaction_date": "2017-06-27 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "DESIGNER FABRIC OUTLET",
+          "purpose": "SILK FOR EXHIBIT DISPLAY",
+          "merchant_category": "Fabric, Needlework, Piece Goods, and Sew",
+          "cents": 2373
+        },
+        {
+          "id": 162026,
+          "transaction_date": "2014-12-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "COSTCO WHOLESALE #547",
+          "purpose": "REC SUPPLIES - DRIFTWOOD YOUTH LOUNGE",
+          "merchant_category": "Wholesale Clubs",
+          "cents": 156386
+        },
+        {
+          "id": 689919,
+          "transaction_date": "2024-06-14 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "AMZN MKTP CA OJ4KA9G83",
+          "purpose": "RECREATION SUPPLIES (DONATIONS)",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 5286
+        },
+        {
+          "id": 831096,
+          "transaction_date": "2026-03-25 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "GLOBAL GPR SERVICES IN",
+          "purpose": "W/O# 1037811 DRAIN REPAIR",
+          "merchant_category": "Architectural, Engineering, and Surveyin",
+          "cents": 64975
+        },
+        {
+          "id": 811924,
+          "transaction_date": "2025-12-23 00:00:00",
+          "division": "SENIORS SERVICES & LONG-TERM CARE",
+          "merchant": "SPARKLE SOLUTIONS",
+          "purpose": "MONTHLY WASHER AND DRYER - OCT 2025 #249906, NOV 2025 #251355",
+          "merchant_category": "Laundry Services - Family and Commercial",
+          "cents": 11904
+        },
+        {
+          "id": 237220,
+          "transaction_date": "2016-07-04 00:00:00",
+          "division": "ENGINEERING & CONSTRUCTION SERVICES",
+          "merchant": "TERANET EXPRESS",
+          "purpose": "LRO PROPERTY SEARCH AUTH NO.609194",
+          "merchant_category": "Fines",
+          "cents": 17715
+        },
+        {
+          "id": 275987,
+          "transaction_date": "2017-04-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NOFRILLS MICHAELS 1315",
+          "purpose": "GROCERIES FOR STONE SOUP PROGRAM",
+          "merchant_category": "Grocery Stores, Supermarkets",
+          "cents": 13556
+        },
+        {
+          "id": 773194,
+          "transaction_date": "2025-07-17 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "CANADIAN TIRE #214",
+          "purpose": "WESTON LIONS - SKIMMER AND POOL CLEAR FOR ALGAE PREVENTION",
+          "merchant_category": "Hardware Stores",
+          "cents": 12987
+        },
+        {
+          "id": 26309,
+          "transaction_date": "2011-08-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CURRY'S MISSISSAUGA",
+          "purpose": "clay for summer camp craft projects",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "cents": 3953
+        },
+        {
+          "id": 578663,
+          "transaction_date": "2022-11-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA HI1MR4M91",
+          "purpose": "2X TABLE TENNIS, FIFA GAME NINTENDO GAME",
+          "merchant_category": "Computer Network/Information Services",
+          "cents": 23828
+        },
+        {
+          "id": 307591,
+          "transaction_date": "2017-11-23 00:00:00",
+          "division": "CITY CLERK'S OFFICE",
+          "merchant": "FEDEX 96291365",
+          "purpose": "**MORE**  CUSTOM BROKERAGE FEES",
+          "merchant_category": "Courier Services - Air & Ground, Freight",
+          "cents": 4631
+        },
+        {
+          "id": 394502,
+          "transaction_date": "2019-05-05 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "NYTDIGITALSUBSCRIPTION",
+          "purpose": "NYTDIGITAL SUBSCRIPTION",
+          "merchant_category": "Direct Marketing - Continuity/Subscripti",
+          "cents": 2486
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:golf AND purpose:dog' ORDER BY e.transaction_date LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4369,
+          "output_tokens": 124
+        },
+        "cost_usd": 0.07487999999999999
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:golf AND purpose:dog' ORDER BY e.transaction_date LIMIT 25",
+      "rows": [
+        {
+          "id": 43389,
+          "transaction_date": "2012-02-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD-GOLF COURSE",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 8700
+        },
+        {
+          "id": 45902,
+          "transaction_date": "2012-02-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VALU #36",
+          "purpose": "DOG FOOD SUPPLEMENT - GOLF COURSE",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 1129
+        },
+        {
+          "id": 52478,
+          "transaction_date": "2012-05-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PETSMART #2190",
+          "purpose": "DOG GROOMING: GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 9944
+        },
+        {
+          "id": 55987,
+          "transaction_date": "2012-06-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD - GOLF COURSE",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 13893
+        },
+        {
+          "id": 67862,
+          "transaction_date": "2012-08-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD FOR GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 12315
+        },
+        {
+          "id": 70652,
+          "transaction_date": "2012-10-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VALU #2036",
+          "purpose": "GOLF COURSE DOG SUPPLIES",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 8774
+        },
+        {
+          "id": 74231,
+          "transaction_date": "2012-11-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "GOLF COURSE DOG SUPPLIES",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 10620
+        },
+        {
+          "id": 82978,
+          "transaction_date": "2013-02-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "VETERINARY SERVICES - GOLF COURSE DOG",
+          "merchant_category": "Florists",
+          "cents": 53104
+        },
+        {
+          "id": 82979,
+          "transaction_date": "2013-02-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ISLINGTON ANIMAL CLINI",
+          "purpose": "VETERINARY SERVICES - GOLF COURSE DOG",
+          "merchant_category": "Veterinary Services",
+          "cents": 97091
+        },
+        {
+          "id": 85706,
+          "transaction_date": "2013-03-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD FOR GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 13670
+        },
+        {
+          "id": 99881,
+          "transaction_date": "2013-07-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD - GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 14798
+        },
+        {
+          "id": 111041,
+          "transaction_date": "2013-10-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD - GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 15928
+        },
+        {
+          "id": 129668,
+          "transaction_date": "2014-04-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD FOR GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 20220
+        },
+        {
+          "id": 129669,
+          "transaction_date": "2014-04-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PETSMART INC 1676",
+          "purpose": "DOG GROOMING(GOLF COURSE DOG)",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 10734
+        },
+        {
+          "id": 161996,
+          "transaction_date": "2014-12-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD (GOLF COURSE DOG)",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 18077
+        },
+        {
+          "id": 169489,
+          "transaction_date": "2015-02-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD FOR GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 13559
+        },
+        {
+          "id": 169490,
+          "transaction_date": "2015-03-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PETSMART INC 1676",
+          "purpose": "GROOM/BATH GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 6667
+        },
+        {
+          "id": 201051,
+          "transaction_date": "2015-10-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "PRESCRIPTION MED -GOLF COURSE DOG",
+          "merchant_category": "Veterinary Services",
+          "cents": 27364
+        },
+        {
+          "id": 205477,
+          "transaction_date": "2015-11-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD- GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 18303
+        },
+        {
+          "id": 209185,
+          "transaction_date": "2015-12-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD - GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 18643
+        },
+        {
+          "id": 212796,
+          "transaction_date": "2016-01-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD- GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 16608
+        },
+        {
+          "id": 220708,
+          "transaction_date": "2016-03-09 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD (GOLF COURSE DOG)",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 15818
+        },
+        {
+          "id": 220709,
+          "transaction_date": "2016-03-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PUPPY CUTS AND CARE",
+          "purpose": "GOLF COURSE DOG GROOMING",
+          "merchant_category": "Other Services (Not Elsewhere Classified",
+          "cents": 7345
+        },
+        {
+          "id": 224884,
+          "transaction_date": "2016-04-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD (GOLF COURSE DOG)",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 23501
+        },
+        {
+          "id": 229193,
+          "transaction_date": "2016-05-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "GOLF COURSE DOG MEDICATION",
+          "merchant_category": "Veterinary Services",
+          "cents": 22543
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:golf AND purpose:dog' AND e.transaction_date > '2016-05-07 00:00:00' ORDER BY e.transaction_date LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7876,
+          "output_tokens": 236
+        },
+        "cost_usd": 0.13547199999999998
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'purpose:golf AND purpose:dog' AND e.transaction_date > '2016-05-07 00:00:00' ORDER BY e.transaction_date LIMIT 25",
+      "rows": [
+        {
+          "id": 229200,
+          "transaction_date": "2016-05-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD (GOLF COURSE DOG)",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 13559
+        },
+        {
+          "id": 238324,
+          "transaction_date": "2016-07-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD - GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 18188
+        },
+        {
+          "id": 276402,
+          "transaction_date": "2017-04-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "DOG FOOD - GOLF COURSE DOG",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 7003
+        },
+        {
+          "id": 281173,
+          "transaction_date": "2017-05-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GLOBAL PET FOODS",
+          "purpose": "GOLF COURSE DOG SUPPLIES",
+          "merchant_category": "Pet Shops - Pet Food and Supplies",
+          "cents": 18640
+        },
+        {
+          "id": 281953,
+          "transaction_date": "2017-05-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "PRESCRIPTION FOR GOLF COURSE DOG",
+          "merchant_category": "Veterinary Services",
+          "cents": 26126
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE merchant LIKE 'PET VET LAKESHORE%' OR merchant LIKE 'ISLINGTON ANIMAL CLINI%' OR merchant LIKE 'PUPPY CUTS AND CARE%' ORDER BY transaction_date LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 8835,
+          "output_tokens": 336
+        },
+        "cost_usd": 0.154816
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE merchant LIKE 'PET VET LAKESHORE%' OR merchant LIKE 'ISLINGTON ANIMAL CLINI%' OR merchant LIKE 'PUPPY CUTS AND CARE%' ORDER BY transaction_date LIMIT 25",
+      "rows": [
+        {
+          "id": 1071,
+          "transaction_date": "2011-01-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": null,
+          "merchant_category": "Florists",
+          "cents": 47752
+        },
+        {
+          "id": 11586,
+          "transaction_date": "2011-04-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "physical exam & vaccination",
+          "merchant_category": "Florists",
+          "cents": 64827
+        },
+        {
+          "id": 14002,
+          "transaction_date": "2011-05-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "prescription for dog",
+          "merchant_category": "Florists",
+          "cents": 33599
+        },
+        {
+          "id": 15337,
+          "transaction_date": "2011-05-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "PREVENTATIVE HEALTHCARE MEDS",
+          "merchant_category": "Florists",
+          "cents": 13328
+        },
+        {
+          "id": 14825,
+          "transaction_date": "2011-05-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "vet visit/Revolution 6 pk",
+          "merchant_category": "Florists",
+          "cents": 23492
+        },
+        {
+          "id": 27153,
+          "transaction_date": "2011-08-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "vaccine, exam",
+          "merchant_category": "Florists",
+          "cents": 21505
+        },
+        {
+          "id": 49485,
+          "transaction_date": "2012-04-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "EXAMINATION/DOG VACCINATION",
+          "merchant_category": "Florists",
+          "cents": 60956
+        },
+        {
+          "id": 80137,
+          "transaction_date": "2013-01-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "CONSULTATION/PHYSICAL EXAMINATION",
+          "merchant_category": "Florists",
+          "cents": 31946
+        },
+        {
+          "id": 82978,
+          "transaction_date": "2013-02-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "VETERINARY SERVICES - GOLF COURSE DOG",
+          "merchant_category": "Florists",
+          "cents": 53104
+        },
+        {
+          "id": 84512,
+          "transaction_date": "2013-02-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ISLINGTON ANIMAL CLINI",
+          "purpose": "TREATMENT",
+          "merchant_category": "Veterinary Services",
+          "cents": 80000
+        },
+        {
+          "id": 84513,
+          "transaction_date": "2013-02-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ISLINGTON ANIMAL CLINI",
+          "purpose": "TREATMENT",
+          "merchant_category": "Veterinary Services",
+          "cents": 18823
+        },
+        {
+          "id": 84037,
+          "transaction_date": "2013-02-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "VET SERVICES",
+          "merchant_category": "Florists",
+          "cents": 4379
+        },
+        {
+          "id": 82979,
+          "transaction_date": "2013-02-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ISLINGTON ANIMAL CLINI",
+          "purpose": "VETERINARY SERVICES - GOLF COURSE DOG",
+          "merchant_category": "Veterinary Services",
+          "cents": 97091
+        },
+        {
+          "id": 84039,
+          "transaction_date": "2013-02-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "VET SERVICES",
+          "merchant_category": "Florists",
+          "cents": 9033
+        },
+        {
+          "id": 85705,
+          "transaction_date": "2013-03-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ISLINGTON ANIMAL CLINI",
+          "purpose": "OPHTHALMIC PROGRESS EXAM",
+          "merchant_category": "Veterinary Services",
+          "cents": 10893
+        },
+        {
+          "id": 120281,
+          "transaction_date": "2014-01-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "ANNUAL EXAMINATION/VACCINATION",
+          "merchant_category": "Florists",
+          "cents": 41351
+        },
+        {
+          "id": 146161,
+          "transaction_date": "2014-08-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "VET VISIT",
+          "merchant_category": "Florists",
+          "cents": 72485
+        },
+        {
+          "id": 150939,
+          "transaction_date": "2014-09-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "DOG MEDICINE",
+          "merchant_category": "Florists",
+          "cents": 13035
+        },
+        {
+          "id": 165516,
+          "transaction_date": "2015-01-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE",
+          "purpose": "ANNUAL EXAM/VACCINATION",
+          "merchant_category": "Veterinary Services",
+          "cents": 50659
+        },
+        {
+          "id": 165053,
+          "transaction_date": "2015-01-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ISLINGTON ANIMAL CLINI",
+          "purpose": "CONSULTATION",
+          "merchant_category": "Veterinary Services",
+          "cents": 100000
+        },
+        {
+          "id": 170410,
+          "transaction_date": "2015-03-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE",
+          "purpose": "VACCINE 50 MG",
+          "merchant_category": "Veterinary Services",
+          "cents": 7142
+        },
+        {
+          "id": 182019,
+          "transaction_date": "2015-06-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE",
+          "purpose": "ANNUAL VACCINATION",
+          "merchant_category": "Veterinary Services",
+          "cents": 40358
+        },
+        {
+          "id": 200548,
+          "transaction_date": "2015-10-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ISLINGTON ANIMAL CLINI",
+          "purpose": "SURGICAL RE CHECK",
+          "merchant_category": "Veterinary Services",
+          "cents": 15620
+        },
+        {
+          "id": 201051,
+          "transaction_date": "2015-10-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "PRESCRIPTION MED -GOLF COURSE DOG",
+          "merchant_category": "Veterinary Services",
+          "cents": 27364
+        },
+        {
+          "id": 206408,
+          "transaction_date": "2015-11-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PET VET LAKESHORE HOSP",
+          "purpose": "PRESCRIPTION",
+          "merchant_category": "Veterinary Services",
+          "cents": 8814
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":82978,\"cents\":53104,\"purpose\":\"VETERINARY SERVICES - GOLF COURSE DOG\",\"caption\":\"Toronto has a Golf Course Dog, a municipal employee paid in kibble, grooming and prescriptions for years. Best of all, the card network filed this $531.04 vet visit under 'Florists', so on paper the city bought its goose-chasing colleague a very lavish bouquet.\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 12021,
+          "output_tokens": 146
+        },
+        "cost_usd": 0.198192
+      }
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 82978,
+    "cents": 53104,
+    "purpose": "VETERINARY SERVICES - GOLF COURSE DOG",
+    "caption": "Toronto has a Golf Course Dog, a municipal employee paid in kibble, grooming and prescriptions for years. Best of all, the card network filed this $531.04 vet visit under 'Florists', so on paper the city bought its goose-chasing colleague a very lavish bouquet."
+  }
+}

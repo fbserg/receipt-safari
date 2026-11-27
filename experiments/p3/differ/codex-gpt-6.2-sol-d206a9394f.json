@@ -1,0 +1,171 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "arm": "differ"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:03:07.417189+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id,e.cents,e.purpose,e.merchant FROM words JOIN expenses e ON e.id=words.rowid WHERE words MATCH 'purpose:(\\\"rubber chicken\\\" OR \\\"disco ball\\\" OR \\\"whoopee cushion\\\" OR \\\"zombie\\\" OR \\\"unicorn\\\" OR \\\"googly eyes\\\" OR \\\"fake blood\\\" OR \\\"dinosaur\\\" OR \\\"bubble machine\\\" OR \\\"pirate\\\" OR \\\"wig\\\" OR \\\"karaoke\\\" OR \\\"confetti\\\" OR \\\"moustache\\\" OR \\\"mustache\\\" OR \\\"mascot\\\")' ORDER BY length(e.purpose),e.id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id,e.cents,e.purpose,e.merchant FROM words JOIN expenses e ON e.id=words.rowid WHERE words MATCH 'purpose:(\"rubber chicken\" OR \"disco ball\" OR \"whoopee cushion\" OR \"zombie\" OR \"unicorn\" OR \"googly eyes\" OR \"fake blood\" OR \"dinosaur\" OR \"bubble machine\" OR \"pirate\" OR \"wig\" OR \"karaoke\" OR \"confetti\" OR \"moustache\" OR \"mustache\" OR \"mascot\")' ORDER BY length(e.purpose),e.id LIMIT 25",
+      "rows": [
+        {
+          "id": 250409,
+          "cents": 7440,
+          "purpose": "ZOMBIE",
+          "merchant": "THE HOME DEPOT #7114"
+        },
+        {
+          "id": 250417,
+          "cents": -7440,
+          "purpose": "ZOMBIE",
+          "merchant": "THE HOME DEPOT #7129"
+        },
+        {
+          "id": 253876,
+          "cents": -2478,
+          "purpose": "ZOMBIE",
+          "merchant": "THE HOME DEPOT #7011"
+        },
+        {
+          "id": 682240,
+          "cents": 1129,
+          "purpose": "MUSTACHE",
+          "merchant": "AMZN MKTP CA WZ0KU3EX3"
+        },
+        {
+          "id": 695687,
+          "cents": 1468,
+          "purpose": "PINK WIG",
+          "merchant": "AMZN MKTP CA RY6DT3R42"
+        },
+        {
+          "id": 695689,
+          "cents": 2259,
+          "purpose": "WHITE WIG",
+          "merchant": "AMZN MKTP CA RY5O66IX1"
+        },
+        {
+          "id": 644658,
+          "cents": 16442,
+          "purpose": "FAKE BLOOD",
+          "merchant": "DOLLARAMA # 896"
+        },
+        {
+          "id": 200017,
+          "cents": 8075,
+          "purpose": "KARAOKE CDS",
+          "merchant": "WAL-MART #3159"
+        },
+        {
+          "id": 305720,
+          "cents": 4740,
+          "purpose": "GOOGLY EYES",
+          "merchant": "MICHAELS #3990"
+        },
+        {
+          "id": 316013,
+          "cents": 565,
+          "purpose": "GOOGLY EYES",
+          "merchant": "YOUR DOLLAR STORE WITH"
+        },
+        {
+          "id": 384956,
+          "cents": 3999,
+          "purpose": "KARAOKE MIC",
+          "merchant": "AMZN MKTP CA*MI99E4QE2"
+        },
+        {
+          "id": 385838,
+          "cents": 424,
+          "purpose": "GOOGLY EYES",
+          "merchant": "DOLLAR TREE CANADA STO"
+        },
+        {
+          "id": 503464,
+          "cents": 1694,
+          "purpose": "GOOGLY EYES",
+          "merchant": "AMZN MKTP CA 2E7VS7YQ0"
+        },
+        {
+          "id": 596602,
+          "cents": 2563,
+          "purpose": "COSTUME WIG",
+          "merchant": "AMAZON.CA H51N84HU1"
+        },
+        {
+          "id": 613040,
+          "cents": 3840,
+          "purpose": "ZOMBIE BALL",
+          "merchant": "AMZN MKTP CA QK2MO0Q23"
+        },
+        {
+          "id": 629975,
+          "cents": 1017,
+          "purpose": "GOOGLY EYES",
+          "merchant": "DOLLARAMA # 386"
+        },
+        {
+          "id": 692085,
+          "cents": 13253,
+          "purpose": "PIRATE HATS",
+          "merchant": "AMZN MKTP CA CR8R648E3"
+        },
+        {
+          "id": 797311,
+          "cents": 1237,
+          "purpose": "GOOGLY EYES",
+          "merchant": "AMZN MKTP CA NU4E73891"
+        },
+        {
+          "id": 152227,
+          "cents": 119328,
+          "purpose": "KARAOKE UNIT",
+          "merchant": "HOME KARAOKE"
+        },
+        {
+          "id": 820878,
+          "cents": 6056,
+          "purpose": "pirate flags",
+          "merchant": "AMAZON  6F27N6FR3"
+        },
+        {
+          "id": 472087,
+          "cents": 2910,
+          "purpose": "KARAOKE GAMES",
+          "merchant": "AMAZON.CA 2T61961W2"
+        },
+        {
+          "id": 473918,
+          "cents": 2589,
+          "purpose": "MS. CLAUS WIG",
+          "merchant": "AMZN MKTP CA 288GR0CY0"
+        },
+        {
+          "id": 495398,
+          "cents": 1480,
+          "purpose": "DINOSAUR TOYS",
+          "merchant": "AMZN MKTP CA 2L52Y7GI2"
+        },
+        {
+          "id": 541022,
+          "cents": 4359,
+          "purpose": "DINOSAUR TOYS",
+          "merchant": "DOLLAR TREE #40172"
+        },
+        {
+          "id": 617314,
+          "cents": 2259,
+          "purpose": "PIRATE BANNER",
+          "merchant": "AMZN MKTP CA 022PU9DD3"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

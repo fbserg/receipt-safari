@@ -1,0 +1,228 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "arm": "vs"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:05:12.995575+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+  "turns": [
+    {
+      "response": "{\"candidates\":[{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'clown OR costume OR balloon OR magician OR mascot' LIMIT 25\",\"probability\":0.3},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'pizza OR donuts OR cake OR candy' ORDER BY e.cents DESC LIMIT 25\",\"probability\":0.15},{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, cents FROM expenses WHERE cents > 0 AND cents < 500 AND length(purpose) > 60 ORDER BY length(purpose) DESC LIMIT 25\",\"probability\":0.2},{\"sql\":\"SELECT merchant_category, COUNT(*) AS n, MIN(id) AS sample_id, MIN(purpose) AS sample_purpose FROM expenses GROUP BY merchant_category ORDER BY n ASC LIMIT 25\",\"probability\":0.15},{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'goat OR raccoon OR squirrel OR pigeon OR goose' LIMIT 25\",\"probability\":0.2}],\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, cents FROM expenses WHERE cents > 0 AND cents < 500 AND length(purpose) > 60 ORDER BY length(purpose) DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 336,
+          "output_tokens": 912
+        },
+        "cost_usd": 0.0419856
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, cents FROM expenses WHERE cents > 0 AND cents < 500 AND length(purpose) > 60 ORDER BY length(purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 548855,
+          "transaction_date": "2022-06-19 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "APPLE.COM/BILL",
+          "purpose": "ADDITIONAL SHIPPING FEE CHARGES REFER TO AMAZON ORDER 701-06536643-3793053 $135.52 MALLOFUSA 10 PCS COTTON SPORTS BASKET",
+          "cents": 315
+        },
+        {
+          "id": 548856,
+          "transaction_date": "2022-06-19 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "APPLE.COM/BILL",
+          "purpose": "ADDITIONAL SHIPPING FEE CHARGES REFER TO AMAZON ORDER 701-06536643-3793053 $135.52 MALLOFUSA 10 PCS COTTON SPORTS BASKET",
+          "cents": 315
+        },
+        {
+          "id": 845315,
+          "transaction_date": "2026-05-22 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "DOLLARAMA # 896",
+          "purpose": "MATERIALS PURCHASED FOR STAFF-DIRECTOR DROP-IN ENGAGMENT SESSIONS. PURCHASED ON BEHALF OF MANAGER AT SCARBOROUGH VILLAGE",
+          "cents": 367
+        },
+        {
+          "id": 808556,
+          "transaction_date": "2025-12-08 00:00:00",
+          "division": "SOLID WASTE MGT SERVICES",
+          "merchant": "COUNTY OF ELGIN",
+          "purpose": "PAID FOR AN ELECTRONIC COPY OF A COURT DOCUMENT RELEVANT TO GLL FROM THE COUNTY OF ELGIN PROVINCIAL OFFENCES OFFICE.",
+          "cents": 350
+        },
+        {
+          "id": 610074,
+          "transaction_date": "2023-05-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "UBER  TRIP",
+          "purpose": "UBER TRANSPORTATION - CITY HALL TO PARKDALE LIBRARY WITH MATERIAL FOR DOORS OPEN TORONTO VOLUNTEER TRAINING - TIPS",
+          "cents": 400
+        },
+        {
+          "id": 647201,
+          "transaction_date": "2023-11-28 00:00:00",
+          "division": "SOLID WASTE MANAGEMENT",
+          "merchant": "AMAZON.CA PRIME MEMBER",
+          "purpose": "PRIME MEMBERSHIP CHARGE FOR NEXT DAY DELIVERY OF TONTON HOME SECURITY CAMERA WIRELESS SYSTEM TO INGRAM HHW DEPOT.",
+          "cents": 112
+        },
+        {
+          "id": 432389,
+          "transaction_date": "2019-12-25 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "WAL MART CANADA INC",
+          "purpose": "PURCHASE OF A COURANT CEB01100K ELECTRIC SINGLE BURNER FOR SEATON HOUSE HOSTEL PROGRAM FOR THEIR COOKING LESSONS",
+          "cents": 1
+        },
+        {
+          "id": 568028,
+          "transaction_date": "2022-09-22 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "FRESHCO #3850",
+          "purpose": "TWO CASES OF WATER. TPS WEEK EVENT AT 433 EASTERN AVE, 12:00-2:30 PM, 35 PEOPLE. TEAMS INVOLVED: PSC, LC, LNC",
+          "cents": 349
+        },
+        {
+          "id": 684317,
+          "transaction_date": "2024-05-14 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "METRO  720",
+          "purpose": "STRAWBERRIES, CEREMONIAL ITEM FOR INDIGENOUS CLIMATE ACTION GRANTS REPORTING CIRCLE FOR INDIGENOUS COMMUNITY",
+          "cents": 398
+        },
+        {
+          "id": 600878,
+          "transaction_date": "2023-03-30 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "UBER CANADA/UBERTRIP",
+          "purpose": "TIP FOR UBER FROM HOME TO UNION STATION - ONT. BUSINESS INMPROVEMENT AREA ASSOC.(LONDON, ON) - MAR 30-31-23",
+          "cents": 100
+        },
+        {
+          "id": 792764,
+          "transaction_date": "2025-09-08 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "DOLLARAMA # 836",
+          "purpose": "SUPPLIES FOR ATTENDEES AT CLIENT ADVISORY GROUP SERVICE PLANNING/LIFE STABILIZATION EVENT (JUNE 25, 2024)",
+          "cents": 311
+        },
+        {
+          "id": 528658,
+          "transaction_date": "2022-02-23 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "AMZN MKTP CA 1B09R82I2",
+          "purpose": "ASURION 2 YEAR HOME IMPROVEMENT EXTENDED PROTECTION PLAN FOR AN ITEM PURCHASED FOR THE NEW SH OPS PROGRAM",
+          "cents": 395
+        },
+        {
+          "id": 649976,
+          "transaction_date": "2023-11-22 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "FOOD BASICS  606",
+          "purpose": "INVESTIGATION SERVICES EAST TOWN HALL MEETING WITH DIRECTOR - SELECTION NATURAL SPRING WATER 24X500 ML",
+          "cents": 249
+        },
+        {
+          "id": 827179,
+          "transaction_date": "2026-03-20 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "LOCK-UP SERVICES",
+          "purpose": "GALLERY CABINET LOCK FOR ETOBICOKE CIVIC CENTRE ART GALLERY (2ND TRANSACTION STORE UNDER CHARGED CARD)",
+          "cents": 285
+        },
+        {
+          "id": 494076,
+          "transaction_date": "2021-05-03 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "WAL MART CANADA INC",
+          "purpose": "IT SEEMS TO BE THAT IS AN ERROR PLOTTER IN SAP, THIS PURCHASE IS SHOWN NOW FOR MAY'S PCARD STATEMENT",
+          "cents": 1
+        },
+        {
+          "id": 852112,
+          "transaction_date": "2026-06-09 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "SAM & NANCY'S NF TO #3",
+          "purpose": "10151-168 - REFRESHMENTS FOR A JUNE 9, 2026 PUBLIC ENGAGEMENT MEETING AROUND 2 BUTTONWOOD SHELTER:",
+          "cents": 225
+        },
+        {
+          "id": 423219,
+          "transaction_date": "2019-10-01 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "DOLLARAMA # 896",
+          "purpose": "FRUIT PUNCH - INVESTING IN FAMILIES PUBLIC HEALTH RESILIENCY WORKSHOP   OCT 2/19   3 PARTICIPANTS",
+          "cents": 375
+        },
+        {
+          "id": 610069,
+          "transaction_date": "2023-05-07 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "UBER  TRIP",
+          "purpose": "UBER TRANSPORTATION - CITY HALL TO HARBOURFRONT TO TRANSPORT MATERIALS FOR VOLUNTEERS FAIR - TIP",
+          "cents": 250
+        },
+        {
+          "id": 421427,
+          "transaction_date": "2019-10-30 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CANADA WIDE PARKING",
+          "purpose": "PARKING REQUIRED FOR BUSINESS INTERATION WITH HELKIE FINANCIAL 1T 2001 TO 2005 SHEPPARD AVE EAST",
+          "cents": 350
+        },
+        {
+          "id": 359301,
+          "transaction_date": "2018-09-17 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "PP*8819CODE",
+          "purpose": "TRANSACTION TO CONFIRM CREDIT CARD IS VALID, CHARGE TO BE REVERSED ON NEXT MONTH'S E-STATEMENT",
+          "cents": 245
+        },
+        {
+          "id": 501077,
+          "transaction_date": "2021-06-30 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "WAL MART CANADA INC",
+          "purpose": "THERMOMETERS & BATTERIES - COVID 19 SCREENING AT FAMILY RES. SITES DELIVERY 2 - THERMOMETERS",
+          "cents": 1
+        },
+        {
+          "id": 363465,
+          "transaction_date": "2018-10-10 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "ASHLEY S NO FRILLS #36",
+          "purpose": "GREEN SEEDLESS GRAPES-INVESTING IN NEIGHBOURHOODS CUSTOMER SERVICE EXCELLENCE EVENT 11/10/18",
+          "cents": 168
+        },
+        {
+          "id": 421426,
+          "transaction_date": "2019-10-09 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CANADA WIDE PARKING",
+          "purpose": "PARKING REQUIRED FOR BUSINESS INTERATCION WITH TAYLORCOLTD AT 2001 TO 2005 SHEPPARD AVE EAST",
+          "cents": 175
+        },
+        {
+          "id": 742769,
+          "transaction_date": "2025-02-24 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "DOLLARAMA #0986",
+          "purpose": "FRC KITCHEN SUPPLIES (FRC=FAMILY RESOURCE CENTER) CLEANING CLOTH AND DISH WASHING DETERGENT",
+          "cents": 424
+        },
+        {
+          "id": 841134,
+          "transaction_date": "2026-05-05 00:00:00",
+          "division": "TORONTO FIRE SERVICES",
+          "merchant": "FAIRFIELD INN AND SUIT",
+          "purpose": "BUSINESS TRAV - ACCOMMODATIONS FOR CBRN EXERCISE IN NORTH BAY - MULT STAFF - REMAINING BAL",
+          "cents": 14
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}
