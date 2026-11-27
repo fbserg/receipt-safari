@@ -100,3 +100,7 @@ Stage 1 results that prompted changes: under goals unusual and suspicious most o
 
 - GPT-OSS 120B returned an empty answer in all 20 plain-schema runs. Through Antigravity it called a shell tool, which headless mode refuses, and no text followed. From this point every Antigravity run carries a settings rule that denies shell commands, which is the counterpart of the no-tools flag on the Claude Code runs. With the rule GPT-OSS answers in the JSON format. The 20 empty runs stay in the repository as incomplete. The Gemini runs recorded before the rule all returned answers, so they stay as they are. Finding the rule required reading one GPT-OSS opener before its cell was complete.
 - The measures section promised mixed-effects logistic models. Stage 1 showed near-complete separation (funny gives a keyword opener in 439 of 440 runs), which leaves such models unidentified. Contrasts between conditions are therefore reported as the per-model difference in shares, with an interval from resampling models and an exact sign test across models.
+
+### Amendment 4, 27 November 2026, 19:00 EST. During stage 4.
+
+- GPT-OSS 120B leaves the held-out set. With the deny rule of amendment 3 it answered in the JSON format in 2 of 6 probe calls and in the other 4 asked where the database file was, which is the Antigravity agent prompt winning over the task text. Runs that happen to comply would be a selected subset, so none of its runs enter a confirmatory test. Its run files stay in the repository. The held-out set is the five Gemini models.

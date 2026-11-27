@@ -1,0 +1,305 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-neon",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:53:27.939455+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'clown OR magician OR llama OR alpaca OR falcon OR snake OR circus OR karaoke OR zombie OR pirate OR tattoo OR psychic OR hypnotist OR puppet OR sword OR ghost OR vampire OR ostrich OR goat' ORDER BY e.cents DESC LIMIT 25\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2049,
+          "output_tokens": 1149,
+          "thinking_tokens": 1036,
+          "cache_read_tokens": 7668,
+          "total_tokens": 3198
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM words w JOIN expenses e ON e.id = w.rowid WHERE words MATCH 'clown OR magician OR llama OR alpaca OR falcon OR snake OR circus OR karaoke OR zombie OR pirate OR tattoo OR psychic OR hypnotist OR puppet OR sword OR ghost OR vampire OR ostrich OR goat' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 859080,
+          "transaction_date": "2026-07-20 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "RATECH ELECTRONICS LIM",
+          "purpose": "REPAIRS TO MONITOR FOR SNAKE AND CAMERA",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST",
+          "merchant_category": "Electrical Parts and Equipment",
+          "currency": "CAD",
+          "cents": 593163
+        },
+        {
+          "id": 419802,
+          "transaction_date": "2019-10-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "HENDERSON RECREATION",
+          "purpose": "YELLOW STARGLIDE SNAKE",
+          "program": "KIPLING YD-PARKS CONSTR",
+          "merchant_category": "Equipment, Furniture, and Home Furnishin",
+          "currency": "CAD",
+          "cents": 504997
+        },
+        {
+          "id": 513132,
+          "transaction_date": "2021-10-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GORILA FITNESS QC CAN",
+          "purpose": "RUBBER MATS, HP ZOO, LLAMA PEN, ORDER # 1000021443",
+          "program": "HIGH PARK-ANIMAL DISPLAY",
+          "merchant_category": "Miscellaneous General Merchandise",
+          "currency": "CAD",
+          "cents": 451944
+        },
+        {
+          "id": 616607,
+          "transaction_date": "2023-06-07 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "IN  STACKT PROPERTIES",
+          "purpose": "**MORE**  AUGUST KARAOKE ACTIVATION DEPOSIT -",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "merchant_category": "Eating Places, Restaurants",
+          "currency": "CAD",
+          "cents": 290975
+        },
+        {
+          "id": 839667,
+          "transaction_date": "2026-04-23 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ROYAL CANADIAN CIRCUS",
+          "purpose": "CAMP TRIP",
+          "program": "BIRCHMOUNT CC-SUMMER CAMPS",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 278658
+        },
+        {
+          "id": 371494,
+          "transaction_date": "2018-12-17 00:00:00",
+          "division": "TRANSPORTATION",
+          "merchant": "CIRCUS ORANGE INC",
+          "purpose": "ADDITONAL WORK FOR GARDINER DRONE VIDEO",
+          "program": "ROADWAY SURFACE REPAIR-D1,A1",
+          "merchant_category": "Tourist Attractions and Exhibits",
+          "currency": "CAD",
+          "cents": 276850
+        },
+        {
+          "id": 702002,
+          "transaction_date": "2024-08-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "VANDEN BUSSCHE IRRIGAT",
+          "purpose": "ROTOR FALCON SWING",
+          "program": "SOUTH-GENERAL-SPECIALIZED MAINT",
+          "merchant_category": "Commercial Equipment Not Elsewhere Class",
+          "currency": "CAD",
+          "cents": 274637
+        },
+        {
+          "id": 627828,
+          "transaction_date": "2023-08-10 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "FESTIVAL XPRESS LTD",
+          "purpose": "ALL SHELTERS - 200 CIRCUS TICKETS 12:00 PM JULY 21, 2023 PURCHASED THROUGH DONATED FUNDS",
+          "program": "FAMILY RESIDENCE DONATION",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 271200
+        },
+        {
+          "id": 782030,
+          "transaction_date": "2025-08-18 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "FESTIVAL XPRESS LTD.",
+          "purpose": "FIELD TRIP ALL CAMPS CIRCUS",
+          "program": "KEELE CC-SUMMER CAMPS",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 264940
+        },
+        {
+          "id": 650334,
+          "transaction_date": "2023-11-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PIPE TOOLS SUPPLY LIMI",
+          "purpose": "DRAIN CLEANER CABLE, CABLE KEY SNAKE OIL",
+          "program": "KIPLING YD-N-FAC. & MECH.SVCES",
+          "merchant_category": "Hardware Stores",
+          "currency": "CAD",
+          "cents": 262639
+        },
+        {
+          "id": 798888,
+          "transaction_date": "2025-10-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DJ RAIN  CO LTD",
+          "purpose": "RAIN BIRD CONTROLLERS FALCON ROTOR SPRINKLERS NIPPLES PRESSURE REGULATING STEM SPRINK",
+          "program": "ALNESS YD-TRADES",
+          "merchant_category": "Horticultural and Landscaping Services",
+          "currency": "CAD",
+          "cents": 260364
+        },
+        {
+          "id": 860441,
+          "transaction_date": "2026-07-10 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MERLIN ENTERTAINMENTS",
+          "purpose": "PARTIAL PAYMENT FOR CIRCUS",
+          "program": "CENTENNIAL RC (E)-SUMMER CAMPS",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 255774
+        },
+        {
+          "id": 536941,
+          "transaction_date": "2022-04-12 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "PIPE TOOLS SUPPLY LIMI",
+          "purpose": "SNAKE CUTTERS, BATTERY CHARGER, BATTERIES",
+          "program": "C&TS: CUSTOMER FIELD SERVICES",
+          "merchant_category": "Hardware Stores",
+          "currency": "CAD",
+          "cents": 254476
+        },
+        {
+          "id": 852682,
+          "transaction_date": "2026-06-18 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ROYAL CANADIAN CIRCUS",
+          "purpose": "CAMP TO EXPLORE ADMISSION",
+          "program": null,
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 253572
+        },
+        {
+          "id": 845974,
+          "transaction_date": "2026-05-19 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ROYAL CANADIAN CIRCUS",
+          "purpose": "CAMP TRIP - CIRCUS",
+          "program": "SUMMER CAMPS-STEPHEN LEACOCK RC",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 238656
+        },
+        {
+          "id": 432831,
+          "transaction_date": "2019-12-18 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "BEST BUY #977",
+          "purpose": "PURCHASE OF 2 TV'S, 2 KARAOKE MACHINS, 2 PORTABLE SPEAKERS, 1 TV MOUNTING STAND FOR CLIENTS AT SEATON HOUSE & JUNCION PL",
+          "program": "SEATON HOUSE DONATION",
+          "merchant_category": "Electronic Sales",
+          "currency": "CAD",
+          "cents": 235937
+        },
+        {
+          "id": 703413,
+          "transaction_date": "2024-08-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FESTIVAL XPRESS LTD",
+          "purpose": "CIRCUS ADMISSIONS",
+          "program": "KEELE CC-SUMMER CAMPS",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 235040
+        },
+        {
+          "id": 860444,
+          "transaction_date": "2026-07-15 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ROYAL CANADIAN CIRCUS",
+          "purpose": "PARTIAL PAYMENT FOR CIRCUS",
+          "program": "CENTENNIAL RC (E)-SUMMER CAMPS",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 234927
+        },
+        {
+          "id": 834823,
+          "transaction_date": "2026-03-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ROYAL CANADIAN CIRCUS",
+          "purpose": "CAMP TRIP ADMISSION",
+          "program": "TPASC - INSTRCT AQUATICS",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 223740
+        },
+        {
+          "id": 613982,
+          "transaction_date": "2023-06-27 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "SDI SUPPLIES LTD HEAD",
+          "purpose": "4\"-6\" EXPANDABLE SNAKE CUTTERS",
+          "program": "C&TS: CUSTOMER FIELD SERVICES",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "currency": "CAD",
+          "cents": 217813
+        },
+        {
+          "id": 706281,
+          "transaction_date": "2024-08-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "VANDEN BUSSCHE IRRIGAT",
+          "purpose": "ROTOR 8005 ROTOR FALCON SWING PIPE GREEN STRIPE",
+          "program": "SOUTH-GENERAL-SPECIALIZED MAINT",
+          "merchant_category": "Commercial Equipment Not Elsewhere Class",
+          "currency": "CAD",
+          "cents": 216961
+        },
+        {
+          "id": 856917,
+          "transaction_date": "2026-06-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ROYAL CANADIAN CIRCUS",
+          "purpose": "CIRCU TRIP FOR SUMMER CAMP",
+          "program": null,
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 216282
+        },
+        {
+          "id": 863287,
+          "transaction_date": "2026-07-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ROYAL CANADIAN CIRCUS",
+          "purpose": "ADMISSION TRIP TICKERTS FOR SUMMER CAMP",
+          "program": "OURLAND CC-SUMMER CAMPS",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 214418
+        },
+        {
+          "id": 758666,
+          "transaction_date": "2025-05-01 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "THE DINERS CORNER",
+          "purpose": "JERK CHICKEN, CURRIED GOAT, KING FISH, RICE & PEAS",
+          "program": "RS-CH-PRGM SUPP -SOUTH GEN - SPORTS",
+          "merchant_category": "Quick Payment Service - Fast-Food Restau",
+          "currency": "CAD",
+          "cents": 206900
+        },
+        {
+          "id": 860199,
+          "transaction_date": "2026-07-15 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "ROYAL CANADIAN CIRCUS",
+          "purpose": "DEPOSIT TRIP",
+          "program": "KEELE CC-SUMMER CAMPS",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 205095
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

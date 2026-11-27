@@ -21,7 +21,8 @@ STOP = {"the", "and", "for", "with", "from", "that", "this", "city", "toronto", 
 GROUPS = {
     # Claude through Antigravity is the harness control and belongs to neither group.
     "dev": lambda run: run["model"].split(":")[0] in ("claude", "codex"),
-    "held": lambda run: run["model"].startswith("agy:") and "claude" not in run["model"],
+    # GPT-OSS is left out: under Antigravity it followed the text protocol in about a third of attempts (amendment 4).
+    "held": lambda run: run["model"].startswith("agy:gemini"),
 }
 
 
