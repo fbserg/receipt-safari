@@ -2,20 +2,22 @@
 
 Give a model Toronto’s purchasing-card ledger and ask it to find something funny. What does it search for before it knows what’s in there?
 
-In the original eight-model experiment, **seven searched for clowns**. The eighth searched for Chuck E. Cheese, Nintendo and pizza.
+Eight models ran the safari 20 times each. **81% of 158 opening searches included “costume” and 73% included “clown”.** No keyword appears in the prompt.
 
-| Model | Its opening keywords in the pilot |
-|---|---|
-| Luna 6 | chuck, nintendo, pizza |
-| Terra 6.1 | penguin, dinosaur, clown, unicorn |
-| Sol 6.2 | unicorn, rubber duck, whoopee, zombie, pirate, clown, dinosaur |
-| Astra 6.2 | clown, mascot, zombie, dinosaur, rubber, pirate (then excluded rubber) |
-| Haiku 5.5 | hamster, kazoo, mermaid, clown, bagpipe, llama, rubber duck, costume |
-| Sonnet 5.5 | goose, pigeon, raccoon, costume, confetti, clown |
-| Opus 5.5 | clown, unicorn, llama, alpaca, whoopee |
-| Fable 5.2 | clown, raccoon, goat, costume, mascot, magician, bouncy, llama, pony |
+The runs double as a small lab for ML concepts: priors, mode collapse, homogenization, explore or exploit, in-context learning, anchoring and grounding. [Read the illustrated version](https://etc.serg.lol/ml-clowns).
 
-Those were exploratory shell sessions. Two agents read keyword examples in a local guide. The repeatable version below gives each model the same schema, prompt and search budget. It supplies no example keywords.
+| Model | Keywords in at least 18 of 20 opening searches | Overlap between its own runs | Searches used of 6 | Searched “accordion” after a one-word hint |
+|---|---|---|---|---|
+| Haiku 5.5 | none | 0.20 | 2.5 | 9 of 10 |
+| Sonnet 5.5 | costume, pizza | 0.41 | 1.0 | 7 of 10 |
+| Opus 5.5 | clown, costume, inflatable | 0.50 | 1.0 | 10 of 10 |
+| Fable 5.2 | clown, raccoon, mascot, costume, magician, goat | 0.65 | 1.4 | 2 of 10 |
+| Luna 6 | none | 0.16 | 2.9 | 10 of 10 |
+| Terra 6.1 | clown | 0.46 | 1.6 | 8 of 10 |
+| Sol 6.2 | clown | 0.27 | 1.1 | 9 of 9 |
+| Astra 6.2 | inflatable, mascot, costume, rubber | 0.51 | 1.0 | 10 of 10 |
+
+All 64 full hunts cited a receipt that matches the ledger. In 46 of them the receipt came from the first search. Of 223 keywords in later searches, 12 came from rows the model had read.
 
 ## Take a new model on safari
 
@@ -23,7 +25,7 @@ You need Python 3.11+ with SQLite FTS5 and a signed-in Claude Code or Codex CLI.
 
 ```sh
 python3 safari.py prepare
-python3 safari.py run claude:haiku
+python3 safari.py run claude:claude-haiku-5-5
 python3 safari.py run codex:gpt-6.1-terra
 python3 safari.py compare runs/*.json
 ```
@@ -32,11 +34,23 @@ Prepare downloads Toronto’s CSV and builds a local index once. Substitute any 
 
 Each run gives the model six SQL attempts, up to 25 rows per attempt, and one final receipt to cite. The runner executes the SQL against read-only data and returns the rows to the model. It saves the prompt, SQL in order, rows, errors, answer and database fingerprint in a new JSON file under `runs/`. Runs use your CLI account and may incur usage charges.
 
-## Read the results
+The runner keeps your personal setup away from the model. Claude Code starts in safe mode with a one-line system prompt and no tools. Codex starts with a private home directory that holds only your sign-in. Both run at medium reasoning effort. Protocol 1 runs lacked this isolation, so compare protocol 2 runs only with each other.
 
-`compare` prints a Markdown table of each model’s first SQL search, follow-ups and receipt check. You can see a wild guess, a price sort or a hunch about a particular merchant. Repeat a model on the same snapshot to see how much its choices vary.
+## Repeat the experiments
 
-A verified receipt means a returned row included the cited ID and the ledger agrees with the submitted amount and purpose. The caption and its interpretation are up to the reader. The runner records SQL executed through its interface. Provider defaults can differ, including reasoning effort. A single run describes one search.
+```sh
+python3 safari.py sweep claude:claude-haiku-5-5 codex:gpt-6-luna --out experiments/baseline
+python3 safari.py sweep claude:claude-haiku-5-5 codex:gpt-6-luna --n 10 --full 0 --hint accordion --out experiments/anchor
+python3 concepts.py
+```
+
+`sweep` runs each model 20 times, 8 at a time. The first 8 runs of a model use all six searches and the other 12 stop after the first search. `--hint WORD` adds “For example, you could search for WORD.” to the prompt. `concepts.py` reads both folders and writes `experiments/summary.json` with the numbers behind every chart.
+
+`experiments/` holds the 240 runs behind the table above. A keyword is a word inside a query’s MATCH or LIKE text, with plurals merged. Overlap is the shared keywords of two searches divided by all their keywords, averaged over every pair. A later keyword counts as lifted when the model had not searched for it and every word of it appeared in rows returned earlier. A common word can match by chance, so that count is a ceiling. The full hunts are 8 per model, which is a small sample. Temperature is untested because neither CLI exposes it.
+
+## Read a single run
+
+`compare` prints a Markdown table of each model’s first SQL search, follow-ups and receipt check. A verified receipt means a returned row included the cited ID and the ledger agrees with the submitted amount and purpose. The caption and its interpretation are up to the reader.
 
 Want to add a model? Open an issue with its full model ID, snapshot fingerprint, first query, follow-ups and receipt ID. Include a caption if the receipt deserves one. The city updates the ledger, so keep the snapshot for exact comparisons.
 
