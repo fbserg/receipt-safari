@@ -1,0 +1,246 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:28:24.999390+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, cents, currency FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'penguin OR llama OR gorilla OR dinosaur OR costume OR taxidermy OR falcon OR mascot OR magician OR puppet') AND cents > 0 AND length(purpose) > 15 ORDER BY length(purpose) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, cents, currency FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'penguin OR llama OR gorilla OR dinosaur OR costume OR taxidermy OR falcon OR mascot OR magician OR puppet') AND cents > 0 AND length(purpose) > 15 ORDER BY length(purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 682380,
+          "transaction_date": "2024-04-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "THE HOME DEPOT #7021",
+          "purpose": "GRID WEED CONTROL FABIC, 3 X 25 KG CRUSHED STONE DUST, GORILLA CLEAR REPAIR TAPE, STAPLE GUNS, 25 L BAGS OF SOIL",
+          "cents": 18404,
+          "currency": "CAD"
+        },
+        {
+          "id": 591789,
+          "transaction_date": "2023-02-07 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AMZN MKTP CA QQ8AI0BS3",
+          "purpose": "NIGHT LIGHTS FOR THEATRE, RECIPROCATING SAW BLADES, GORILLA MOUNTING PUTTY, 2-PORT PCI EXPRESS SERIAL CARD",
+          "cents": 16606,
+          "currency": "CAD"
+        },
+        {
+          "id": 752553,
+          "transaction_date": "2025-04-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CANADIAN TIRE #070",
+          "purpose": "SIDEWALK CHALK, MINI FLASHLIGHTS, DISH CLOTHS, GARDEN PRUNER, BBQ LIGHTERS, GORILLA TAPE CLEAR, DRYING PAN",
+          "cents": 30035,
+          "currency": "CAD"
+        },
+        {
+          "id": 633330,
+          "transaction_date": "2023-09-13 00:00:00",
+          "division": "TRANSPORTATION",
+          "merchant": "CDN TIRE STORE #00192",
+          "purpose": "GORILLA UTILITY DUCT TAPE, INDOOR/OUTDOOR WEATHER-RESISTANT ADHESIVE, BLACK - REPAIR OF SALT DOME",
+          "cents": 1694,
+          "currency": "CAD"
+        },
+        {
+          "id": 811223,
+          "transaction_date": "2025-11-28 00:00:00",
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "cents": 151457,
+          "currency": "CAD"
+        },
+        {
+          "id": 577947,
+          "transaction_date": "2022-11-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA H26AQ2C92",
+          "purpose": "DINOSAUR EGG SENSORY TOYS, MAGNETIC RUN MARBLE BLOCK SENSARY TOY, LOOK FOR THE LORAX BOOK",
+          "cents": 40734,
+          "currency": "CAD"
+        },
+        {
+          "id": 776499,
+          "transaction_date": "2025-07-09 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "cents": 154825,
+          "currency": "CAD"
+        },
+        {
+          "id": 783717,
+          "transaction_date": "2025-07-31 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "cents": 149386,
+          "currency": "CAD"
+        },
+        {
+          "id": 798888,
+          "transaction_date": "2025-10-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DJ RAIN  CO LTD",
+          "purpose": "RAIN BIRD CONTROLLERS FALCON ROTOR SPRINKLERS NIPPLES PRESSURE REGULATING STEM SPRINK",
+          "cents": 260364,
+          "currency": "CAD"
+        },
+        {
+          "id": 718132,
+          "transaction_date": "2024-10-08 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "cents": 124047,
+          "currency": "CAD"
+        },
+        {
+          "id": 718133,
+          "transaction_date": "2024-10-08 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "cents": 124047,
+          "currency": "CAD"
+        },
+        {
+          "id": 849910,
+          "transaction_date": "2026-06-08 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CANADIAN TIRE #070",
+          "purpose": "PAINTERS TAPE, GORILLA DUCT TAPE, COMMAND HOOK REFILL STRIPS, ANT B GONE FOAM",
+          "cents": 9030,
+          "currency": "CAD"
+        },
+        {
+          "id": 557855,
+          "transaction_date": "2022-08-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #1081",
+          "purpose": "PICKELBALL SET USB HEAD CONES KICK TRAINER SOC SET GORILLA TAPE GORILLA GLUE",
+          "cents": 37865,
+          "currency": "CAD"
+        },
+        {
+          "id": 773432,
+          "transaction_date": "2025-07-11 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOLLARAMA #0988",
+          "purpose": "TWINE, MARKERS, CRAFT WIRE, DINOSAUR TOYS, ERASERS, STICKERS, WATERCOLOUR",
+          "cents": 8080,
+          "currency": "CAD"
+        },
+        {
+          "id": 632527,
+          "transaction_date": "2023-09-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA TR5VZ1SU1",
+          "purpose": "THANK YOU STICKERS ABD GORILLA HOT GLUE STICKS FOR ORNAMENTS SOAP ITEMS",
+          "cents": 4626,
+          "currency": "CAD"
+        },
+        {
+          "id": 403242,
+          "transaction_date": "2019-07-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AMAZON.CA MH8D50YA2",
+          "purpose": "CRYSTAL CLEAR GORILLA TAPE, BLACK GORILLA TAPE, DELICATE TASK WIPERS",
+          "cents": 6313,
+          "currency": "CAD"
+        },
+        {
+          "id": 766253,
+          "transaction_date": "2025-06-17 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA NA3469DD0",
+          "purpose": "CLUSTER TRAINING SUPPLIES - DINOSAUR INK STAMPS COMBINED WITH CHARGE",
+          "cents": 8808,
+          "currency": "CAD"
+        },
+        {
+          "id": 856961,
+          "transaction_date": "2026-06-14 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "MICHAELS CANADA #3496",
+          "purpose": "PAINT WORKSHOP 4-7 PACK 11'X14' CANVAS, GORILLA MOUNTING TAPE, EASEL",
+          "cents": 15110,
+          "currency": "CAD"
+        },
+        {
+          "id": 858367,
+          "transaction_date": "2026-07-07 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "THE HOME DEPOT #7080",
+          "purpose": "plywood sheet, steel worm gear clamp, 6 inch vent hood, gorilla tape",
+          "cents": 12534,
+          "currency": "CAD"
+        },
+        {
+          "id": 637942,
+          "transaction_date": "2023-09-22 00:00:00",
+          "division": "FACILITIES MANAGEMENT",
+          "merchant": "AMAZON.CA TX0C66YR0",
+          "purpose": "GORILLA HEAVY DUTY DOUBLE-SIDED TAPE FOR EVENT SIGNAGE AND DISPLAYS",
+          "cents": 2596,
+          "currency": "CAD"
+        },
+        {
+          "id": 721454,
+          "transaction_date": "2024-11-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA 3879U1VA3",
+          "purpose": "SOAP MAKING GORILLA GLUE STICKS 18 SOAP MAKING FRANGRANCES OIL SETS",
+          "cents": 5047,
+          "currency": "CAD"
+        },
+        {
+          "id": 771555,
+          "transaction_date": "2025-06-14 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOLLARAMA # 386",
+          "purpose": "CAMP# (STICKERS, TRIANGLE BANNER, BRACELETS, WRIST BANDS, DINOSAUR)",
+          "cents": 4718,
+          "currency": "CAD"
+        },
+        {
+          "id": 501863,
+          "transaction_date": "2021-07-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BRAFASCO / ETOBICOKE",
+          "purpose": "ITW EPCON A7+ CONCRETE ADHESIVE ANCHOR, GORILLA GRIP LARGE & SMALL",
+          "cents": 23632,
+          "currency": "CAD"
+        },
+        {
+          "id": 615145,
+          "transaction_date": "2023-05-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA # 447",
+          "purpose": "ACTIVITY BOOK MESH TOTE BAG PUZZLE BOOK BADMINTON DINOSAUR PENCILS",
+          "cents": 9831,
+          "currency": "CAD"
+        },
+        {
+          "id": 634389,
+          "transaction_date": "2023-08-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WWW.PARTYCITY.CA",
+          "purpose": "COSTUME AND DECORATIONS FOR FULL TIME AND PART TIME TRAINING EVENT",
+          "cents": 13558,
+          "currency": "CAD"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

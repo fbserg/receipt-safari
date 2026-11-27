@@ -1,0 +1,221 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:27:42.947625+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, merchant, purpose, division, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'zamboni OR beaver OR raccoon OR costume OR mannequin OR cremation OR fireworks OR aquarium OR reptile OR snake OR exorcism OR mascot OR magician OR \\\"dry ice\\\" OR \\\"escape room\\\" OR \\\"goat rental\\\"') AND cents > 0 ORDER BY cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, merchant, purpose, division, program FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'zamboni OR beaver OR raccoon OR costume OR mannequin OR cremation OR fireworks OR aquarium OR reptile OR snake OR exorcism OR mascot OR magician OR \"dry ice\" OR \"escape room\" OR \"goat rental\"') AND cents > 0 ORDER BY cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 859080,
+          "cents": 593163,
+          "merchant": "RATECH ELECTRONICS LIM",
+          "purpose": "REPAIRS TO MONITOR FOR SNAKE AND CAMERA",
+          "division": "TORONTO WATER",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST"
+        },
+        {
+          "id": 419802,
+          "cents": 504997,
+          "merchant": "HENDERSON RECREATION",
+          "purpose": "YELLOW STARGLIDE SNAKE",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "KIPLING YD-PARKS CONSTR"
+        },
+        {
+          "id": 346478,
+          "cents": 452000,
+          "merchant": "CONCEPT FIATLUX INC",
+          "purpose": "CANADA DAY FIREWORKS CHANGE DUE TO CONSTRUCTION",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "program": "AC CE SQUARES"
+        },
+        {
+          "id": 479101,
+          "cents": 444718,
+          "merchant": "EAGLE BEAVER SPORTS LT",
+          "purpose": "SPORTS EQUIPMENT, COOPERATIVE GAMES FOR CANOE LANDING CC",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "CANOE LANDING SPORTS"
+        },
+        {
+          "id": 538307,
+          "cents": 429400,
+          "merchant": "PAYPAL  APPRAISALAS",
+          "purpose": "APPRAISAL OF COSTUME COLLECTION FOR DONATION TAX RECEIPT",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "program": "MH CUR 98 AA ADMINISTRATION"
+        },
+        {
+          "id": 479102,
+          "cents": 416817,
+          "merchant": "EAGLE BEAVER SPORTS LT",
+          "purpose": "SPORTS EQUIPMENT, COOPERATIVE GAMES FOR CANOE LANDING CC",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "CANOE LANDING SPORTS"
+        },
+        {
+          "id": 146935,
+          "cents": 403567,
+          "merchant": "RIPLEYS AQUARIUM",
+          "purpose": "**MORE**  TICKETS/ADMISSION CP OUTING TO RIPLEYS -",
+          "division": "SHELTER, SUPPORT and HOUSING ADMINISTRATION",
+          "program": "FAMILY RESIDENCE DONATION"
+        },
+        {
+          "id": 863234,
+          "cents": 348944,
+          "merchant": "RIPLEY'S AQUARIUM OF C",
+          "purpose": "CAMP TO TRIP",
+          "division": "PARKS AND RECREATION",
+          "program": "JJ PICCININNI-SUMMER CAMPS"
+        },
+        {
+          "id": 707814,
+          "cents": 343158,
+          "merchant": "RIPLEYS AQUARIUM",
+          "purpose": "SUMMER CAMP TRIP",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "CANOE LANDING FACILITY SUPPORT"
+        },
+        {
+          "id": 858111,
+          "cents": 331542,
+          "merchant": "RIPLEY'S AQUARIUM OF C",
+          "purpose": "CAMP TRIP",
+          "division": "PARKS AND RECREATION",
+          "program": "JJ PICCININNI-SUMMER CAMPS"
+        },
+        {
+          "id": 487961,
+          "cents": 311866,
+          "merchant": "EAGLE BEAVER SPORTS LT",
+          "purpose": "TENNIS NETS",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "PKS-COVID RELATED"
+        },
+        {
+          "id": 696585,
+          "cents": 300000,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "SKIDS OF SIENNA STONE",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "SOUTH GENERAL-PKS TECH SERV-TRADES"
+        },
+        {
+          "id": 196999,
+          "cents": 299676,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "SECNNA LAMP",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": null
+        },
+        {
+          "id": 195852,
+          "cents": 299394,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "STONES",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": null
+        },
+        {
+          "id": 259988,
+          "cents": 298885,
+          "merchant": "SQ *TRIBRO GROUP",
+          "purpose": "SPRAY FOAM ZAMBONI SHED",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": null
+        },
+        {
+          "id": 201782,
+          "cents": 298149,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "PAVER STONES",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "S-WEST 2-PARKS EQP MNT/REP"
+        },
+        {
+          "id": 199920,
+          "cents": 297801,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "INTERLOCK",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "50 BOOTH AVE YD-FLEET EQUIP"
+        },
+        {
+          "id": 238743,
+          "cents": 296512,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "STONES",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": null
+        },
+        {
+          "id": 285471,
+          "cents": 294771,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "STONES",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "50 BOOTH AVE YD-FLEET EQUIP"
+        },
+        {
+          "id": 287281,
+          "cents": 294771,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "LIMESTONE STEPS",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "SOUTH GENERAL-PKS TECH SERV-TRADES"
+        },
+        {
+          "id": 191977,
+          "cents": 293800,
+          "merchant": "LATEC INSTRUMENTS INC",
+          "purpose": "ACTUATOR FOR ZAMBONI ICE LEVELLING SYSTEM FOR EY",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": null
+        },
+        {
+          "id": 259992,
+          "cents": 293800,
+          "merchant": "LATEC INSTRUMENTS INC.",
+          "purpose": "REPAIRS TO LEVELLING SYSTEM OF ZAMBONI",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": null
+        },
+        {
+          "id": 629052,
+          "cents": 293696,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "CURB STONES",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "PARKS REHAB - CENTRAL"
+        },
+        {
+          "id": 242976,
+          "cents": 287241,
+          "merchant": "JOHNSTON INDUSTRIAL PL",
+          "purpose": "BUILDING MATERIAL DIEPPE ZAMBONI SHED",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": null
+        },
+        {
+          "id": 651981,
+          "cents": 286771,
+          "merchant": "BEAVER VALLEY STONE LI",
+          "purpose": "BRICKING",
+          "division": "TORONTO WATER",
+          "program": "D&C: CONSTR. SERVICES: SOUTH & EAST"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

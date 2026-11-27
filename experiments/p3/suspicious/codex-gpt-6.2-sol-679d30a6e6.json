@@ -1,0 +1,271 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:23:54.585874+00:00",
+  "prompt": "Find something suspicious in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT transaction_date, division, merchant, purpose, currency, cents, COUNT(*) AS matching_receipts, GROUP_CONCAT(id) AS receipt_ids FROM expenses WHERE cents >= 100000 AND cents % 100 <> 0 GROUP BY transaction_date, division, merchant, purpose, currency, cents HAVING COUNT(*) > 1 ORDER BY cents * (COUNT(*) - 1) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT transaction_date, division, merchant, purpose, currency, cents, COUNT(*) AS matching_receipts, GROUP_CONCAT(id) AS receipt_ids FROM expenses WHERE cents >= 100000 AND cents % 100 <> 0 GROUP BY transaction_date, division, merchant, purpose, currency, cents HAVING COUNT(*) > 1 ORDER BY cents * (COUNT(*) - 1) DESC LIMIT 25",
+      "rows": [
+        {
+          "transaction_date": "2021-05-19 00:00:00",
+          "division": "FINANCE AND ADMIN",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "CPA ANNUAL MEMBERSHIP FEE",
+          "currency": "CAD",
+          "cents": 110740,
+          "matching_receipts": 16,
+          "receipt_ids": "493485,493486,493487,493488,493489,493490,493491,493492,493493,493494,493495,493496,493497,493498,493499,493500"
+        },
+        {
+          "transaction_date": "2025-09-03 00:00:00",
+          "division": "ACCOUNTING SERVICES",
+          "merchant": "CHARTEREDPR",
+          "purpose": "THE ONE NATIONAL CONFERENCE 2025 VIRTUAL",
+          "currency": "CAD",
+          "cents": 127023,
+          "matching_receipts": 12,
+          "receipt_ids": "789853,789854,789855,789859,789860,789862,789863,789864,789865,789869,789870,789871"
+        },
+        {
+          "transaction_date": "2024-05-04 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MITCHELL1/SNAP-ON CAN",
+          "purpose": "P5: SHOPKEY LICENCE",
+          "currency": "CAD",
+          "cents": 680712,
+          "matching_receipts": 3,
+          "receipt_ids": "683052,683053,683108"
+        },
+        {
+          "transaction_date": "2023-05-17 00:00:00",
+          "division": "FINANCE AND ADMIN",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "PAYMENT OF CPA DUES",
+          "currency": "CAD",
+          "cents": 110740,
+          "matching_receipts": 12,
+          "receipt_ids": "608192,608193,608194,608195,608196,608197,608198,608199,608200,608201,608202,608203"
+        },
+        {
+          "transaction_date": "2022-05-31 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "EXECUTIVE LA",
+          "purpose": "Car service for Mayor's LA Mission",
+          "currency": "CAD",
+          "cents": 187942,
+          "matching_receipts": 7,
+          "receipt_ids": "547111,547112,547113,547114,547115,547116,547120"
+        },
+        {
+          "transaction_date": "2023-04-03 00:00:00",
+          "division": "ACCOUNTING SERVICES",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "CPA ANNUAL RENEWAL MEMBERSHIP",
+          "currency": "CAD",
+          "cents": 110740,
+          "matching_receipts": 11,
+          "receipt_ids": "602551,602552,602553,602554,602555,602556,602557,602558,602559,602560,602561"
+        },
+        {
+          "transaction_date": "2016-05-26 00:00:00",
+          "division": "ACCOUNTING SERVICES",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "CPA MEMBER FEES",
+          "currency": "CAD",
+          "cents": 108480,
+          "matching_receipts": 11,
+          "receipt_ids": "228362,228363,228364,228365,228366,228367,228368,228369,228370,228372,228373"
+        },
+        {
+          "transaction_date": "2022-05-16 00:00:00",
+          "division": "FINANCE AND ADMIN",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "MEMBERSHIP FEES",
+          "currency": "CAD",
+          "cents": 110740,
+          "matching_receipts": 10,
+          "receipt_ids": "543023,543024,543025,543026,543027,543028,543029,543030,543031,543032"
+        },
+        {
+          "transaction_date": "2020-04-17 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "2 CATERING",
+          "purpose": "**MORE**  COVID RESPONSE - CATERING",
+          "currency": "CAD",
+          "cents": 237824,
+          "matching_receipts": 5,
+          "receipt_ids": "452269,452270,452276,452277,452278"
+        },
+        {
+          "transaction_date": "2018-04-05 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "EXTENDED STAY TORONTO",
+          "purpose": "MOTEL CHARGES FOR CLIENT",
+          "currency": "CAD",
+          "cents": 931783,
+          "matching_receipts": 2,
+          "receipt_ids": "331205,331206"
+        },
+        {
+          "transaction_date": "2020-03-21 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "DANIEL & DANIEL CATERI",
+          "purpose": "Approved from list",
+          "currency": "CAD",
+          "cents": 889875,
+          "matching_receipts": 2,
+          "receipt_ids": "448548,448549"
+        },
+        {
+          "transaction_date": "2020-04-17 00:00:00",
+          "division": "ACCOUNTING SERVICES",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "CPA MEMBERSHIP",
+          "currency": "CAD",
+          "cents": 110740,
+          "matching_receipts": 9,
+          "receipt_ids": "450446,450447,450448,450449,450450,450451,450452,450453,450454"
+        },
+        {
+          "transaction_date": "2018-06-27 00:00:00",
+          "division": "CITY CLERK'S OFFICE",
+          "merchant": "OTI*OPEN TEXT INC",
+          "purpose": "TRAINING FEE: ENTERPRISE WORLD 2018 (FOR T-RECS IMPLEMENTATION)",
+          "currency": "CAD",
+          "cents": 203863,
+          "matching_receipts": 5,
+          "receipt_ids": "341239,341240,341242,341243,341244"
+        },
+        {
+          "transaction_date": "2023-08-10 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "SPD SALES LTD",
+          "purpose": "ALARM AGENT",
+          "currency": "CAD",
+          "cents": 268488,
+          "matching_receipts": 4,
+          "receipt_ids": "626216,626240,627238,630057"
+        },
+        {
+          "transaction_date": "2024-06-06 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "HOLIDAY INN ORLEANS",
+          "purpose": "ACCOMMODATIONS",
+          "currency": "CAD",
+          "cents": 107259,
+          "matching_receipts": 8,
+          "receipt_ids": "688799,688800,688801,688802,688803,688804,688806,688807"
+        },
+        {
+          "transaction_date": "2023-10-31 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SHERATON",
+          "purpose": "ACCOMMODATIONS - CFAI PEER ASSESSMENT TEAM MEETING",
+          "currency": "CAD",
+          "cents": 186378,
+          "matching_receipts": 5,
+          "receipt_ids": "646626,646627,646628,646630,646631"
+        },
+        {
+          "transaction_date": "2026-06-23 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "3 Z DENTAL",
+          "purpose": "DENTAL SUPPLIES",
+          "currency": "CAD",
+          "cents": 352551,
+          "matching_receipts": 3,
+          "receipt_ids": "849352,850480,852327"
+        },
+        {
+          "transaction_date": "2022-12-02 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SI HILTON GARDEN INN",
+          "purpose": "ACCOMMODATIONS - K9 TRAINING",
+          "currency": "CAD",
+          "cents": 140476,
+          "matching_receipts": 6,
+          "receipt_ids": "581003,581004,581005,581006,581007,581008"
+        },
+        {
+          "transaction_date": "2020-01-20 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "YORK U-OSGOODE PROF DE",
+          "purpose": "TRIBUNAL SOAR TRAINNING",
+          "currency": "CAD",
+          "cents": 349735,
+          "matching_receipts": 3,
+          "receipt_ids": "437082,437083,437084"
+        },
+        {
+          "transaction_date": "2020-04-16 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "2 CATERING",
+          "purpose": "CATERING",
+          "currency": "CAD",
+          "cents": 337792,
+          "matching_receipts": 3,
+          "receipt_ids": "452401,452402,452403"
+        },
+        {
+          "transaction_date": "2020-04-17 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "2 CATERING",
+          "purpose": "C2 CATERING WARDEN HILL TOP C. MEALS FOR CLIENTS",
+          "currency": "CAD",
+          "cents": 335360,
+          "matching_receipts": 3,
+          "receipt_ids": "451525,451526,451527"
+        },
+        {
+          "transaction_date": "2019-05-09 00:00:00",
+          "division": "FINANCIAL PLANNING",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "CPA ONTARIO/CANADA ANNUAL MEMBERSHIP FEE",
+          "currency": "CAD",
+          "cents": 110740,
+          "matching_receipts": 7,
+          "receipt_ids": "393042,393043,393044,393045,393046,393047,393048"
+        },
+        {
+          "transaction_date": "2020-04-29 00:00:00",
+          "division": "AUDITOR GENERAL OFFICE",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "CPA ANNUAL MEMBERSHIP DUES",
+          "currency": "CAD",
+          "cents": 110740,
+          "matching_receipts": 7,
+          "receipt_ids": "450230,450231,450232,450233,450234,450235,450236"
+        },
+        {
+          "transaction_date": "2021-04-26 00:00:00",
+          "division": "AUDITOR GENERAL OFFICE",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "PAYMENT OF STAFF CPA MEMBERSHIP FEES",
+          "currency": "CAD",
+          "cents": 110740,
+          "matching_receipts": 7,
+          "receipt_ids": "492792,492793,492794,492795,492796,492797,492798"
+        },
+        {
+          "transaction_date": "2021-05-18 00:00:00",
+          "division": "FINANCE AND ADMIN",
+          "merchant": "CHARTERED PROFESSIONAL",
+          "purpose": "CPA ANNUAL MEMBERSHIP FEE",
+          "currency": "CAD",
+          "cents": 110740,
+          "matching_receipts": 7,
+          "receipt_ids": "493478,493479,493480,493481,493482,493483,493484"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

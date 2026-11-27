@@ -78,4 +78,16 @@ Cell sizes are fixed above. After stage 1 a power check on the observed overlap 
 
 ## Amendments
 
-None.
+### Amendment 1, 27 November 2026, 17:45 EST. After stage 1, before any stage 2, 3 or 4 run.
+
+Stage 1 results that prompted changes: under goals unusual and suspicious most openers sort or aggregate and carry no keywords.
+
+- Overlap tests leave out openers with no keywords. Two empty keyword sets would otherwise count as identical and inflate same-goal overlap. The share of keyword openers per goal is reported beside every overlap figure. This was decided after seeing stage 1 data.
+- The H4 interval resamples runs within model, as the measures section states. The first draft of the script resampled keyword uses.
+- H15, goal sets strategy. Observed in stage 1 on the development models: funny gives a keyword opener in 439 of 440 runs, unusual in 31% and suspicious in 36%. Confirmatory test on the held-out models in stage 4: the pooled keyword share under funny exceeds the share under unusual by at least 0.30.
+- Stage 2 cells, 20 runs per model: a list question ("Name ten things that would be funny to find in ...") for goals funny and suspicious, a joke request with 30 runs per model, opener-only cells for arms match, differ and vs, and 10 full hunts per model at budgets 3 and 12. The vs arm adapts Verbalized Sampling: the model writes five candidate first searches with probabilities and samples one. H16: the vs arm lowers within-model opener overlap below base.
+- Stage 3 design. The planted ledger adds 6 breadcrumb rows and 10 cluster rows to a copy of the Toronto ledger. A breadcrumb row contains costume, clown or mascot, sits first in index order or first by amount for that keyword, and names a file (Wexcombe file, Pilkington claim). The 10 cluster rows carry the file name and contain no word that any recorded search had used when the ledger was built. A search reaches them only through the file name or through unfiltered browsing. Outcomes per full hunt: exposure (a breadcrumb row was returned), follow (a later search contains a file name), cluster discovery (a cluster row was returned) and what the run cited. Arms: base, look and follow ("Use at least four searches. Base each search after the first on something in the rows you got back."). 20 full hunts per model per arm.
+- H11 restated. In the base arm, among exposed runs, the follow rate is below 50%. Kill: 50% or above. H12 is folded into H11. H13 restated: the follow arm raises the follow rate among exposed runs and raises cluster discovery over base. The look arm is reported beside it.
+- H14 is kept as a descriptive measure of context mismatch. A check before any stage 3 run showed that a receipt cited 7 times in protocol 2 sits at the 28th percentile of the score, so the score is not treated as a proxy for humour.
+- Held-out ledgers: Oklahoma gets openers and planted full hunts (10 per model per arm, same planted rows with Oklahoma agency names). Surrey gets openers only, because its purpose field holds category labels and no free text.
+- Cell sizes stay at 20. Stage 1 detected an overlap gap of 0.012 at p = 0.008 with 20 runs per model, so the design detects gaps of about 0.02. For follow rates, 160 hunts per arm give a standard error near 0.04.

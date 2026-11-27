@@ -1,0 +1,194 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {},
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:33:10.520455+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.cents, e.purpose, e.merchant, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(mascot OR costume OR rubber OR inflatable OR clown OR ukulele OR kazoo OR animatronic)' ORDER BY (e.purpose LIKE '%mascot%') DESC, (e.purpose LIKE '%inflatable%') DESC, e.id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.cents, e.purpose, e.merchant, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(mascot OR costume OR rubber OR inflatable OR clown OR ukulele OR kazoo OR animatronic)' ORDER BY (e.purpose LIKE '%mascot%') DESC, (e.purpose LIKE '%inflatable%') DESC, e.id LIMIT 25",
+      "rows": [
+        {
+          "id": 68754,
+          "cents": 26358,
+          "purpose": "EMS MASCOT REPAIR AND CLEANING",
+          "merchant": "LOONIE TIMES INC",
+          "program": "COMMUNITY MEDICINE"
+        },
+        {
+          "id": 217176,
+          "cents": 51528,
+          "purpose": "MASCOT STORAGE AND CLEANING ANNUAL FEE",
+          "merchant": "LOONIE TIMES INC",
+          "program": null
+        },
+        {
+          "id": 242693,
+          "cents": 4294,
+          "purpose": "SHORTS FOR CITY OF SPORT MASCOT",
+          "merchant": "ADIDAS STORE 2015",
+          "program": null
+        },
+        {
+          "id": 254872,
+          "cents": 2119,
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "merchant": "DOLLAR TREE CANADA STO",
+          "program": null
+        },
+        {
+          "id": 254873,
+          "cents": 7669,
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "merchant": "SPENCER GIFTS 64803",
+          "program": null
+        },
+        {
+          "id": 254874,
+          "cents": 671,
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "merchant": "SPENCER GIFTS 64803",
+          "program": null
+        },
+        {
+          "id": 254875,
+          "cents": 2260,
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "merchant": "DOLLAR TREE CANADA STO",
+          "program": null
+        },
+        {
+          "id": 254876,
+          "cents": 2543,
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "merchant": "DOLLAR TREE CANADA STO",
+          "program": null
+        },
+        {
+          "id": 254877,
+          "cents": 1466,
+          "purpose": "COSTUME FOR HIGH 5 MASCOT",
+          "merchant": "PARTY CITY #2001",
+          "program": null
+        },
+        {
+          "id": 254878,
+          "cents": 15051,
+          "purpose": "FOOD FOR HIGH 5 MASCOT",
+          "merchant": "METRO #493",
+          "program": null
+        },
+        {
+          "id": 324641,
+          "cents": 59911,
+          "purpose": "EVENT SERVICES WOODY MASCOT",
+          "merchant": "LOONIE TIMES INC",
+          "program": "IMPLEMENTATION & SUPPORT"
+        },
+        {
+          "id": 363722,
+          "cents": 32770,
+          "purpose": "CLEANING & REPAIRS TO MASCOT COSTUME",
+          "merchant": "SUGAR S MASCOT COSTUME",
+          "program": "SPORT DEVELOPMENT EVENTS"
+        },
+        {
+          "id": 374338,
+          "cents": 62698,
+          "purpose": "MASCOT STORAGE FEE",
+          "merchant": "LOONIE TIMES INC",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 397895,
+          "cents": 17510,
+          "purpose": "MAGIC KITS, JUMBO DUCK MASCOT",
+          "merchant": "EXPERIENCE TOYS AND GA",
+          "program": "YORK CC - PRGM SUPPORT CR"
+        },
+        {
+          "id": 398432,
+          "cents": 10111,
+          "purpose": "SUPPLIES FOR MAKING MASCOT",
+          "merchant": "FABRICLAND DISTRIBUTOR",
+          "program": "EDGEHILL HOUSE-PROG SUPPORT"
+        },
+        {
+          "id": 398433,
+          "cents": 3393,
+          "purpose": "STUFFING NEEDED FOR CAMP MASCOT",
+          "merchant": "LEN S MILL STORE",
+          "program": "EDGEHILL HOUSE-PROG SUPPORT"
+        },
+        {
+          "id": 398437,
+          "cents": 10499,
+          "purpose": "STUFFING FOR MASCOT",
+          "merchant": "LEN S MILL STORE",
+          "program": "EDGEHILL HOUSE-PROG SUPPORT"
+        },
+        {
+          "id": 418505,
+          "cents": 33900,
+          "purpose": "MASCOT CLEANING",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "program": "FIRE SAFETY EDUCATION"
+        },
+        {
+          "id": 469493,
+          "cents": 28250,
+          "purpose": "MASCOT CLEANING",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "program": "SPORT DEVELOPMENT EVENTS"
+        },
+        {
+          "id": 554903,
+          "cents": 43734,
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE",
+          "merchant": "LOONIE TIMES INC",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 565227,
+          "cents": 74015,
+          "purpose": "MASCOT REPAIRS",
+          "merchant": "BAM MASCOTS INC.",
+          "program": "ALS OPERATIONS"
+        },
+        {
+          "id": 576801,
+          "cents": 30849,
+          "purpose": "MASCOT UNIFORM REPAIR",
+          "merchant": "OUTDOOR OUTFITS LTD",
+          "program": "ALS OPERATIONS"
+        },
+        {
+          "id": 588296,
+          "cents": 70098,
+          "purpose": "TREE MASCOT- DELIVERY,CLEANING, STORAGE FEE",
+          "merchant": "LOONIE TIMES INC",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        },
+        {
+          "id": 631244,
+          "cents": 128255,
+          "purpose": "CLEANING/REPAIR OF SPARKY MASCOT FOR PUB ED CNE EVENT",
+          "merchant": "SUGAR'S MASCOT COSTUME",
+          "program": "FIRE SAFETY EDUCATION"
+        },
+        {
+          "id": 660507,
+          "cents": 78117,
+          "purpose": "TREE MASCOT DELIVERY, CLEANING, STORAGE FEE",
+          "merchant": "LOONIE TIMES INC",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

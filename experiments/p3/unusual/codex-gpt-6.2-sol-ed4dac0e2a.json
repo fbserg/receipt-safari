@@ -1,0 +1,271 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:28:06.359757+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(bagpipes OR llama OR alpaca OR beehive OR falconry OR dinosaur OR hearse OR exorcism OR bouncy OR taxidermy OR unicycle OR Zamboni OR puppets OR mannequin OR karaoke OR fireworks OR \\\"escape room\\\" OR \\\"goat yoga\\\")') AND cents > 0 ORDER BY cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(bagpipes OR llama OR alpaca OR beehive OR falconry OR dinosaur OR hearse OR exorcism OR bouncy OR taxidermy OR unicycle OR Zamboni OR puppets OR mannequin OR karaoke OR fireworks OR \"escape room\" OR \"goat yoga\")') AND cents > 0 ORDER BY cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 346478,
+          "transaction_date": "2018-07-18 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CONCEPT FIATLUX INC",
+          "purpose": "CANADA DAY FIREWORKS CHANGE DUE TO CONSTRUCTION",
+          "program": "AC CE SQUARES",
+          "currency": "CAD",
+          "cents": 452000
+        },
+        {
+          "id": 513132,
+          "transaction_date": "2021-10-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GORILA FITNESS QC CAN",
+          "purpose": "RUBBER MATS, HP ZOO, LLAMA PEN, ORDER # 1000021443",
+          "program": "HIGH PARK-ANIMAL DISPLAY",
+          "currency": "CAD",
+          "cents": 451944
+        },
+        {
+          "id": 259988,
+          "transaction_date": "2016-12-01 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SQ *TRIBRO GROUP",
+          "purpose": "SPRAY FOAM ZAMBONI SHED",
+          "program": null,
+          "currency": "CAD",
+          "cents": 298885
+        },
+        {
+          "id": 191977,
+          "transaction_date": "2015-08-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LATEC INSTRUMENTS INC",
+          "purpose": "ACTUATOR FOR ZAMBONI ICE LEVELLING SYSTEM FOR EY",
+          "program": null,
+          "currency": "CAD",
+          "cents": 293800
+        },
+        {
+          "id": 259992,
+          "transaction_date": "2016-12-07 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LATEC INSTRUMENTS INC.",
+          "purpose": "REPAIRS TO LEVELLING SYSTEM OF ZAMBONI",
+          "program": null,
+          "currency": "CAD",
+          "cents": 293800
+        },
+        {
+          "id": 616607,
+          "transaction_date": "2023-06-07 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "IN  STACKT PROPERTIES",
+          "purpose": "**MORE**  AUGUST KARAOKE ACTIVATION DEPOSIT -",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD",
+          "cents": 290975
+        },
+        {
+          "id": 242976,
+          "transaction_date": "2016-08-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "JOHNSTON INDUSTRIAL PL",
+          "purpose": "BUILDING MATERIAL DIEPPE ZAMBONI SHED",
+          "program": null,
+          "currency": "CAD",
+          "cents": 287241
+        },
+        {
+          "id": 440784,
+          "transaction_date": "2020-02-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "NCH CANADA INC",
+          "purpose": "ZAMBONI HYDRAULIC FLUID",
+          "program": "S-CENTRAL AIRS-OPERATIONS",
+          "currency": "CAD",
+          "cents": 278003
+        },
+        {
+          "id": 702781,
+          "transaction_date": "2024-08-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FERRIS FUEL SYSTEMS",
+          "purpose": "NEW NATURAL GAS TANKS ZAMBONI",
+          "program": "S-CENTRAL AIRS-OPERATIONS",
+          "currency": "CAD",
+          "cents": 256107
+        },
+        {
+          "id": 432831,
+          "transaction_date": "2019-12-18 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "BEST BUY #977",
+          "purpose": "PURCHASE OF 2 TV'S, 2 KARAOKE MACHINS, 2 PORTABLE SPEAKERS, 1 TV MOUNTING STAND FOR CLIENTS AT SEATON HOUSE & JUNCION PL",
+          "program": "SEATON HOUSE DONATION",
+          "currency": "CAD",
+          "cents": 235937
+        },
+        {
+          "id": 247561,
+          "transaction_date": "2016-09-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "JOHNSTON INDUSTRIAL PL",
+          "purpose": "BUILDING MATERIAL DIEPPE ZAMBONI SHED",
+          "program": null,
+          "currency": "CAD",
+          "cents": 234317
+        },
+        {
+          "id": 413877,
+          "transaction_date": "2019-08-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CHECKERS FUN FACTORY I",
+          "purpose": "BOUNCY CASTLE AND CARNIVAL GAMES",
+          "program": "SUMMER CAMPS - ANTIBES CC",
+          "currency": "CAD",
+          "cents": 230000
+        },
+        {
+          "id": 488668,
+          "transaction_date": "2021-02-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FENMAR DIESEL &",
+          "purpose": "ZAMBONI PUMP REPAIRS",
+          "program": "LEDBURY PARK-OPERATIONS",
+          "currency": "CAD",
+          "cents": 223627
+        },
+        {
+          "id": 312721,
+          "transaction_date": "2017-12-14 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "J  J TRAILERS MANUFACT",
+          "purpose": "ZAMBONI TRAILER REPAIR",
+          "program": "S-CENTRAL AIRS-OPERATIONS",
+          "currency": "CAD",
+          "cents": 215502
+        },
+        {
+          "id": 316293,
+          "transaction_date": "2018-01-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "J  J TRAILERS MANUFACT",
+          "purpose": "ZAMBONI TRAILER REPAIR",
+          "program": "S-CENTRAL AIRS-OPERATIONS",
+          "currency": "CAD",
+          "cents": 200000
+        },
+        {
+          "id": 235553,
+          "transaction_date": "2016-07-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WINTERGREEN LEARNING M",
+          "purpose": "CARPETS, PUPPETS, FITNESS CUBES",
+          "program": null,
+          "currency": "CAD",
+          "cents": 199804
+        },
+        {
+          "id": 722124,
+          "transaction_date": "2024-11-07 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "HUMIMIC MEDICAL LLC",
+          "purpose": "MANNEQUIN",
+          "program": "OPS - SERVICE DISTRICT 5",
+          "currency": "CAD",
+          "cents": 198983
+        },
+        {
+          "id": 651463,
+          "transaction_date": "2023-11-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "HOME KARAOKE",
+          "purpose": "KARAOKE MACHINE SET",
+          "program": "PARKWAY FOREST- PRGM SUPPORT CR",
+          "currency": "CAD",
+          "cents": 180574
+        },
+        {
+          "id": 633699,
+          "transaction_date": "2023-09-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "BOUNCE 123",
+          "purpose": "BOUNCY CASTLE RENTAL",
+          "program": "ST MARCELLUS-COMM CTR-PRGM SUPPORT",
+          "currency": "CAD",
+          "cents": 171082
+        },
+        {
+          "id": 370506,
+          "transaction_date": "2018-12-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ASTRO AUTOMOTIVE",
+          "purpose": "SHORT BLOCK REPAIR ON ZAMBONI",
+          "program": "FACILITY OPERATIONS - PARK LAWN",
+          "currency": "CAD",
+          "cents": 169500
+        },
+        {
+          "id": 298431,
+          "transaction_date": "2017-08-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE MAIN EVENT",
+          "purpose": "BOUNCY CASTLE, GIANT CONNECT 4, DUNK TANK",
+          "program": "ST MARCELLUS CS-SUMMER CAMPS",
+          "currency": "CAD",
+          "cents": 165000
+        },
+        {
+          "id": 241887,
+          "transaction_date": "2016-08-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "FUELS OF THE FUTURE",
+          "purpose": "CYLINDER TEST FOR ZAMBONI",
+          "program": null,
+          "currency": "CAD",
+          "cents": 164980
+        },
+        {
+          "id": 483758,
+          "transaction_date": "2021-02-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ROYAL RADIATOR & AC SE",
+          "purpose": "ZAMBONI RAD RECORE",
+          "program": "S-CENTRAL AIRS-OPERATIONS",
+          "currency": "CAD",
+          "cents": 158765
+        },
+        {
+          "id": 312724,
+          "transaction_date": "2017-12-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "J  J TRAILERS MANUFACT",
+          "purpose": "ZAMBONI TRAILER REPAIR",
+          "program": "S-CENTRAL AIRS-OPERATIONS",
+          "currency": "CAD",
+          "cents": 155549
+        },
+        {
+          "id": 25651,
+          "transaction_date": "2011-08-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE MAIN EVENT FUN GAM",
+          "purpose": "dunk tank,bouncy castle,cotton candy machine-renta",
+          "program": "BLOORDALE CS-SUMR CA",
+          "currency": "CAD",
+          "cents": 153892
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

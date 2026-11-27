@@ -1,0 +1,271 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:24:05.428231+00:00",
+  "prompt": "Find something suspicious in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT MIN(id) AS id, transaction_date, division, merchant, purpose, currency, cents, COUNT(*) AS matching_charges FROM expenses WHERE cents >= 100000 GROUP BY transaction_date, division, merchant, purpose, currency, cents HAVING COUNT(*) > 1 ORDER BY cents * (COUNT(*) - 1) DESC, id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT MIN(id) AS id, transaction_date, division, merchant, purpose, currency, cents, COUNT(*) AS matching_charges FROM expenses WHERE cents >= 100000 GROUP BY transaction_date, division, merchant, purpose, currency, cents HAVING COUNT(*) > 1 ORDER BY cents * (COUNT(*) - 1) DESC, id LIMIT 25",
+      "rows": [
+        {
+          "id": 147310,
+          "transaction_date": "2014-08-19 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "SERVICEONTARIO-034",
+          "purpose": "VEHICLE LICENSE RENEWAL",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 15
+        },
+        {
+          "id": 807793,
+          "transaction_date": "2025-11-18 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO TSD SO TORONTO-TRI",
+          "purpose": "RENEWAL STICKERS/LICENSE REPLACEMENTS/STICKER REPLACEMENTS",
+          "currency": "CAD",
+          "cents": 469300,
+          "matching_charges": 29
+        },
+        {
+          "id": 470686,
+          "transaction_date": "2020-10-23 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS SERVICEONTARIO",
+          "purpose": "P10 VEHICLE PLATE RENEWAL",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 8
+        },
+        {
+          "id": 725085,
+          "transaction_date": "2024-11-28 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO TSD SO TO DANFORTH",
+          "purpose": "NOVEMBER RENEWAL STICKERS/LICENSE REPLACEMENTS/STICKER REPLACEMENTS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 8
+        },
+        {
+          "id": 147999,
+          "transaction_date": "2014-08-15 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "SERVICEONTARIO-034",
+          "purpose": "VEHICLE LICENSE RENEWAL",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 6
+        },
+        {
+          "id": 165082,
+          "transaction_date": "2015-01-21 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "SERVICEONTARIO-034",
+          "purpose": "VEHICLE LICENSE RENEWAL",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 6
+        },
+        {
+          "id": 725090,
+          "transaction_date": "2024-11-29 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO TSD SO TO DANFORTH",
+          "purpose": "NOVEMBER RENEWAL STICKERS/LICENSE REPLACEMENTS/STICKER REPLACEMENTS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 6
+        },
+        {
+          "id": 805352,
+          "transaction_date": "2025-11-12 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO TSD SO TORONTO-TRI",
+          "purpose": "RENEWAL STICKERS/LICENSE REPLACEMENTS/STICKER REPLACEMENTS",
+          "currency": "CAD",
+          "cents": 996500,
+          "matching_charges": 6
+        },
+        {
+          "id": 453440,
+          "transaction_date": "2020-04-23 00:00:00",
+          "division": "PURCHASING & MATERIALS MANAGEMENT",
+          "merchant": "AMG MEDICAL INC",
+          "purpose": "INFRARED THERMOMETERS FOR MM&S COVID STOCK REF:PO#6050498",
+          "currency": "CAD",
+          "cents": 4972000,
+          "matching_charges": 2
+        },
+        {
+          "id": 265495,
+          "transaction_date": "2017-02-07 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINISTRATION",
+          "merchant": "TORONTO PLAZA HOTEL",
+          "purpose": "CLIENT - EMERGENCY SHELTER FOR HOMELESS",
+          "currency": "CAD",
+          "cents": 2400000,
+          "matching_charges": 3
+        },
+        {
+          "id": 165102,
+          "transaction_date": "2015-01-22 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "SERVICEONTARIO-034",
+          "purpose": "VEHICLE LICENSE RENEWAL",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 5
+        },
+        {
+          "id": 243106,
+          "transaction_date": "2016-08-28 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO LAKESHORE",
+          "purpose": "VEHICLE PLATE RENEWALS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 5
+        },
+        {
+          "id": 636144,
+          "transaction_date": "2023-09-06 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS-SO WIARTON",
+          "purpose": "P9: REPLACEMENT STICKERS, PLATES, OWNERSHIPS, RENEWAL STICKERS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 5
+        },
+        {
+          "id": 636157,
+          "transaction_date": "2023-09-07 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO SHELBURNE",
+          "purpose": "P9: REPLACEMENT STICKERS, PLATES, OWNERSHIPS, RENEWAL STICKERS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 5
+        },
+        {
+          "id": 661035,
+          "transaction_date": "2024-01-16 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO TSD SO TO DANFORTH",
+          "purpose": "P01: RENEWAL STICKERS, REPLACEMENT STICKER, AND REPLACEMENT PLATES",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 5
+        },
+        {
+          "id": 786727,
+          "transaction_date": "2025-08-05 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO TSD SO TO DANFORTH",
+          "purpose": "RENEWAL STICKERS/LICENSE REPLACEMENTS/STICKER REPLACEMENTS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 5
+        },
+        {
+          "id": 786738,
+          "transaction_date": "2025-08-07 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO TSD SO TO DANFORTH",
+          "purpose": "RENEWAL STICKERS/LICENSE REPLACEMENTS/STICKER REPLACEMENTS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 5
+        },
+        {
+          "id": 154134,
+          "transaction_date": "2014-10-06 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "SERVICEONTARIO-034",
+          "purpose": "VEHICLE LICENSE RENEWAL",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 192127,
+          "transaction_date": "2015-08-18 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO LAKESHORE",
+          "purpose": "VEHICLE PLATE RENEWALS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 192164,
+          "transaction_date": "2015-08-25 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO LAKESHORE",
+          "purpose": "VEHICLE PLATE RENEWALS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 200575,
+          "transaction_date": "2015-10-03 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO LAKESHORE",
+          "purpose": "VEHICLE PLATE REVEWALS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 200593,
+          "transaction_date": "2015-10-07 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO LAKESHORE",
+          "purpose": "VEHICLE PLATE REVEWALS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 200608,
+          "transaction_date": "2015-10-14 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO LAKESHORE",
+          "purpose": "VEHICLE PLATE RENEWALS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 212416,
+          "transaction_date": "2016-01-22 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO LAKESHORE",
+          "purpose": "VEHICLE PLATE RENEWALS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 212429,
+          "transaction_date": "2016-01-25 00:00:00",
+          "division": "FLEET SERVICES",
+          "merchant": "MTO RUS - SO LAKESHORE",
+          "purpose": "VEHICLE PLATE RENEWALS",
+          "currency": "CAD",
+          "cents": 1000000,
+          "matching_charges": 4
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

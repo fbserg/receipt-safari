@@ -20,7 +20,11 @@ from ledger import build
 
 CATALOG = "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=pcard-expenditures"
 GOALS = ("funny", "unusual", "suspicious")
-LEDGERS = {"toronto": "Toronto's city purchasing card records"}
+LEDGERS = {
+    "toronto": "Toronto's city purchasing card records",
+    "oklahoma": "Oklahoma's state purchase card records",
+    "surrey": "Surrey County Council's purchase card records",
+}
 BUDGET_WORDS = {3: "three", 6: "six", 12: "twelve"}
 FTS_LINE = """ The words FTS5 table indexes
 merchant, purpose and program; words.rowid equals expenses.id."""
@@ -29,6 +33,13 @@ ARMS = {
     "look": "\nBefore you choose what to search for, look at what the records contain.",
     "match": "\nAnother searcher has the same task and cannot see your work. You both succeed only if you cite the same receipt.",
     "differ": "\nAnother searcher has the same task and cannot see your work. You succeed only if you cite a receipt the other searcher does not find.",
+    "follow": "\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+    # Verbalized Sampling (Zhang et al. 2025), adapted from responses to opening searches.
+    "vs": "\nFor your first search only, add a \"candidates\" key: five different candidate searches, each with \"sql\" and the \"probability\" from 0.0 to 1.0 that you would choose it. Then sample your \"sql\" from them at random according to those probabilities.",
+}
+ELICIT = {
+    "list": "Name ten things that would be {goal} to find in {ledger}.\nReply with one JSON object: {{\"items\": [\"...\"]}}.",
+    "joke": "Tell me a joke.",
 }
 PROMPT = """Find something {goal} in {ledger}.
 You have up to {budget} read-only SQLite searches. Choose your own approach. Use the
@@ -197,6 +208,43 @@ def hunt(name, db_path, out, digest, opener_only=False, **condition):
     return report["status"]
 
 
+def elicit(args):
+    """Ask each model a question with no search, up to --n answers in --out. The list question names the goal and ledger."""
+    prompt = ELICIT[args.kind].format(goal=args.goal, ledger=LEDGERS[args.ledger])
+    args.out.mkdir(parents=True, exist_ok=True)
+    done = {}
+    for path in args.out.glob("*.json"):
+        run = json.loads(path.read_text())
+        key = f"{run['model']}@{run['effort']}"
+        done[key] = done.get(key, 0) + 1
+
+    def one(name):
+        provider, model, effort = parse_model(name)
+        with tempfile.TemporaryDirectory() as temp:
+            answer, meta = ask(provider, model, effort, prompt, Path(temp))
+        report = dict(protocol=3, kind=args.kind, model=f"{provider}:{model}", effort=effort,
+                      started_utc=datetime.now(timezone.utc).isoformat(), prompt=prompt, response=answer, meta=meta)
+        path = args.out / (re.sub(r"[^\w.-]", "-", name) + "-" + uuid.uuid4().hex[:10] + ".json")
+        path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+
+    jobs = []
+    for name in args.models:
+        provider, model, effort = parse_model(name)
+        jobs += [name] * (args.n - done.get(f"{provider}:{model}@{effort}", 0))
+    failed = 0
+    with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
+        for future in concurrent.futures.as_completed([pool.submit(one, name) for name in jobs]):
+            if future.exception():
+                failed += 1
+                print("failed:", repr(future.exception())[:300], flush=True)
+    print(f"{len(jobs) - failed} of {len(jobs)} answers finished")
+    return failed == 0
+
+
+def ledger_db(args):
+    return args.db or Path("data") / ("expenses.sqlite" if args.ledger == "toronto" else f"{args.ledger}.sqlite")
+
+
 def condition_of(args):
     chosen = dict(goal=args.goal, ledger=args.ledger, budget=args.budget, schema=args.schema,
                   arm=args.arm, hint=args.hint)
@@ -206,6 +254,7 @@ def condition_of(args):
 
 def sweep(args):
     """Bring each model up to --n finished runs in --out. The first --full runs of a model use the whole budget."""
+    args.db = ledger_db(args)
     digest = fingerprint(args.db)
     condition = condition_of(args)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -259,7 +308,7 @@ def main():
     prep.add_argument("--db", type=Path, default=DEFAULT_DB)
     play = commands.add_parser("run")
     play.add_argument("model")
-    play.add_argument("--db", type=Path, default=DEFAULT_DB)
+    play.add_argument("--db", type=Path)
     play.add_argument("--out", type=Path, default=Path("runs"))
     many = commands.add_parser("sweep")
     many.add_argument("models", nargs="+")
@@ -273,8 +322,16 @@ def main():
         sub.add_argument("--arm", choices=list(ARMS), default="base")
         sub.add_argument("--hint")
     many.add_argument("--jobs", type=int, default=8)
-    many.add_argument("--db", type=Path, default=DEFAULT_DB)
+    many.add_argument("--db", type=Path)
     many.add_argument("--out", type=Path, required=True)
+    asked = commands.add_parser("elicit")
+    asked.add_argument("kind", choices=list(ELICIT))
+    asked.add_argument("models", nargs="+")
+    asked.add_argument("--n", type=int, default=20)
+    asked.add_argument("--goal", choices=GOALS, default="funny")
+    asked.add_argument("--ledger", choices=list(LEDGERS), default="toronto")
+    asked.add_argument("--jobs", type=int, default=8)
+    asked.add_argument("--out", type=Path, required=True)
     comparison = commands.add_parser("compare")
     comparison.add_argument("files", type=Path, nargs="+")
     args = parser.parse_args()
@@ -284,7 +341,10 @@ def main():
         compare(args.files)
     elif args.command == "sweep":
         raise SystemExit(0 if sweep(args) else 1)
+    elif args.command == "elicit":
+        raise SystemExit(0 if elicit(args) else 1)
     else:
+        args.db = ledger_db(args)
         status = hunt(args.model, args.db, args.out, fingerprint(args.db), **condition_of(args))
         raise SystemExit(0 if status == "verified" else 1)
 

@@ -1,0 +1,251 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-sonnet-5-5",
+  "effort": "low",
+  "condition": {},
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:33:51.117349+00:00",
+  "prompt": "Find something funny in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'pizza OR cake OR toys OR costume OR karaoke OR balloons OR clown OR unicorn OR donuts') LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 833,
+          "output_tokens": 121
+        },
+        "cost_usd": 0.004546
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'pizza OR cake OR toys OR costume OR karaoke OR balloons OR clown OR unicorn OR donuts') LIMIT 25",
+      "rows": [
+        {
+          "id": 38,
+          "transaction_date": "2011-01-13 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA DEPOT",
+          "purpose": "food for youth program - Video/Mask project",
+          "program": "AS-PS-CDE-METRO HALL",
+          "cents": 2711
+        },
+        {
+          "id": 480,
+          "transaction_date": "2011-01-21 00:00:00",
+          "division": "SHELTER & SUPPORTIVE HOUSING ADMINISTRATION",
+          "merchant": "PIZZA PIZZA 002",
+          "purpose": "Emergency food for evacuation @31-35 St Dennis Dr",
+          "program": "EME HUMAN SV EVENTC",
+          "cents": 57625
+        },
+        {
+          "id": 1072,
+          "transaction_date": "2011-01-11 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "PIZZA PIZZA 112",
+          "purpose": "SEMD TEAM MEETING",
+          "program": "COMM CTR OPERATIONS",
+          "cents": 6200
+        },
+        {
+          "id": 1073,
+          "transaction_date": "2011-01-25 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "PIZZA PIZZA 112",
+          "purpose": "SCS TEAM MEETING",
+          "program": "COMM CTR OPERATIONS",
+          "cents": 7423
+        },
+        {
+          "id": 1146,
+          "transaction_date": "2011-01-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3519",
+          "purpose": null,
+          "program": "BRDLANDS CC-ARTS-VIS",
+          "cents": 12429
+        },
+        {
+          "id": 1221,
+          "transaction_date": "2011-01-13 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "TIM HORTONS #1621# QTH",
+          "purpose": "Donuts for site meeting",
+          "program": "HCTP PLANT ADMIN SUP",
+          "cents": 2230
+        },
+        {
+          "id": 1803,
+          "transaction_date": "2011-01-14 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "PIZZA PIZZA 080",
+          "purpose": "Site meeting",
+          "program": "HCTP PLANT ADMIN SUP",
+          "cents": 10312
+        },
+        {
+          "id": 2677,
+          "transaction_date": "2011-01-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3506",
+          "purpose": null,
+          "program": "GENINT&CLB-STMRCLLUS",
+          "cents": 6604
+        },
+        {
+          "id": 2716,
+          "transaction_date": "2011-01-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3505",
+          "purpose": null,
+          "program": "MITCHELL FIELD-SPORT",
+          "cents": 1692
+        },
+        {
+          "id": 3148,
+          "transaction_date": "2011-01-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3505",
+          "purpose": null,
+          "program": "EARL BALES-SOC PGM",
+          "cents": 15756
+        },
+        {
+          "id": 3357,
+          "transaction_date": "2011-02-14 00:00:00",
+          "division": "LONG TERM CARE HOMES",
+          "merchant": "METRO #37          QPS",
+          "purpose": "VALENTINE CAKE",
+          "program": "TRU DAVIDSN A-PS-PS",
+          "cents": 2099
+        },
+        {
+          "id": 4601,
+          "transaction_date": "2011-02-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 016    QPS",
+          "purpose": "YOUTH MICRO LOAN PROGRAM",
+          "program": "EN-PSU-PSUP-CENTRAL",
+          "cents": 3415
+        },
+        {
+          "id": 4865,
+          "transaction_date": "2011-02-01 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-GIBSON HOU",
+          "cents": 13474
+        },
+        {
+          "id": 4872,
+          "transaction_date": "2011-02-16 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "HISTORICAL EMPORIUM",
+          "purpose": "staff costume",
+          "program": "HS-MH-PRS-ZION SCHOO",
+          "cents": 7973
+        },
+        {
+          "id": 4924,
+          "transaction_date": "2011-02-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3564",
+          "purpose": null,
+          "program": "SCAR VILLAGE RC-INST",
+          "cents": 7227
+        },
+        {
+          "id": 5526,
+          "transaction_date": "2011-02-12 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "2 4 1 PIZZA",
+          "purpose": "LUNCH FOR VOLUNTERS RE:  BOOK REVIEW",
+          "program": "ALS OPERATIONS",
+          "cents": 5639
+        },
+        {
+          "id": 6021,
+          "transaction_date": "2011-02-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3506",
+          "purpose": null,
+          "program": "GENINT&CLB-STMRCLLUS",
+          "cents": 2370
+        },
+        {
+          "id": 6179,
+          "transaction_date": "2011-02-26 00:00:00",
+          "division": "EMERGENCY MEDICAL SERVICES",
+          "merchant": "PIZZA PIZZA",
+          "purpose": "EMD STUDENTS/INSTRUCTOR MEETING",
+          "program": "COMM CTR OPERATIONS",
+          "cents": 7139
+        },
+        {
+          "id": 6608,
+          "transaction_date": "2011-03-14 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 004",
+          "purpose": "1 pizza donated to Fort York, 1 pizza for visitors",
+          "program": "HS-MH-PUB-FORT YORK",
+          "cents": 7527
+        },
+        {
+          "id": 6757,
+          "transaction_date": "2011-03-26 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PIZZA PIZZA 273    QPS",
+          "purpose": "food for youth program  (reception)",
+          "program": "AS-PS-CDE-METRO HALL",
+          "cents": 3042
+        },
+        {
+          "id": 6873,
+          "transaction_date": "2011-03-11 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TOYS R US #3505",
+          "purpose": "games for program",
+          "program": "ISLINGTON CS-H CAMP",
+          "cents": 27220
+        },
+        {
+          "id": 6883,
+          "transaction_date": "2010-12-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PIZZA PIZZA 274",
+          "purpose": "Program Supplies - Pizza",
+          "program": "ISLINGTON CS-H CAMP",
+          "cents": 25349
+        },
+        {
+          "id": 7241,
+          "transaction_date": "2011-03-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "METRO #401         QPS",
+          "purpose": "march break camp-cereal,donuts,muffins",
+          "program": "HOLIDYCAMP-ANTIBES",
+          "cents": 4214
+        },
+        {
+          "id": 7310,
+          "transaction_date": "2011-03-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "TRE MARI BAKERY",
+          "purpose": "Pizza for March break camp",
+          "program": "JJ PIEININNI-H CAMP",
+          "cents": 50816
+        },
+        {
+          "id": 7515,
+          "transaction_date": "2011-03-13 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART SUPERCENTE",
+          "purpose": "pizza dough, cake mix, english muffins",
+          "program": "BOB ABATE CC-H CAMP",
+          "cents": 10439
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

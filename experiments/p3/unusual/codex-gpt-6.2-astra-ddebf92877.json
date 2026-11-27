@@ -1,0 +1,246 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:28:19.415017+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, purpose, merchant, division, program, currency FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'unicycle OR taxidermy OR mannequin OR costume OR mascot OR puppet OR falcon OR goat OR llama OR alpaca OR beehive OR worms OR crickets OR leeches OR skeleton OR dinosaur') ORDER BY length(purpose) DESC, id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, purpose, merchant, division, program, currency FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'unicycle OR taxidermy OR mannequin OR costume OR mascot OR puppet OR falcon OR goat OR llama OR alpaca OR beehive OR worms OR crickets OR leeches OR skeleton OR dinosaur') ORDER BY length(purpose) DESC, id LIMIT 25",
+      "rows": [
+        {
+          "id": 811223,
+          "cents": 151457,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD"
+        },
+        {
+          "id": 551756,
+          "cents": 12639,
+          "purpose": "RAISINS  CHOCO SYRUP GUMMY WORMS SNACK BAGS SANDWICH BAGS OREOS BEANS COKE PEPPERS STRAWBERRIES",
+          "merchant": "NOFRILLS NICK'S #1399",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "LAMOREAUX SS-SUMMER CAMPS",
+          "currency": "CAD"
+        },
+        {
+          "id": 577947,
+          "cents": 40734,
+          "purpose": "DINOSAUR EGG SENSORY TOYS, MAGNETIC RUN MARBLE BLOCK SENSARY TOY, LOOK FOR THE LORAX BOOK",
+          "merchant": "AMZN MKTP CA H26AQ2C92",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "NORTH - GENERAL REGION - INTEGRATION SER",
+          "currency": "CAD"
+        },
+        {
+          "id": 776499,
+          "cents": 154825,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT & CLIMATE",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD"
+        },
+        {
+          "id": 783717,
+          "cents": 149386,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT & CLIMATE",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD"
+        },
+        {
+          "id": 798888,
+          "cents": 260364,
+          "purpose": "RAIN BIRD CONTROLLERS FALCON ROTOR SPRINKLERS NIPPLES PRESSURE REGULATING STEM SPRINK",
+          "merchant": "DJ RAIN  CO LTD",
+          "division": "PARKS AND RECREATION",
+          "program": "ALNESS YD-TRADES",
+          "currency": "CAD"
+        },
+        {
+          "id": 718132,
+          "cents": 124047,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT & ENERGY",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD"
+        },
+        {
+          "id": 718133,
+          "cents": 124047,
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "merchant": "LOONIE TIMES INC",
+          "division": "ENVIRONMENT & ENERGY",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD"
+        },
+        {
+          "id": 770010,
+          "cents": 10851,
+          "purpose": "FREEZIES, TABLE CLOTH, GUMMY WORMS, TAPE, FELT, AIR DRY CLAY, FROSTING ETC.",
+          "merchant": "DOLLARAMA #1407",
+          "division": "PARKS AND RECREATION",
+          "program": "TRACE MANES COMPLEX-SUMMER CAMPS",
+          "currency": "CAD"
+        },
+        {
+          "id": 773432,
+          "cents": 8080,
+          "purpose": "TWINE, MARKERS, CRAFT WIRE, DINOSAUR TOYS, ERASERS, STICKERS, WATERCOLOUR",
+          "merchant": "DOLLARAMA #0988",
+          "division": "PARKS AND RECREATION",
+          "program": "GOULDING CC-SUMMER CAMPS",
+          "currency": "CAD"
+        },
+        {
+          "id": 789755,
+          "cents": 8560,
+          "purpose": "STORAGE BINS, SKELETON HAND, SPIDER WEB, CHAINS FOR HALLOWEEN DECORATION",
+          "merchant": "DOLLARAMA #1292",
+          "division": "PARKS AND RECREATION",
+          "program": "MCCORMICK RC-SOCIAL PRGM",
+          "currency": "CAD"
+        },
+        {
+          "id": 714563,
+          "cents": 9549,
+          "purpose": "GARLAND, PINE CONES, SPIDER WED,SKELETON, TREE DECOR, SKULL, SKELETON",
+          "merchant": "DOLLARAMA # 840",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "JG ALTHOUSE CS-SPEC EVNTS",
+          "currency": "CAD"
+        },
+        {
+          "id": 766253,
+          "cents": 8808,
+          "purpose": "CLUSTER TRAINING SUPPLIES - DINOSAUR INK STAMPS COMBINED WITH CHARGE",
+          "merchant": "AMZN MKTP CA NA3469DD0",
+          "division": "PARKS AND RECREATION",
+          "program": "JS BELL CS-SUMMER CAMPS",
+          "currency": "CAD"
+        },
+        {
+          "id": 771555,
+          "cents": 4718,
+          "purpose": "CAMP# (STICKERS, TRIANGLE BANNER, BRACELETS, WRIST BANDS, DINOSAUR)",
+          "merchant": "DOLLARAMA # 386",
+          "division": "PARKS AND RECREATION",
+          "program": "RODING-SUMMER CAMPS",
+          "currency": "CAD"
+        },
+        {
+          "id": 615145,
+          "cents": 9831,
+          "purpose": "ACTIVITY BOOK MESH TOTE BAG PUZZLE BOOK BADMINTON DINOSAUR PENCILS",
+          "merchant": "DOLLARAMA # 447",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "AFTERSCHOOL RECREATION CARE 2",
+          "currency": "CAD"
+        },
+        {
+          "id": 634389,
+          "cents": 13558,
+          "purpose": "COSTUME AND DECORATIONS FOR FULL TIME AND PART TIME TRAINING EVENT",
+          "merchant": "WWW.PARTYCITY.CA",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "AFTERSCHOOL RECREATION CARE 4",
+          "currency": "CAD"
+        },
+        {
+          "id": 795262,
+          "cents": 2879,
+          "purpose": "HALL SKELETON HALL LIGHT SET MEGA PACK BALLOONS GHOSTLY CHOCOALTE",
+          "merchant": "DOLLARAMA #1182",
+          "division": "PARKS AND RECREATION",
+          "program": "SPECIAL EVENTS - ST LAWRENCE CRC",
+          "currency": "CAD"
+        },
+        {
+          "id": 500143,
+          "cents": 5629,
+          "purpose": "BAKING SODA, OREO COOKIES, FLOUR, GUMMY WORMS, CHOCOLATE PUDDING",
+          "merchant": "WAL-MART #3001",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "SCAR CIVIC CTR-SPEC NEEDS",
+          "currency": "CAD"
+        },
+        {
+          "id": 775027,
+          "cents": 1965,
+          "purpose": "SCIENCE CAMP SUPPLIES SUCH AS DIRT AND WORMS FOR JOHN ENGLISH CS",
+          "merchant": "DOLLARAMA #1047",
+          "division": "PARKS AND RECREATION",
+          "program": "JOHN ENGLISH CS-SUMMER CAMPS",
+          "currency": "CAD"
+        },
+        {
+          "id": 705754,
+          "cents": 19998,
+          "purpose": "PINK TOOL SET, ACRYLIC UV NAIL KIT, HAIRDRESSING MANNEQUIN HEAD",
+          "merchant": "AMZN MKTP CA RU26T86V0",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "QA HIGH FIVE PROGRAM",
+          "currency": "CAD"
+        },
+        {
+          "id": 715722,
+          "cents": 8017,
+          "purpose": "HALLOWEEN PARTY MATERIALS FOR CUPCAKES, SPRINKLES, GUMMIE WORMS",
+          "merchant": "BULK BARN 641 MISSISSA",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "program": "BLOORDALE-COMM CTR-PRGM SUPPORT",
+          "currency": "CAD"
+        },
+        {
+          "id": 773876,
+          "cents": 21684,
+          "purpose": "FOOD SUPPLIES FOR CAMP - HERSHEY CHIPS, GUMMY WORMS, SALSA ETC.",
+          "merchant": "NO FRILL'S #1306",
+          "division": "PARKS AND RECREATION",
+          "program": "JS BELL CS-SUMMER CAMPS",
+          "currency": "CAD"
+        },
+        {
+          "id": 756791,
+          "cents": 14153,
+          "purpose": "EASTER EGGS STICKERS PLASTIC CUPS FINGER PUPPET KIT HEADBANDS",
+          "merchant": "DOLLARAMA # 447",
+          "division": "PARKS AND RECREATION",
+          "program": null,
+          "currency": "CAD"
+        },
+        {
+          "id": 760226,
+          "cents": 2832,
+          "purpose": "PROGRAM SUPPLIES FOR SCIENCE PROGRAM INCLUDING DIRT AND WORMS",
+          "merchant": "DOLLARAMA #1627",
+          "division": "PARKS AND RECREATION",
+          "program": "PARKLAWN CS-ARTS-VISL/PERF",
+          "currency": "CAD"
+        },
+        {
+          "id": 768800,
+          "cents": 15438,
+          "purpose": "GUMMY WORMS FOR COOKING CRAFT, KIDDIE POOLS FOR SPECIAL EVENT",
+          "merchant": "WAL-MART # 3031",
+          "division": "PARKS AND RECREATION",
+          "program": "RS-TOR ISL-CAMP - SUMMER CAMPS",
+          "currency": "CAD"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

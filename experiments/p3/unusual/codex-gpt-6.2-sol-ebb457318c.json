@@ -1,0 +1,296 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:27:43.704577+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(taxidermy OR mannequin OR coffin OR hearse OR \\\"escape room\\\" OR \\\"fog machine\\\" OR \\\"rubber duck\\\" OR \\\"fake blood\\\" OR \\\"disco ball\\\" OR \\\"lie detector\\\" OR \\\"zombie\\\" OR \\\"costume\\\" OR \\\"beehive\\\")') ORDER BY CASE WHEN lower(purpose) LIKE '%costume%' THEN 1 ELSE 0 END, abs(cents) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(taxidermy OR mannequin OR coffin OR hearse OR \"escape room\" OR \"fog machine\" OR \"rubber duck\" OR \"fake blood\" OR \"disco ball\" OR \"lie detector\" OR \"zombie\" OR \"costume\" OR \"beehive\")') ORDER BY CASE WHEN lower(purpose) LIKE '%costume%' THEN 1 ELSE 0 END, abs(cents) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 722124,
+          "transaction_date": "2024-11-07 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "HUMIMIC MEDICAL LLC",
+          "purpose": "MANNEQUIN",
+          "program": "OPS - SERVICE DISTRICT 5",
+          "merchant_category": "Health Practitioners, Medical Services -",
+          "currency": "CAD",
+          "cents": 198983
+        },
+        {
+          "id": 469608,
+          "transaction_date": "2020-09-28 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "CPR-DEPOT",
+          "purpose": "RESCUE MANNEQUIN",
+          "program": "MARINE UNIT",
+          "merchant_category": "Recreation Services (Not Elsewhere Class",
+          "currency": "CAD",
+          "cents": 139189
+        },
+        {
+          "id": 729736,
+          "transaction_date": "2024-12-20 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SUPREMEDISPLAY.COM",
+          "purpose": "BLACK DEFENDERS EXHIBIT - MANNEQUIN BUSTS & STANDS",
+          "program": "MH CUR 98 AA EXHIBITION",
+          "merchant_category": "Variety Stores",
+          "currency": "CAD",
+          "cents": 117814
+        },
+        {
+          "id": 788642,
+          "transaction_date": "2025-09-16 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "CASA LOMA ESCAPESERIES",
+          "purpose": "REFUGEE RESPONSE TEAM-CASTLE LOMA ESCAPE ROOM TEAM BUILDING ACTIVITY",
+          "program": "SEATON HOUSE-SITE MANAGEMENT",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 95700
+        },
+        {
+          "id": 355505,
+          "transaction_date": "2018-09-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DESERRES.CA",
+          "purpose": "MAGNETIC MANNEQUIN, FINE ART SUPPLIES",
+          "program": "YORK CC - PRGM SUPPORT CR",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "currency": "CAD",
+          "cents": 89687
+        },
+        {
+          "id": 252469,
+          "transaction_date": "2016-10-19 00:00:00",
+          "division": "LONG TERM CARE HOMES & SERVICES",
+          "merchant": "THE HOME DEPOT #7027",
+          "purpose": "**MORE**  ZOMBIE",
+          "program": "SEVEN OAKS-MT-OA",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 86367
+        },
+        {
+          "id": 570857,
+          "transaction_date": "2022-10-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CDN TIRE STORE #00192",
+          "purpose": "SEASONAL DECOR, HALLOWEEN INFLATABLES. FOG MACHINE ETC",
+          "program": "BARBARA FRUM-ARTS-VISL/PERF",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 81913
+        },
+        {
+          "id": 788882,
+          "transaction_date": "2025-09-27 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "BEAUTY COLLECTION",
+          "purpose": "COMBS, GELS, MANNEQUIN HEAD",
+          "program": "DRIFTWOOD-SOCIAL PRGM",
+          "merchant_category": "Barber and Beauty Shops",
+          "currency": "CAD",
+          "cents": 64646
+        },
+        {
+          "id": 423154,
+          "transaction_date": "2019-10-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART # 3031",
+          "purpose": "CAKE MIX, FOG MACHINE, TREAT BAGS",
+          "program": "ELMS CS-SOCIAL PRGM",
+          "merchant_category": "Discount Stores",
+          "currency": "CAD",
+          "cents": 64597
+        },
+        {
+          "id": 504992,
+          "transaction_date": "2021-08-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA 2D2IV7Y92",
+          "purpose": "FOG MACHINE",
+          "program": "YOUTH LOUNGE - CENTENNIAL WEST",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 51500
+        },
+        {
+          "id": 715746,
+          "transaction_date": "2024-09-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "THE HOME DEPOT #7001",
+          "purpose": "FOG MACHINE",
+          "program": "RAVINE & WATERCOURSE MAINTENANCE",
+          "merchant_category": "Home Supply Warehouse",
+          "currency": "CAD",
+          "cents": 50811
+        },
+        {
+          "id": 207344,
+          "transaction_date": "2015-12-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MAKE-UP ARTIST NETWORK",
+          "purpose": "MANNEQUIN HEADS",
+          "program": null,
+          "merchant_category": "Cosmetic Stores",
+          "currency": "CAD",
+          "cents": 49502
+        },
+        {
+          "id": 639088,
+          "transaction_date": "2023-10-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "JESSICA NAILS  BEAUTY",
+          "purpose": "JNBS EMPTY MANICURE BOWLS, FULL COVERAGE CLEAR COFFIN, XL TIPS,",
+          "program": "YOUTH OUTREACH WORKER - CR-NY-9",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 44622
+        },
+        {
+          "id": 671377,
+          "transaction_date": "2024-03-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "EEXIT YORKVILLE",
+          "purpose": "ESCAPE ROOM ENTRANCE FEES",
+          "program": "YOUTH OUTREACH WORKER - CR-EY-6",
+          "merchant_category": "Recreation Services (Not Elsewhere Class",
+          "currency": "CAD",
+          "cents": 43932
+        },
+        {
+          "id": 720772,
+          "transaction_date": "2024-10-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA LJ9PL7AU3",
+          "purpose": "HAIR MANNEQUIN, COMBS, HAIR, MUGS, BOOKS, PAINT MARKERS",
+          "program": "YOUTH OUTREACH WORKER - CR-NY-2",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 40331
+        },
+        {
+          "id": 297048,
+          "transaction_date": "2017-08-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CASA LOMA ESCAPESERIES",
+          "purpose": "ADMISSIONS-ESCAPE ROOM CASE",
+          "program": "RC- CITY WIDE - YOUTH -YOUTH OUTREACH",
+          "merchant_category": "Theatrical Producers (except Motion Pict",
+          "currency": "CAD",
+          "cents": 37968
+        },
+        {
+          "id": 595191,
+          "transaction_date": "2023-03-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA H790F9PF1",
+          "purpose": "HAIR MANNEQUIN",
+          "program": "YOUTH LOUNGE - CENTENNIAL WEST",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 34345
+        },
+        {
+          "id": 478922,
+          "transaction_date": "2020-12-11 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "SUPREME DISPLAYS INC",
+          "purpose": "PSU MANNEQUIN",
+          "program": "PUBLIC SAFETY UNIT",
+          "merchant_category": "Miscellaneous and Specialty Retail Store",
+          "currency": "CAD",
+          "cents": 33787
+        },
+        {
+          "id": 565257,
+          "transaction_date": "2022-09-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA 1U7QK6PC1",
+          "purpose": "MANNEQUIN HEADS HAIR COMBS FOR BRAIDING PROGRAM",
+          "program": "JOHN INNES-SOCIAL PRGM",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 33438
+        },
+        {
+          "id": 595187,
+          "transaction_date": "2023-03-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA H739D2OY2",
+          "purpose": "HAIR MANNEQUIN",
+          "program": "YOUTH LOUNGE - CENTENNIAL WEST",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 31860
+        },
+        {
+          "id": 595190,
+          "transaction_date": "2023-03-23 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA H76JV1P21",
+          "purpose": "HAIR MANNEQUIN",
+          "program": "YOUTH LOUNGE - CENTENNIAL WEST",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 31860
+        },
+        {
+          "id": 579812,
+          "transaction_date": "2022-11-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMAZON.CA HI8I83Z61",
+          "purpose": "SKLZ D MAN TAINING DEFENSIVE MANNEQUIN",
+          "program": "FALSTAFF-PRGM SUPPORT",
+          "merchant_category": "Computer Network/Information Services",
+          "currency": "CAD",
+          "cents": 29829
+        },
+        {
+          "id": 841404,
+          "transaction_date": "2026-05-01 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "SP CLOREBEAUTY",
+          "purpose": "BOBBI BOSS MISS, ORIGIN BUNDLE, ANNIE MANNEQUIN HOLDER",
+          "program": "YOUTH LOUNGE- CW",
+          "merchant_category": "Cosmetic Stores",
+          "currency": "CAD",
+          "cents": 29385
+        },
+        {
+          "id": 409650,
+          "transaction_date": "2019-08-15 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LOOKINGGLASSADVENTURES",
+          "purpose": "CAMP TRIP TO LOOKING GLASS ESCAPE ROOM",
+          "program": "OCONNOR CC-SUMMER CAMPS",
+          "merchant_category": "Game, Toy, and Hobby Shops",
+          "currency": "CAD",
+          "cents": 28476
+        },
+        {
+          "id": 105009,
+          "transaction_date": "2013-08-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "GREEN TRADE CANADA",
+          "purpose": "MANNEQUIN FOR CHRISTMAS DISPLAY",
+          "program": "HIGH PK-PLANT PROD",
+          "merchant_category": "Stationery, Office Supplies, Printing an",
+          "currency": "CAD",
+          "cents": 28250
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

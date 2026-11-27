@@ -1,0 +1,271 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:24:15.037023+00:00",
+  "prompt": "Find something suspicious in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"personal use\\\" OR \\\"personal purchase\\\" OR \\\"personal expense\\\" OR \\\"accidental purchase\\\" OR \\\"accidental charge\\\" OR \\\"in error\\\"') AND cents > 0 ORDER BY cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"personal use\" OR \"personal purchase\" OR \"personal expense\" OR \"accidental purchase\" OR \"accidental charge\" OR \"in error\"') AND cents > 0 ORDER BY cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 674742,
+          "transaction_date": "2024-04-03 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "TORONTO EAST PHARMASAV",
+          "purpose": "PATIENT MEDS - CHARGED IN ERROR",
+          "program": "TUBERCULOSIS PROGRAM",
+          "currency": "CAD",
+          "cents": 610488
+        },
+        {
+          "id": 632446,
+          "transaction_date": "2023-09-22 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "WWW COSTCO CA",
+          "purpose": "PERSONAL PURCHASE - REFUND POSTED OCT 9, 2023",
+          "program": "TAS NORTH REGION",
+          "currency": "CAD",
+          "cents": 484767
+        },
+        {
+          "id": 258464,
+          "transaction_date": "2016-12-22 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PAYPAL *DEREK MA",
+          "purpose": "CHARGED IN ERROR",
+          "program": null,
+          "currency": "CAD",
+          "cents": 333887
+        },
+        {
+          "id": 258466,
+          "transaction_date": "2016-12-22 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PAYPAL *IMAGINARYEY",
+          "purpose": "CHARGED IN ERROR",
+          "program": null,
+          "currency": "CAD",
+          "cents": 333887
+        },
+        {
+          "id": 522957,
+          "transaction_date": "2021-12-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ONTARIO SEED HOME HARD",
+          "purpose": "CHARGED IN ERROR - IS CREDITED",
+          "program": "HUMBER VALLEY-OPERATIONS",
+          "currency": "CAD",
+          "cents": 320355
+        },
+        {
+          "id": 627853,
+          "transaction_date": "2023-08-29 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CURBEX",
+          "purpose": "ACCIDENTAL CHARGE-PO WAS ISSUED",
+          "program": "CBS OUTREACH & EVENTS",
+          "currency": "CAD",
+          "cents": 280240
+        },
+        {
+          "id": 361947,
+          "transaction_date": "2018-10-26 00:00:00",
+          "division": "TRANSPORTATION",
+          "merchant": "PROFESSIONAL PCO SERVI",
+          "purpose": "ACCIDENTAL CHARGE BY VENDOR. WILL REFUND BY CHEQUE",
+          "program": "SIGNS & MARKINGS MANAGEMENT & OH",
+          "currency": "CAD",
+          "cents": 198315
+        },
+        {
+          "id": 146448,
+          "transaction_date": "2014-08-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MILTON HEATING   COOLI",
+          "purpose": "CHARGED IN ERROR",
+          "program": "TORONTO ISLANDS-TURF&HORT",
+          "currency": "CAD",
+          "cents": 191026
+        },
+        {
+          "id": 146449,
+          "transaction_date": "2014-08-08 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MILTON HEATING   COOLI",
+          "purpose": "CHARGED IN ERROR",
+          "program": "TORONTO ISLANDS-TURF&HORT",
+          "currency": "CAD",
+          "cents": 191026
+        },
+        {
+          "id": 700073,
+          "transaction_date": "2024-07-23 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "INTERNATIONAL SAFETY S",
+          "purpose": "CHARGED IN ERROR - TO BE REFUNDED",
+          "program": "MECH MAINTENANCE - EQUIPMENT MAINTANCE",
+          "currency": "CAD",
+          "cents": 180235
+        },
+        {
+          "id": 288615,
+          "transaction_date": "2017-07-26 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "WHITES LOCATION EQUIPM",
+          "purpose": "DOORS OPEN MISC SUPPLIES-CHARGED IN ERROR",
+          "program": "DOORS OPEN",
+          "currency": "CAD",
+          "cents": 154810
+        },
+        {
+          "id": 777321,
+          "transaction_date": "2025-07-16 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "GOBERN MECHANICAL CONT",
+          "purpose": "CONTRACTED SERVICES - PLUMBING (CHARGED IN ERROR, SEE CREDIT 07/17/25 6944-230)",
+          "program": "RENT BANK PROGRAM",
+          "currency": "CAD",
+          "cents": 137627
+        },
+        {
+          "id": 372299,
+          "transaction_date": "2018-12-12 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "TIM HORTONS HO",
+          "purpose": "PROCESSED IN ERROR",
+          "program": "CAREFREE LODGE-RESIDENT SERVICES",
+          "currency": "CAD",
+          "cents": 130000
+        },
+        {
+          "id": 720395,
+          "transaction_date": "2024-10-17 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "ERGOCENTRIC INC.",
+          "purpose": "BILLED IN ERROR - NO PURCHASE WAS MADE- REFUND COMPLETED AND WILL SHOW ON NEXT BILLING CYLCE",
+          "program": "QUEENSWAY ADMIN",
+          "currency": "CAD",
+          "cents": 119385
+        },
+        {
+          "id": 681316,
+          "transaction_date": "2024-05-10 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "SEAL & DESIGN CANADA",
+          "purpose": "VENDOR CHARGED IN ERROR - TO BE REFUNDED",
+          "program": "MECHANICAL MAINT-VEHICLE MAINT",
+          "currency": "CAD",
+          "cents": 113000
+        },
+        {
+          "id": 200026,
+          "transaction_date": "2015-10-13 00:00:00",
+          "division": "CITY CLERK'S OFFICE",
+          "merchant": "TTC TREASURY SERVICES",
+          "purpose": "ACCIDENTAL CHARGE",
+          "program": "PROTOCOL",
+          "currency": "CAD",
+          "cents": 100000
+        },
+        {
+          "id": 296136,
+          "transaction_date": "2017-08-03 00:00:00",
+          "division": "FINANCE & ADMINISTRATION",
+          "merchant": "RIMS CANADA COUNCIL",
+          "purpose": "REGIST FEE CHARGED IN ERROR- WILL RECEIVE REFUND",
+          "program": "FINANCIAL & ADMINISTRATIVE SERVICES",
+          "currency": "CAD",
+          "cents": 94200
+        },
+        {
+          "id": 264902,
+          "transaction_date": "2017-01-04 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AIR CAN  0142171658000",
+          "purpose": "CHARGED IN ERROR",
+          "program": "TFTDMO MKT & TRADE",
+          "currency": "CAD",
+          "cents": 80757
+        },
+        {
+          "id": 264903,
+          "transaction_date": "2017-01-04 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "AIR CAN  0142171706888",
+          "purpose": "CHARGED IN ERROR",
+          "program": "TFTDMO MKT & TRADE",
+          "currency": "CAD",
+          "cents": 80757
+        },
+        {
+          "id": 524370,
+          "transaction_date": "2022-01-05 00:00:00",
+          "division": "REAL ESTATE SERVICES",
+          "merchant": "TORONTO-PARKS/REC",
+          "purpose": "RENTAL FEE FOR USE OF MARKET LANE PARK (CHARGED IN ERROR - REVERSED IN SAME MONTH)",
+          "program": "91 FRONT E-LEASNG (ST.LAWRENCE MKT-SOUTH",
+          "currency": "CAD",
+          "cents": 65139
+        },
+        {
+          "id": 59365,
+          "transaction_date": "2012-07-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LAFARGE DUNDAS",
+          "purpose": "CHARGED IN ERROR",
+          "program": "TECH SERV. 3-PARKS C",
+          "currency": "CAD",
+          "cents": 63628
+        },
+        {
+          "id": 631309,
+          "transaction_date": "2023-08-08 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "YORK U-SPORT AND REC W",
+          "purpose": "PERSONAL PURCHASE - TO REIMBURSE CITY",
+          "program": "TAS NORTH REGION",
+          "currency": "CAD",
+          "cents": 55000
+        },
+        {
+          "id": 624907,
+          "transaction_date": "2023-07-04 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "YORK U-SPORT AND REC W",
+          "purpose": "PERSONAL PURCHASE",
+          "program": "TAS NORTH REGION",
+          "currency": "CAD",
+          "cents": 52000
+        },
+        {
+          "id": 270585,
+          "transaction_date": "2017-03-06 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "INSTITUTE OF PUBLIC",
+          "purpose": "CHARGED IN ERROR_REFUNDED ON BAT-TRX ID 4463-52",
+          "program": null,
+          "currency": "CAD",
+          "cents": 50000
+        },
+        {
+          "id": 674741,
+          "transaction_date": "2024-04-03 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "TORONTO EAST PHARMASAV",
+          "purpose": "PATIENT MEDS - CHARGED IN ERROR",
+          "program": "TUBERCULOSIS PROGRAM",
+          "currency": "CAD",
+          "cents": 50000
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

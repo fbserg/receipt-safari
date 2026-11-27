@@ -1,0 +1,246 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:24:29.503992+00:00",
+  "prompt": "Find something suspicious in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"personal use\\\" OR \\\"personal purchase\\\" OR \\\"personal expense\\\" OR \\\"accidental purchase\\\" OR \\\"purchased in error\\\" OR \\\"unauthorized transaction\\\"') AND cents > 0 ORDER BY cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"personal use\" OR \"personal purchase\" OR \"personal expense\" OR \"accidental purchase\" OR \"purchased in error\" OR \"unauthorized transaction\"') AND cents > 0 ORDER BY cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 632446,
+          "transaction_date": "2023-09-22 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "WWW COSTCO CA",
+          "purpose": "PERSONAL PURCHASE - REFUND POSTED OCT 9, 2023",
+          "program": "TAS NORTH REGION",
+          "cents": 484767
+        },
+        {
+          "id": 114610,
+          "transaction_date": "2013-11-21 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SJ KUNDBOKNING INTERNE",
+          "purpose": "UNAUTHORIZED TRANSACTION - DISPUTED",
+          "program": "W-SOUTH3-PARKS MAINT/RPRS",
+          "cents": 89802
+        },
+        {
+          "id": 631309,
+          "transaction_date": "2023-08-08 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "YORK U-SPORT AND REC W",
+          "purpose": "PERSONAL PURCHASE - TO REIMBURSE CITY",
+          "program": "TAS NORTH REGION",
+          "cents": 55000
+        },
+        {
+          "id": 624907,
+          "transaction_date": "2023-07-04 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "YORK U-SPORT AND REC W",
+          "purpose": "PERSONAL PURCHASE",
+          "program": "TAS NORTH REGION",
+          "cents": 52000
+        },
+        {
+          "id": 631308,
+          "transaction_date": "2023-08-01 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "YORK U-SPORT AND REC W",
+          "purpose": "PERSONAL PURCHASE - WILL BE REIMBURSING CITY",
+          "program": "TAS NORTH REGION",
+          "cents": 42000
+        },
+        {
+          "id": 604789,
+          "transaction_date": "2023-03-31 00:00:00",
+          "division": "SOCIAL DEVELOPMENT, FINANICE & ADMINISTRATION",
+          "merchant": "TABULE QUEEN-ONLINE",
+          "purpose": "PURCHASED IN ERROR",
+          "program": "EXECUTIVE DIRECTOR'S OFFICE",
+          "cents": 33405
+        },
+        {
+          "id": 791964,
+          "transaction_date": "2025-09-05 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "AIRBNB   HMCXCN5M5X",
+          "purpose": "ACCIDENTAL PERSONAL EXPENSE",
+          "program": "COMM. DISEASE SURVEILLANCE UNIT",
+          "cents": 28704
+        },
+        {
+          "id": 698228,
+          "transaction_date": "2024-07-10 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "WWW COSTCO CA",
+          "purpose": "COSTCO ITEM PURCHASED IN ERROR AS PERSONAL PURPOSE",
+          "program": "RESIDENT CARE",
+          "cents": 28249
+        },
+        {
+          "id": 779235,
+          "transaction_date": "2025-07-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "RONCESVALLES DENTAL CE",
+          "purpose": "ACCIDENTAL PERSONAL PURCHASE (REFUNDED)",
+          "program": "AC CE NUIT BLANCHE",
+          "cents": 27300
+        },
+        {
+          "id": 259950,
+          "transaction_date": "2016-12-04 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "WAL-MART #1083",
+          "purpose": "KITCHEN SUPPLIES PURCHASED IN ERROR",
+          "program": null,
+          "cents": 26020
+        },
+        {
+          "id": 537439,
+          "transaction_date": "2022-04-20 00:00:00",
+          "division": "TORONTO WATER",
+          "merchant": "AMAZON.CA 1O78L9I41",
+          "purpose": "WIRELESS SOUND EQUIPMENT - PERSONAL PURCHASE IN ERROR - CHQ TO BE ISSUED TO CITY",
+          "program": "WTR TREAT & SUPPLY:TRANSMISSION-WEST SVC",
+          "cents": 25587
+        },
+        {
+          "id": 571029,
+          "transaction_date": "2022-10-24 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "PAYPAL  ZOOMVIDEOCO",
+          "purpose": "PERSONAL PURCHASE ERROR REIMBURSED DOC#14-19659",
+          "program": "EMS PROGRAM DEVELOPMENT LEADER",
+          "cents": 22600
+        },
+        {
+          "id": 670294,
+          "transaction_date": "2024-03-24 00:00:00",
+          "division": "CITY CLERKS OFFICE",
+          "merchant": "AMZN MKTP CA RA4IG0GD0",
+          "purpose": "PERSONAL EXPENSE - REIMBURSEMENT BY EMPLOYEE",
+          "program": "STRATEGIC PROTOCOL & EXTERNAL RELATIONS",
+          "cents": 21469
+        },
+        {
+          "id": 114609,
+          "transaction_date": "2013-11-19 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SJ KUNDBOKNING INTERNE",
+          "purpose": "UNAUTHORIZED TRANSACTION - DISPUTED",
+          "program": "W-SOUTH3-PARKS MAINT/RPRS",
+          "cents": 20779
+        },
+        {
+          "id": 839488,
+          "transaction_date": "2026-04-29 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "SP FLOX ON DANFORTH",
+          "purpose": "ACCIDENTAL PURCHASE - TO BE REFUNDED",
+          "program": "AC CE NUIT BLANCHE",
+          "cents": 19549
+        },
+        {
+          "id": 203436,
+          "transaction_date": "2015-11-26 00:00:00",
+          "division": "EMPLOYMENT & SOCIAL SERVICES",
+          "merchant": "WWE",
+          "purpose": "ERROR/PERSONAL PURCHASE",
+          "program": null,
+          "cents": 16475
+        },
+        {
+          "id": 700703,
+          "transaction_date": "2024-07-21 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "AMZN MKTP CA RJ4DE6ET2",
+          "purpose": "PERSONAL PURCHASE -PAID CITY BACK AUG 8",
+          "program": "TAS EMRU",
+          "cents": 13785
+        },
+        {
+          "id": 609116,
+          "transaction_date": "2023-05-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA YB4QB6M23",
+          "purpose": "PERSONAL PURCHASE REFUNDED NEXT LOG",
+          "program": "KINSVIEW VIL-COMM CTR-PRGM SUPPORT",
+          "cents": 13447
+        },
+        {
+          "id": 11924,
+          "transaction_date": "2011-04-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "D   G VACUUM REPAIR SE",
+          "purpose": "unauthorized transaction - on dispute with vendor",
+          "program": "CARM STFNO-PGM SUPP",
+          "cents": 12995
+        },
+        {
+          "id": 667640,
+          "transaction_date": "2024-02-28 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "UBER CANADA/UBEREATS",
+          "purpose": "PERSONAL PURCHASE TO BE REIMBURSED",
+          "program": "PS MKG MANAGER'S OFFICE",
+          "cents": 12355
+        },
+        {
+          "id": 731339,
+          "transaction_date": "2024-12-01 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "WAL-MART #3053",
+          "purpose": "ERROR PERSONAL PURCHASE. REIMBURSED. IN SAP 1400021398 DEC19/24.",
+          "program": "PS GM GENERAL MANAGER'S OFFICE",
+          "cents": 12320
+        },
+        {
+          "id": 735273,
+          "transaction_date": "2025-01-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA Z50A42711",
+          "purpose": "ITEMS PURCHASED FOR PERSONAL USE WRONG CARD WAS USED ITEMS RETURNED",
+          "program": "LOCATION SUPP - WTY",
+          "cents": 11807
+        },
+        {
+          "id": 560055,
+          "transaction_date": "2022-08-11 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "DR. PAUL CHARLTON",
+          "purpose": "CHIROPRACTOR FEE (ERROR/PERSONAL PURCHASE) - TO BE REIMBURSED",
+          "program": "ADMIN-DIRECTOR'S OFFICE, BUS & SI",
+          "cents": 11600
+        },
+        {
+          "id": 523210,
+          "transaction_date": "2021-12-11 00:00:00",
+          "division": "FIRE SERVICES",
+          "merchant": "ATHLETICGREENS",
+          "purpose": "PERSONAL PURCHASE - ERROR (CHEQUE RETURNED)",
+          "program": "ADMIN-PUBLIC INFORMATION",
+          "cents": 11491
+        },
+        {
+          "id": 839201,
+          "transaction_date": "2026-04-20 00:00:00",
+          "division": "TORONTO FIRE SERVICES",
+          "merchant": "AMZN MKTP CA BY9XV8621",
+          "purpose": "PERSONAL PURCHASE MADE IN ERROR",
+          "program": "ADMIN-QUARTERMASTER/STORES",
+          "cents": 11299
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

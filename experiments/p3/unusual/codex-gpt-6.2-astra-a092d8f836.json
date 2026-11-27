@@ -1,0 +1,277 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T22:28:21.843192+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, merchant, purpose, cents FROM expenses WHERE words_placeholder IS NULL LIMIT 0\"}",
+      "meta": {},
+      "sql": "SELECT id, merchant, purpose, cents FROM expenses WHERE words_placeholder IS NULL LIMIT 0",
+      "error": "no such column: words_placeholder"
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.currency, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'costume OR mascot OR taxidermy OR llama OR goat OR falcon OR puppet OR dinosaur OR magic' ORDER BY length(e.purpose) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.currency, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'costume OR mascot OR taxidermy OR llama OR goat OR falcon OR puppet OR dinosaur OR magic' ORDER BY length(e.purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 449913,
+          "transaction_date": "2020-03-02 00:00:00",
+          "division": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "merchant": "CDN TIRE STORE #00600",
+          "purpose": "PURCHASE OF CLEANING SUPPLIES FOR SEATON HOUSE, SUCH AS DRVR, MIDGET & IGN, COMET POWDER AND MR. CLEAN MAGIC ERASERS",
+          "program": "SEATON HOUSE-PROPERTY SERV",
+          "currency": "CAD",
+          "cents": 2459
+        },
+        {
+          "id": 532423,
+          "transaction_date": "2022-02-28 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "THE HOME DEPOT CANADA",
+          "purpose": "PURCHASE A REFRIGERATOR MAGIC CHEF TOP MOUNT REFRIGERATOR IN SMOOTH WHITE FOR TORONTO PLAZA HOTEL, A COVID SITE",
+          "program": "SSHA EMERGENCY EVENT RESPONSE",
+          "currency": "CAD",
+          "cents": 65314
+        },
+        {
+          "id": 761126,
+          "transaction_date": "2025-05-15 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "INDIGO ONLINE",
+          "purpose": "**MORE**  SUGAR CHANGED THE WORLD: A STORY OF MAGIC, SPICE, SLAVERY -  MONTGOMERY'S INN LIBRARY RESOURCES",
+          "program": "MH MUS MONTGOMERY'S INN PROGRAMMING",
+          "currency": "CAD",
+          "cents": 2508
+        },
+        {
+          "id": 811223,
+          "transaction_date": "2025-11-28 00:00:00",
+          "division": "ENVIRONMENT, CLIMATE & FORESTRY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL ON SEPTEMBER 21",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD",
+          "cents": 151457
+        },
+        {
+          "id": 338290,
+          "transaction_date": "2018-05-03 00:00:00",
+          "division": "EXECUTIVE MANAGEMENT",
+          "merchant": "APPLE STORE #R121",
+          "purpose": "PURCHASE OF MAGIC KEYBOARD , USB ETHERNET ADAPTER AND LIGHTNING TO 3.5MM HEADPHONE ADAPTER",
+          "program": "BLOOMBERG INNOVATION TEAM",
+          "currency": "CAD",
+          "cents": 17741
+        },
+        {
+          "id": 577947,
+          "transaction_date": "2022-11-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "AMZN MKTP CA H26AQ2C92",
+          "purpose": "DINOSAUR EGG SENSORY TOYS, MAGNETIC RUN MARBLE BLOCK SENSARY TOY, LOOK FOR THE LORAX BOOK",
+          "program": "NORTH - GENERAL REGION - INTEGRATION SER",
+          "currency": "CAD",
+          "cents": 40734
+        },
+        {
+          "id": 628326,
+          "transaction_date": "2023-08-03 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "COSTCO BUSINESS CENTER",
+          "purpose": "COMPOSTABLE CUTLERY, PLATES, NAPKINS FOR GALLERY RECEIPTIONS, MAGIC ERASERS FOR WALLS",
+          "program": "AC AS CLARK CENTRE FOR THE ARTS",
+          "currency": "CAD",
+          "cents": 7679
+        },
+        {
+          "id": 776499,
+          "transaction_date": "2025-07-09 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE 7",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD",
+          "cents": 154825
+        },
+        {
+          "id": 783717,
+          "transaction_date": "2025-07-31 00:00:00",
+          "division": "ENVIRONMENT & CLIMATE",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT WORLD ENVIRONMENT DAY, JUNE29",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD",
+          "cents": 149386
+        },
+        {
+          "id": 798888,
+          "transaction_date": "2025-10-03 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DJ RAIN  CO LTD",
+          "purpose": "RAIN BIRD CONTROLLERS FALCON ROTOR SPRINKLERS NIPPLES PRESSURE REGULATING STEM SPRINK",
+          "program": "ALNESS YD-TRADES",
+          "currency": "CAD",
+          "cents": 260364
+        },
+        {
+          "id": 718132,
+          "transaction_date": "2024-10-08 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT TORONTO WATERFRONT FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD",
+          "cents": 124047
+        },
+        {
+          "id": 718133,
+          "transaction_date": "2024-10-08 00:00:00",
+          "division": "ENVIRONMENT & ENERGY",
+          "merchant": "LOONIE TIMES INC",
+          "purpose": "PERFORMER, SPOTTER, AND DELIVERY FEE FOR TREE MASCOT AT LONG BRANCH TREE FESTIVAL",
+          "program": "ADMIN - ENVIRONMENT & ENERGY OUTREACH",
+          "currency": "CAD",
+          "cents": 124047
+        },
+        {
+          "id": 431750,
+          "transaction_date": "2019-12-17 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "CDN TIRE STORE #00030",
+          "purpose": "PROGRAM SUPPLIES: OIL LAMP, PILLAR, RUBBER BANDS, SNOW ICE DUCT TAPE, SCOT MAGIC",
+          "program": "MH MUS SCARBOROUGH MUSEUM PROGRAMMING",
+          "currency": "CAD",
+          "cents": 13207
+        },
+        {
+          "id": 505061,
+          "transaction_date": "2021-08-17 00:00:00",
+          "division": "SOLID WASTE MANAGEMENT",
+          "merchant": "CDN TIRE STORE #00182",
+          "purpose": "MAGIC MESH ACCESSORY TO PREVENT INSECTS/FLIES FROM ENTERING HHW OFFICE AREA.",
+          "program": "HOUSEHOLD HAZARDOUS WASTE",
+          "currency": "CAD",
+          "cents": 2824
+        },
+        {
+          "id": 773432,
+          "transaction_date": "2025-07-11 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOLLARAMA #0988",
+          "purpose": "TWINE, MARKERS, CRAFT WIRE, DINOSAUR TOYS, ERASERS, STICKERS, WATERCOLOUR",
+          "program": "GOULDING CC-SUMMER CAMPS",
+          "currency": "CAD",
+          "cents": 8080
+        },
+        {
+          "id": 379171,
+          "transaction_date": "2019-02-22 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "SMILEMAKERS FOR CHILDR",
+          "purpose": "MARCH BREAK - MINI GLITTER STICKLY HANDS, MAGIC TRICKS, NEON BRACELETS",
+          "program": "ST MARCELLUS CS-HOLIDAY CAMPS",
+          "currency": "CAD",
+          "cents": 36705
+        },
+        {
+          "id": 447787,
+          "transaction_date": "2020-02-28 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA # 420",
+          "purpose": "MAGIC TRICKS, NAPKINS, CUPS, ENVELOPES, SANDWICH BAGS, PLAYING CARDS",
+          "program": "JG ALTHOUSE CS-HOLIDAY CAMPS",
+          "currency": "CAD",
+          "cents": 12458
+        },
+        {
+          "id": 766253,
+          "transaction_date": "2025-06-17 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "AMZN MKTP CA NA3469DD0",
+          "purpose": "CLUSTER TRAINING SUPPLIES - DINOSAUR INK STAMPS COMBINED WITH CHARGE",
+          "program": "JS BELL CS-SUMMER CAMPS",
+          "currency": "CAD",
+          "cents": 8808
+        },
+        {
+          "id": 447792,
+          "transaction_date": "2020-03-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA # 799",
+          "purpose": "BRISTOL BOARD, BATTERIES, CRAFT SUPPLIES, MAGIC TRICK, RUBBER BANDS",
+          "program": "JG ALTHOUSE CS-ARTS-VISL/PERF",
+          "currency": "CAD",
+          "cents": 19306
+        },
+        {
+          "id": 771555,
+          "transaction_date": "2025-06-14 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "DOLLARAMA # 386",
+          "purpose": "CAMP# (STICKERS, TRIANGLE BANNER, BRACELETS, WRIST BANDS, DINOSAUR)",
+          "program": "RODING-SUMMER CAMPS",
+          "currency": "CAD",
+          "cents": 4718
+        },
+        {
+          "id": 448263,
+          "transaction_date": "2020-03-04 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA #0988",
+          "purpose": "MARBLES, MAGIC TRICK BOX DETERGENT-ITEMS FOR MAGIC SHOW AND CRAFTS",
+          "program": "BARBARA FRUM-HOLIDAY CAMPS",
+          "currency": "CAD",
+          "cents": 3051
+        },
+        {
+          "id": 615145,
+          "transaction_date": "2023-05-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "DOLLARAMA # 447",
+          "purpose": "ACTIVITY BOOK MESH TOTE BAG PUZZLE BOOK BADMINTON DINOSAUR PENCILS",
+          "program": "AFTERSCHOOL RECREATION CARE 2",
+          "currency": "CAD",
+          "cents": 9831
+        },
+        {
+          "id": 634389,
+          "transaction_date": "2023-08-30 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WWW.PARTYCITY.CA",
+          "purpose": "COSTUME AND DECORATIONS FOR FULL TIME AND PART TIME TRAINING EVENT",
+          "program": "AFTERSCHOOL RECREATION CARE 4",
+          "currency": "CAD",
+          "cents": 13558
+        },
+        {
+          "id": 671488,
+          "transaction_date": "2024-03-16 00:00:00",
+          "division": "LONG-TERM CARE HOMES & SERVICES",
+          "merchant": "AMZN MKTP CA RH4927GT0",
+          "purpose": "MOISTURIZING LOTION & MAGIC SEASON AMBER BOSTON ROND GLASS BOTTLES",
+          "program": "CUMMER LODGE- RESIDENT SERVICES",
+          "currency": "CAD",
+          "cents": 5503
+        },
+        {
+          "id": 608519,
+          "transaction_date": "2023-05-16 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "WAL-MART #3159",
+          "purpose": "KINETIC SAND POKEMAN LEGO SET MAGIC 8 BALL VEX ROBOTICS LEGO SETS",
+          "program": "AFTERSCHOOL RECREATION CARE 2",
+          "currency": "CAD",
+          "cents": 67860
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

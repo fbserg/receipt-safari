@@ -1,0 +1,119 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["numpy"]
+# ///
+"""Corpus-side measures from PREREG.md: word funniness against matched controls (H4). Run with: uv run corpus.py"""
+import csv
+import json
+import math
+import re
+import sqlite3
+from collections import defaultdict
+from contextlib import closing
+from pathlib import Path
+
+import numpy as np
+
+from analysis import P3, load_cell, medium
+
+RNG = np.random.default_rng(20261127)
+NORMS = Path("data/ext/humornorms/humor_dataset.csv")
+DB = Path("data/expenses.sqlite")
+
+
+def ledger_vocab() -> dict[str, int]:
+    """Rows that contain each indexed word, with a plural folded into its singular as concepts.terms does."""
+    with closing(sqlite3.connect(DB.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("CREATE VIRTUAL TABLE temp.v USING fts5vocab('main', 'words', 'row')")
+        raw = dict(db.execute("SELECT term, doc FROM temp.v"))
+    folded = defaultdict(int)
+    for term, doc in raw.items():
+        single = term[:-1] if len(term) > 3 and term.endswith("s") and not term.endswith("ss") else term
+        folded[single] += doc
+    return folded
+
+
+def band(doc: int) -> int:
+    return int(math.log2(doc)) if doc else 0
+
+
+def funniness(runs: list[dict], norms: dict[str, float], vocab: dict[str, int], pools: dict[int, np.ndarray]) -> dict:
+    """Mean norm rating of opener keywords against control words matched on ledger frequency band."""
+    uses = [w for r in runs for t in r["terms"] for w in t.split()]
+    rated = [w for w in uses if w in norms]
+    observed = float(np.mean([norms[w] for w in rated]))
+    bands = [band(vocab.get(w, 0)) for w in rated]
+    draws = np.array([np.mean([RNG.choice(pools[b]) for b in bands]) for _ in range(2000)])
+    by_model = defaultdict(list)
+    for r in runs:
+        ratings = [norms[w] for t in r["terms"] for w in t.split() if w in norms]
+        if ratings:
+            by_model[r["model"]].append(ratings)
+    boots = []
+    for _ in range(2000):
+        sample = [x for group in by_model.values() for i in RNG.integers(0, len(group), len(group)) for x in group[i]]
+        boots.append(np.mean(sample))
+    return dict(keyword_uses=len(uses), rated_uses=len(rated), coverage=len(rated) / len(uses),
+                keyword_types=len(set(uses)), rated_types=len(set(rated)),
+                mean_rating=observed, ci=[float(x) for x in np.percentile(boots, [2.5, 97.5])],
+                control_mean=float(draws.mean()), control_ci=[float(x) for x in np.percentile(draws, [2.5, 97.5])],
+                gap=observed - float(draws.mean()), p=float((np.sum(draws >= observed) + 1) / (len(draws) + 1)))
+
+
+WORD = re.compile(r"[a-z]{3,}")
+
+
+def incongruity() -> dict[int, float]:
+    """Score every row by how unexpected its purpose words are for its merchant category and division.
+    The score is the mean over purpose words of log P(word) - log P(word | context), smoothed toward P(word),
+    averaged over the two contexts. A word that is common in the ledger and rare in this context scores high."""
+    with closing(sqlite3.connect(DB.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        rows = db.execute("SELECT id, purpose, merchant_category, division FROM expenses WHERE purpose IS NOT NULL").fetchall()
+    word_n, pair_n, context_n = defaultdict(int), defaultdict(int), defaultdict(int)
+    parsed = []
+    for ident, purpose, category, division in rows:
+        words = set(WORD.findall(purpose.lower()))
+        parsed.append((ident, words, ("c", category), ("d", division)))
+        for w in words:
+            word_n[w] += 1
+        for context in (("c", category), ("d", division)):
+            context_n[context] += 1
+            for w in words:
+                pair_n[w, context] += 1
+    total, alpha = len(rows), 20.0
+    scores = {}
+    for ident, words, *contexts in parsed:
+        if not words:
+            continue
+        gaps = []
+        for w in words:
+            prior = word_n[w] / total
+            for context in contexts:
+                conditional = (pair_n[w, context] + alpha * prior) / (context_n[context] + alpha)
+                gaps.append(math.log(prior) - math.log(conditional))
+        scores[ident] = sum(gaps) / len(gaps)
+    return scores
+
+
+def main() -> None:
+    with NORMS.open(newline="") as file:
+        norms = {row["word"].lower(): float(row["mean"]) for row in csv.DictReader(file)}
+    vocab = ledger_vocab()
+    by_band = defaultdict(list)
+    for word, rating in norms.items():
+        if vocab.get(word):
+            by_band[band(vocab[word])].append(rating)
+    top = max(by_band)
+    pools = {b: np.array(by_band[min(b, top)] or by_band[min(by_band)]) for b in range(0, 40)}
+    cells = {p.name: medium(load_cell(p)) for p in sorted(P3.iterdir()) if p.is_dir()}
+    cells["p2"] = load_cell(Path("experiments/baseline"), protocol2=True)
+    out = dict(norm_words=len(norms), norm_mean=float(np.mean(list(norms.values()))),
+               norm_words_in_ledger=sum(len(v) for v in by_band.values()),
+               ledger_norm_mean=float(np.mean([r for v in by_band.values() for r in v])),
+               cells={name: funniness(runs, norms, vocab, pools) for name, runs in cells.items() if any(r["terms"] for r in runs)})
+    (P3 / "norms.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()
