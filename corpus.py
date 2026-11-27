@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from analysis import P3, load_cell, medium
+from analysis import GROUPS, P3, load, openers
 
 RNG = np.random.default_rng(20261127)
 NORMS = Path("data/ext/humornorms/humor_dataset.csv")
@@ -126,7 +126,7 @@ def reach_and_mismatch(scores: dict[int, float]) -> dict:
                              mismatch_mean=float(per_run.mean()), mismatch_ci=[float(x) for x in np.percentile(boots, [2.5, 97.5])],
                              above_p90=float(np.mean([s > p90 for s in scored])))
         keywords = set()
-        for run in load_cell(P3 / "base") + load_cell(Path("experiments/baseline"), protocol2=True):
+        for run in openers(load(P3 / "base")) + openers(load(Path("experiments/baseline"), protocol2=True)):
             keywords |= run["terms"]
         matched = set()
         for term in keywords:
@@ -148,8 +148,8 @@ def main() -> None:
             by_band[band(vocab[word])].append(rating)
     top = max(by_band)
     pools = {b: np.array(by_band[min(b, top)] or by_band[min(by_band)]) for b in range(0, 40)}
-    cells = {p.name: medium(load_cell(p)) for p in sorted(P3.iterdir()) if p.is_dir()}
-    cells["p2"] = load_cell(Path("experiments/baseline"), protocol2=True)
+    cells = {p.name: [r for r in openers(load(p)) if GROUPS["dev"](r)] for p in sorted(P3.iterdir()) if p.is_dir()}
+    cells["p2"] = openers(load(Path("experiments/baseline"), protocol2=True))
     out = dict(norm_words=len(norms), norm_mean=float(np.mean(list(norms.values()))),
                norm_words_in_ledger=sum(len(v) for v in by_band.values()),
                ledger_norm_mean=float(np.mean([r for v in by_band.values() for r in v])),

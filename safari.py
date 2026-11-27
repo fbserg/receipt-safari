@@ -101,7 +101,9 @@ def ask(provider, model, effort, prompt, cwd):
     elif provider == "agy":
         # Antigravity names the effort in the model ID and takes the prompt as an argument.
         env["HOME"] = str(agy_home())
-        cmd = ["agy", "--model", f"{model}-{effort}", "--sandbox", "--output-format", "json", f"-p={prompt}"]
+        # Without the deny rule GPT-OSS calls a shell tool, headless mode refuses it and the answer comes back empty.
+        cmd = ["agy", "--model", f"{model}-{effort}", "--sandbox", "--settings", '{"permissions":{"deny":["command(*)"]}}',
+               "--output-format", "json", f"-p={prompt}"]
     else:
         home = cwd / "codex-home"
         if not home.exists():

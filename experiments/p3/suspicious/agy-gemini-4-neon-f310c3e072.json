@@ -1,0 +1,255 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-neon",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:49:13.177792+00:00",
+  "prompt": "Find something suspicious in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'lcbo OR liquor OR alcohol OR wine OR beer OR casino OR nightclub OR spa OR golf OR jewelry OR personal OR accidental OR mistake OR cannabis OR brewery OR winery OR pub OR tavern OR lounge OR massage OR resort' ORDER BY e.cents DESC LIMIT 25\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 9700,
+          "output_tokens": 1147,
+          "thinking_tokens": 1039,
+          "cache_read_tokens": 0,
+          "total_tokens": 10847
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'lcbo OR liquor OR alcohol OR wine OR beer OR casino OR nightclub OR spa OR golf OR jewelry OR personal OR accidental OR mistake OR cannabis OR brewery OR winery OR pub OR tavern OR lounge OR massage OR resort' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 301027,
+          "transaction_date": "2017-09-10 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "DRAKE COMMISSARY",
+          "purpose": "RECEPTION AT TIFF TO FILMMAKERS LOUNGE",
+          "merchant_category": "Eating Places, Restaurants",
+          "cents": 1373280
+        },
+        {
+          "id": 299416,
+          "transaction_date": "2017-08-30 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "PLATFORM PRODUCTIONS I",
+          "purpose": "RENTALS OF DECOR FOR XOTO LOUNGE (TIFF)",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 1191161
+        },
+        {
+          "id": 822141,
+          "transaction_date": "2026-02-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "REBEL NIGHTCLUB",
+          "purpose": "VENUE SECURITY DEPOSIT",
+          "merchant_category": "Bars, Cocktail Lounges, Discotheques, Ni",
+          "cents": 1000000
+        },
+        {
+          "id": 822142,
+          "transaction_date": "2026-02-02 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "REBEL NIGHTCLUB",
+          "purpose": "VENUE SECURITY DEPOSIT",
+          "merchant_category": "Bars, Cocktail Lounges, Discotheques, Ni",
+          "cents": 1000000
+        },
+        {
+          "id": 72536,
+          "transaction_date": "2012-10-24 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "TUCKERS POTTERY SUPPLI",
+          "purpose": "*****",
+          "merchant_category": "Artist Supply Stores, Craft Shops",
+          "cents": 504318
+        },
+        {
+          "id": 470979,
+          "transaction_date": "2020-10-27 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL  CHOVIUS",
+          "purpose": "DISC GOLF TARGETS WITH INSTALLATION AT SCARLETT WOODS GOLF COURSE",
+          "merchant_category": "Professional Services - Not Elsewhere Cl",
+          "cents": 499999
+        },
+        {
+          "id": 314481,
+          "transaction_date": "2017-12-15 00:00:00",
+          "division": "PUBLIC HEALTH",
+          "merchant": "AMER PUB HEALTH ASSOC",
+          "purpose": "BOOK & MAGAZINE SUBSCRIPTIONS",
+          "merchant_category": "Books, Periodicals, and Newspapers",
+          "cents": 491835
+        },
+        {
+          "id": 474506,
+          "transaction_date": "2020-11-24 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL  CHOVIUS",
+          "purpose": "MATTING SYSTEM DISC GOLF COURSE",
+          "merchant_category": "Professional Services - Not Elsewhere Cl",
+          "cents": 488160
+        },
+        {
+          "id": 632446,
+          "transaction_date": "2023-09-22 00:00:00",
+          "division": "MUNICIPAL LICENSING & STANDARDS",
+          "merchant": "WWW COSTCO CA",
+          "purpose": "PERSONAL PURCHASE - REFUND POSTED OCT 9, 2023",
+          "merchant_category": "Miscellaneous General Merchandise",
+          "cents": 484767
+        },
+        {
+          "id": 450942,
+          "transaction_date": "2020-04-20 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CANADA TICKET INC",
+          "purpose": "GOLF TICKETS",
+          "merchant_category": "Quick Copy, Reproduction, and Blueprinti",
+          "cents": 483075
+        },
+        {
+          "id": 524558,
+          "transaction_date": "2022-01-06 00:00:00",
+          "division": "ECONOMIC DEVELOPMENT & CULTURE",
+          "merchant": "MASTERS GOLF CARTS INC",
+          "purpose": "FENCE RENTAL FOR CAVALCADE",
+          "merchant_category": "Miscellaneous Automotive, Aircraft, and",
+          "cents": 480815
+        },
+        {
+          "id": 512256,
+          "transaction_date": "2021-10-05 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "ALLTURF LTD",
+          "purpose": "10TH TEE RAMPS HUMBER VALLEY GOLF COURSE/CAAGC",
+          "merchant_category": "Lawn and Garden Supply Stores",
+          "cents": 478419
+        },
+        {
+          "id": 533608,
+          "transaction_date": "2022-03-25 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL  CHAINLINKDI",
+          "purpose": "DISC GOLF INSTALLATION CONSULTATION",
+          "merchant_category": "Recreation Services (Not Elsewhere Class",
+          "cents": 474600
+        },
+        {
+          "id": 812912,
+          "transaction_date": "2025-12-08 00:00:00",
+          "division": "PARKS AND RECREATION",
+          "merchant": "CRE8TIVE EYE DESIGNS",
+          "purpose": "rec supplies- wall art design & supplies for eys make-over",
+          "merchant_category": "Miscellaneous Publishing and Printing",
+          "cents": 473583
+        },
+        {
+          "id": 304633,
+          "transaction_date": "2017-10-26 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "LONG   MCQUADE LIMITED",
+          "purpose": "STUDIO MONITORS, KEYSTATION CONTROLLER",
+          "merchant_category": "Business Services - Not Elsewhere Classi",
+          "cents": 462295
+        },
+        {
+          "id": 519659,
+          "transaction_date": "2021-11-17 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "MASTERS GOLF CARTS INC",
+          "purpose": "GOLF CART REPAIRS",
+          "merchant_category": "Miscellaneous Automotive, Aircraft, and",
+          "cents": 458468
+        },
+        {
+          "id": 526429,
+          "transaction_date": "2022-01-10 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CHAINLINKDISCGOLF",
+          "purpose": "EMERGENCY TIME SENSITIVE REQUEST REQUIRED TO EXPAND WELCOME TO TO WINTER DISC GOLF PROGRAM TO THE EAST",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "cents": 457650
+        },
+        {
+          "id": 490403,
+          "transaction_date": "2021-04-06 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL  TILTBRIDGEC",
+          "purpose": "DISC GOLF COURSE DESIGN-TARGETS AND SIGNAGE SUPPLIES",
+          "merchant_category": "Recreation Services (Not Elsewhere Class",
+          "cents": 445596
+        },
+        {
+          "id": 496425,
+          "transaction_date": "2021-06-18 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL  TILTBRIDGEC",
+          "purpose": "DISC GOLF TARGETS, TEE SIGNAGE, DESIGNS/INSTALLATION-3 HOLES",
+          "merchant_category": "Recreation Services (Not Elsewhere Class",
+          "cents": 445596
+        },
+        {
+          "id": 504819,
+          "transaction_date": "2021-08-03 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL  TILTBRIDGEC",
+          "purpose": "DISC GOLF TAGETS/DESIGN TEE SIGNAGE/INSTALATION",
+          "merchant_category": "Recreation Services (Not Elsewhere Class",
+          "cents": 445596
+        },
+        {
+          "id": 526128,
+          "transaction_date": "2021-12-31 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CHAINLINKDISCGOLF",
+          "purpose": "DISC GOLF TARGETS TEE PADS SIGNAGE  3 HOLES DESIGN",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "cents": 441830
+        },
+        {
+          "id": 526129,
+          "transaction_date": "2022-01-12 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "CHAINLINKDISCGOLF",
+          "purpose": "DISC GOLF TARGETS TEE PADS DESIGN SIGNAGE",
+          "merchant_category": "Bands, Orchestras, and Miscellaneous Ent",
+          "cents": 441830
+        },
+        {
+          "id": 533603,
+          "transaction_date": "2022-03-02 00:00:00",
+          "division": "PARKS, FORESTRY & RECREATION",
+          "merchant": "PAYPAL  CHAINLINKDI",
+          "purpose": "DISC GOLF TARGETS, TEE PADS COURSE DESIGN TEMP TEE SIGNAGE",
+          "merchant_category": "Recreation Services (Not Elsewhere Class",
+          "cents": 441830
+        },
+        {
+          "id": 416874,
+          "transaction_date": "2019-09-17 00:00:00",
+          "division": "TORONTO PARAMEDIC SERVICES",
+          "merchant": "MASTERS GOLF CARTS INC",
+          "purpose": "GOLF CART RENTAL",
+          "merchant_category": "Miscellaneous Automotive, Aircraft, and",
+          "cents": 433920
+        },
+        {
+          "id": 818071,
+          "transaction_date": "2025-12-30 00:00:00",
+          "division": "TORONTO SHELTER & SUPPORT SERVICES",
+          "merchant": "T&T INDUSTRIAL SUPPLIE",
+          "purpose": "CLIENTS - PURCHASE OF PERSONAL CARE PRODUCTS",
+          "merchant_category": "Industrial Supplies Not Elsewhere Classi",
+          "cents": 432386
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}
