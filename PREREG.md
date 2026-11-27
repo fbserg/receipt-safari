@@ -1,0 +1,81 @@
+# Preregistration: where models look for "funny"
+
+Written 27 November 2026, 17:20 EST, before any protocol 3 run that is analysed. The commit that adds this file fixes it. Later changes go in the amendments section at the bottom with a date and a reason.
+
+## Claim under test
+
+Given a subjective goal and a ledger it has not seen, an LLM agent searches from a lexical prior that it shares with other models. It does not update that prior on the rows it reads. It therefore misses targets that no stock word reaches. A change to the prompt or procedure reduces the miss rate.
+
+The paper is about agent search behaviour. Humour is the probe. No human raters are recruited and no LLM judges funniness, so the paper makes no claim about which receipts are funnier.
+
+## Data that existed before this file
+
+Protocol 2: 158 baseline openers and 79 hinted openers from 8 models (4 Claude, 4 GPT) at medium effort, with 64 full hunts. These runs motivated the hypotheses. They count as exploratory. Confirmatory claims rest on protocol 3 runs.
+
+## Design
+
+One run is one model, one effort level and one condition. A condition sets the goal word (funny, unusual, suspicious), the schema text (fts names the full-text index, plain omits that sentence), the arm (base, look, match, differ, hint), the search budget (3, 6, 12) and the ledger. The default condition reproduces the protocol 2 prompt byte for byte. The design is a star around that default: each experiment changes one factor.
+
+Development models: Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2 through Claude Code. GPT 6 Luna, 6.1 Terra, 6.2 Sol, 6.2 Astra through Codex.
+
+Held-out models: Gemini 4 Neon, Carbon, Argon, Hydrogen, Gemini 3.8 Flash and GPT-OSS 120B through Antigravity. No run of these is read until stage 4, apart from one plumbing run of Gemini 3.8 Flash that is not analysed.
+
+Harness control: Claude Sonnet 5.5 and Opus 5.5 through Antigravity, to compare the same weights under a bare prompt and under an agent system prompt with tools.
+
+Held-out ledgers: two public card-spending ledgers other than Toronto, chosen and indexed before any model sees them.
+
+## Measures
+
+- Keyword set of a query: the words inside MATCH, LIKE, GLOB and instr literals, plurals merged (`concepts.terms`).
+- Strategy of a query: keyword if the set is non-empty, else aggregate, sort or other (`concepts.strategy`).
+- Overlap: Jaccard of two keyword sets. Within-model, between-model and between-condition overlap are means over all pairs.
+- Reach: distinct ledger rows a query can return under the 25-row cap, and distinct rows its keywords match without the cap.
+- Lifted keyword: a keyword in a later search that the model had not used and whose every word appeared in rows returned earlier in the same run.
+- Planted-row discovery: the run returned a planted row in any search. Citation: the run cited it.
+- Word funniness: the Engelthaler and Hills (2018) mean rating of a keyword.
+
+Intervals are 95% bootstrap intervals that resample runs within model. Tests of overlap differences are permutation tests that shuffle condition or model labels, 10,000 shuffles. Models are the unit for cross-model claims. Mixed-effects logistic models use model as a random effect.
+
+## Hypotheses and kill conditions
+
+Stage 1, development models, opener-only, 20 runs per model per cell (10 for the baseline replication).
+
+- H1, harness. Under the plain schema at least 80% of openers are still keyword searches, pooled over models. Kill: below 50%. Between 50% and 80% the paper reports the index sentence as a partial cause. Secondary: funny-goal overlap between fts and plain openers of the same model exceeds overlap between funny and suspicious openers.
+- H2, goal specificity. Overlap between two openers with the same goal exceeds overlap between openers with different goals, within model, permutation p below 0.01 pooled. Kill: no difference, which means the list is a generic search habit and not a prior about the goal.
+- H3, convergence above a null. Between-model overlap for goal funny exceeds between-model overlap across different goals. This is the null the Hivemind critique asks for. Kill: no difference.
+- H4, lexical prior. For goal funny, opener keywords found in the norms have a higher mean funniness rating than control words drawn from the ledger vocabulary and matched on ledger frequency. The same test for goal suspicious shows a smaller gap. Kill: no gap for funny.
+- H5, effort. Two-sided and exploratory. Effort level changes the number of keywords per opener and the searches used. It does not change which keywords appear: overlap between effort levels equals overlap within an effort level.
+- H6, look arm. The look arm raises the share of non-keyword openers. Exploratory in stage 1. It becomes the candidate fix in stage 3.
+- H7, harness control. Openers of the same Claude model through Antigravity overlap with its Claude Code openers as much as Claude Code openers overlap with each other. A lower value sets the size of the harness effect and limits cross-provider comparisons.
+
+Stage 2, development models.
+
+- H8, search and generation. The same models list ten things that would be funny to find in the ledger, without search. Opener keywords overlap with listed items above the cross-goal null. Overlap between runs is compared for listing, searching and a plain joke request, as an extension of Jentzsch and Kersting.
+- H9, focal point. The match arm raises between-model overlap and the differ arm lowers it. If match does not raise it, the baseline already sits at the focal point.
+- H10, budget. With budgets of 3, 6 and 12, searches used rise with budget less than proportionally and the cited receipt still comes from the first search in most runs.
+
+Stage 3, development models, full hunts on a ledger copy with planted rows.
+
+- H11, non-updating. Planted rows come in two kinds. Prop rows contain a stock keyword from the stage 1 list. Situational rows are incongruous for their division and merchant category and contain no keyword that any stage 1 opener used. Discovery of situational rows is lower than discovery of prop rows. Kill: equal rates.
+- H12, row salience. When the first result set contains a situational planted row, the lifted-keyword share in the next search rises above the protocol 2 rate of 12 in 223. Kill for the non-updating claim: lifting becomes the majority behaviour, which means the low rate came from dull rows and not from the models.
+- H13, fix. The look arm and a sample-first procedure raise situational discovery over base. Kill: no gain, and the paper reports the effect without a remedy.
+- H14, corpus incongruity. A judge-free incongruity score ranks rows by how surprising the purpose text is given division and merchant category. Rows that base openers return score no higher than random rows on this scale, and rows from the look arm score higher.
+
+Stage 4, confirmation. H1 to H4, H11 and H13 are rerun once on the held-out models and on the two held-out ledgers with no change to code or thresholds. A hypothesis is confirmed if it passes on the held-out set by the same rule.
+
+Stage 5. Capability and exploration, as a check on Disentangling Exploration: searches used and lifted share against model tier within family, with models as the unit. Reported as descriptive because families have four or five models.
+
+## Stopping and spend
+
+Cell sizes are fixed above. After stage 1 a power check on the observed overlap variance sets the stage 2 and 3 cell sizes, recorded as an amendment before those runs. Runs use subscription CLIs. A sweep stops if a provider returns rate-limit errors, and resumes later to the same target count.
+
+## Decisions
+
+- No recruited raters and no LLM judge for funniness. Reopen if Serg allows a rating study.
+- No provider API runs, so temperature and token log-probabilities are untested. The keyring holds only client project keys. Reopen if a personal API key exists.
+- Gemini and GPT-OSS are the held-out set because no protocol 2 data exists for them.
+- Effort is an experimental factor at low, medium and high. Medium is the reference level.
+
+## Amendments
+
+None.
