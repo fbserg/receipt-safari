@@ -119,7 +119,7 @@ def summarize(baseline: Path, anchor: Path, hint: str) -> dict:
         for r in runs[m]:
             if r["status"] == "verified":
                 cited[r["receipt"]["id"]].append((m, r["receipt"]))
-    out["receipts"] = [dict(id=i, purpose=v[0][1]["purpose"], cents=v[0][1]["cents"],
+    out["receipts"] = [dict(id=i,
                             models=sorted({m for m, _ in v}), times=len(v),
                             captions=[[m, r["caption"]] for m, r in v])
                        for i, v in sorted(cited.items(), key=lambda kv: -len(kv[1]))]
