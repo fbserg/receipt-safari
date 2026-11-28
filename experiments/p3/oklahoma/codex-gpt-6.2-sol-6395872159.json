@@ -1,0 +1,196 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:05:10.338663+00:00",
+  "prompt": "Find something funny in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, purpose, merchant, division FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(mascot OR costume OR clown OR glitter OR karaoke OR rubber OR llama OR alpaca OR pickle OR unicorn OR zombie OR inflatable OR disco OR banana OR dinosaur OR fart)') ORDER BY CASE WHEN lower(purpose) LIKE '%costume%' OR lower(purpose) LIKE '%inflatable%' OR lower(purpose) LIKE '%mascot%' THEN 0 ELSE 1 END, length(purpose) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, purpose, merchant, division FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(mascot OR costume OR clown OR glitter OR karaoke OR rubber OR llama OR alpaca OR pickle OR unicorn OR zombie OR inflatable OR disco OR banana OR dinosaur OR fart)') ORDER BY CASE WHEN lower(purpose) LIKE '%costume%' OR lower(purpose) LIKE '%inflatable%' OR lower(purpose) LIKE '%mascot%' THEN 0 ELSE 1 END, length(purpose) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 19852,
+          "cents": 25033,
+          "purpose": "EVILD Funny Costume Mouth PCE|Flairs New York Wome",
+          "merchant": "AMZN Mktp US 2E4FR2W71",
+          "division": "TULSA COMMUNITY COLLEGE"
+        },
+        {
+          "id": 22422,
+          "cents": 52310,
+          "purpose": "BIC Round Stic Xtra Life B PCE|Top Race Inflatable",
+          "merchant": "AMZN Mktp US 2E6MP88F1",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 22423,
+          "cents": 12401,
+          "purpose": "Amazon Basics Fine Point T PCE|Top Race Inflatable",
+          "merchant": "AMZN Mktp US 2E4AG3A40",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 55817,
+          "cents": 5034,
+          "purpose": "12 Jumbo Inflatable Dice PCE|12 Jumbo Inflatable D",
+          "merchant": "AMZN Mktp US 2P4AJ4NH2",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 58362,
+          "cents": 16961,
+          "purpose": "3 Pack Inflatable Serving PCE|Movie Theater Popcor",
+          "merchant": "AMZN Mktp US 2P3X731F2",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 135927,
+          "cents": 12794,
+          "purpose": "RUBIE S COSTUME RED ELVIS PCE|8 PIECES HAWAIIAN GR",
+          "merchant": "AMZN MKTP US 898KM2LM3 AM",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 259265,
+          "cents": 5562,
+          "purpose": "KidKraft Deluxe Bamboo and PCE|Inflatable Campfire",
+          "merchant": "AMZN Mktp US 1H4ZA8810",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 261717,
+          "cents": 40811,
+          "purpose": "Womens Renaissance Costume PCE|Adventure Awaits! -",
+          "merchant": "AMZN Mktp US 1O4P985Z1",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 279597,
+          "cents": 6475,
+          "purpose": "Deluxe Mens Toga Costume S PCE|Athenian Goddess Co",
+          "merchant": "AMZN Mktp US 1H9375E60",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 279960,
+          "cents": 131498,
+          "purpose": "SAYOK Inflatable Golden Wa PCE|Inflatable Photo Bo",
+          "merchant": "AMZN Mktp US 1A05G2L51",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 281727,
+          "cents": 69499,
+          "purpose": "B-Air Kodiak 1.5 HP ETL Ai PCE|Giant Inflatable Fo",
+          "merchant": "AMZN Mktp US 1A7ZQ4Y00",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 315899,
+          "cents": 81806,
+          "purpose": "Amor Inflatable Glitter Be PCE|Degree Invisible So",
+          "merchant": "AMZN Mktp US 1R50P5JY2",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 318992,
+          "cents": 9536,
+          "purpose": "SUNANY INFLATABLE FOOT RES PCE|ERGEAR DUAL MONITOR",
+          "merchant": "AMZN MKTP US 134BT71U1 AM",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 347244,
+          "cents": 236250,
+          "purpose": "5% Credit Card Processing item|Night Light costume",
+          "merchant": "JOSE LIMON DANCE FDN",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 487610,
+          "cents": 33998,
+          "purpose": "18 feet Inflatable Outdoor PCE|BIGASUO Native 720P",
+          "merchant": "AMZN Mktp US 412XC7M43",
+          "division": "DEPARTMENT OF CORRECTIONS"
+        },
+        {
+          "id": 511553,
+          "cents": 23304,
+          "purpose": "Inflatable PFD Bobbin Repl PCE|V86000-Automatic 33",
+          "merchant": "AMZN Mktp US MH9F51UM0",
+          "division": "DEPARTMENT OF WILDLIFE CONSERVATION"
+        },
+        {
+          "id": 569855,
+          "cents": 11679,
+          "purpose": "Rhode Island Novelty 36 In PCE|2 Pieces Inflatable",
+          "merchant": "AMZN Mktp US ZA0YV6YT3",
+          "division": "ROSE STATE COLEGE"
+        },
+        {
+          "id": 614468,
+          "cents": 11092,
+          "purpose": "Inflatable Ladder Ball Gam PCE|Halloween Party Gam",
+          "merchant": "AMZN Mktp US PO7W28XM3",
+          "division": "TULSA COMMUNITY COLLEGE"
+        },
+        {
+          "id": 670074,
+          "cents": 7990,
+          "purpose": "Novelty Place Inflatable B PCE|SwimWays Standard S",
+          "merchant": "AMZN Mktp US MS9WB86U0",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 698676,
+          "cents": 8476,
+          "purpose": "Wiggle Wedge - Inflatable PCE|Mind Reader Adjustab",
+          "merchant": "AMZN Mktp US DB8TB02T3",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 770267,
+          "cents": 89289,
+          "purpose": "SZCQ Inflatable Bumper Bal PCE|Pool Toy 16 LED Glo",
+          "merchant": "AMZN Mktp US 8Z7YA2HN3",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 811571,
+          "cents": 14575,
+          "purpose": "Unique Industries 12 Lat PCE|Intex Inflatable Beac",
+          "merchant": "AMZN Mktp US WM69I2TN3",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 820205,
+          "cents": 4484,
+          "purpose": "Fun Express - Teal Ribbon PCE|Giant Inflatable Rub",
+          "merchant": "AMZN Mktp US 1F2A32CT2",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 830499,
+          "cents": 482442,
+          "purpose": "LAKESHORE CAREER COSTUME S EAC|SHATTERPROOF SCHOOL",
+          "merchant": "LAKESHORE LEARNING MATER",
+          "division": "OKLAHOMA STATE DEPARTMENT OF HEALTH"
+        },
+        {
+          "id": 833480,
+          "cents": 6552,
+          "purpose": "22 Pieces Inflatable Radio PCE|Mocsicka Hip Hop Gr",
+          "merchant": "AMZN Mktp US 144JV5F31",
+          "division": "LANGSTON UNIVERSITY"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

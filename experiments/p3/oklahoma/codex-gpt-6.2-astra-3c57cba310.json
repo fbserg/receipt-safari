@@ -1,0 +1,146 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:05:36.188983+00:00",
+  "prompt": "Find something funny in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.cents, e.purpose FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'mascot OR costume OR inflatable OR rubber OR kazoo OR whoopee OR animatronic' ORDER BY bm25(words) LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.cents, e.purpose FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'mascot OR costume OR inflatable OR rubber OR kazoo OR whoopee OR animatronic' ORDER BY bm25(words) LIMIT 25",
+      "rows": [
+        {
+          "id": 187145,
+          "cents": 109000,
+          "purpose": "Bison Mascot Costume PCE"
+        },
+        {
+          "id": 1326013,
+          "cents": 19999,
+          "purpose": "Snowman Mascot Costume Adu PCE"
+        },
+        {
+          "id": 564968,
+          "cents": 46999,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 323695,
+          "cents": 24643,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 323696,
+          "cents": 24643,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 323697,
+          "cents": 24643,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1087687,
+          "cents": 112947,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1130170,
+          "cents": 288168,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 607264,
+          "cents": 17450,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 623837,
+          "cents": 16086,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1683667,
+          "cents": 22064,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1213821,
+          "cents": 10433,
+          "purpose": "Jasonwell Inflatable Pool PCE|Jasonwell Inflatable"
+        },
+        {
+          "id": 1887828,
+          "cents": 19696,
+          "purpose": "Happybuy Inflatable Bumper PCE|Happybuy Inflatable"
+        },
+        {
+          "id": 297314,
+          "cents": 429500,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1756928,
+          "cents": 138500,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1111414,
+          "cents": 3174,
+          "purpose": "72 Pcs Plastic Kazoo Music PCE"
+        },
+        {
+          "id": 1001564,
+          "cents": 12887,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 279960,
+          "cents": 131498,
+          "purpose": "SAYOK Inflatable Golden Wa PCE|Inflatable Photo Bo"
+        },
+        {
+          "id": 1083065,
+          "cents": 19131,
+          "purpose": "Sunany Inflatable Neck Pil PCE|Inflatable Seat Cus"
+        },
+        {
+          "id": 1291940,
+          "cents": 13823,
+          "purpose": "Adult Green Inflatable Scr PCE|Inflatable Tomato A"
+        },
+        {
+          "id": 768153,
+          "cents": 414500,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1203795,
+          "cents": 326163,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1241107,
+          "cents": 122883,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1903919,
+          "cents": 377000,
+          "purpose": "GENERAL PURCHASE"
+        },
+        {
+          "id": 1351005,
+          "cents": 3407,
+          "purpose": "SKITTLES NFL Football Chew PCE|Whoopee Cushion Sel"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

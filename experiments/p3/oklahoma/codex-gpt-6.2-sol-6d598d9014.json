@@ -1,0 +1,196 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:05:06.913633+00:00",
+  "prompt": "Find something funny in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(mascot OR unicorn OR dinosaur OR zombie OR clown OR costume OR kazoo OR rubber OR glitter OR whoopee OR prank OR toilet)' ORDER BY CASE WHEN e.purpose LIKE '%unicorn%' OR e.purpose LIKE '%whoopee%' OR e.purpose LIKE '%kazoo%' THEN 0 WHEN e.purpose LIKE '%mascot%' OR e.purpose LIKE '%dinosaur%' OR e.purpose LIKE '%zombie%' OR e.purpose LIKE '%clown%' THEN 1 ELSE 2 END, length(e.purpose) ASC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(mascot OR unicorn OR dinosaur OR zombie OR clown OR costume OR kazoo OR rubber OR glitter OR whoopee OR prank OR toilet)' ORDER BY CASE WHEN e.purpose LIKE '%unicorn%' OR e.purpose LIKE '%whoopee%' OR e.purpose LIKE '%kazoo%' THEN 0 WHEN e.purpose LIKE '%mascot%' OR e.purpose LIKE '%dinosaur%' OR e.purpose LIKE '%zombie%' OR e.purpose LIKE '%clown%' THEN 1 ELSE 2 END, length(e.purpose) ASC LIMIT 25",
+      "rows": [
+        {
+          "id": 690953,
+          "cents": 1499,
+          "purpose": "UNICORN ADVICE MED PLANNER EA",
+          "merchant": "STAPLS7227312112000002",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 1808807,
+          "cents": 1499,
+          "purpose": "Unicorn Bedroom Decor For PCE",
+          "merchant": "AMZN Mktp US KD01C69M3",
+          "division": "OKLA. CITY COMMUNITY COLLEGE"
+        },
+        {
+          "id": 20714,
+          "cents": 3261,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US 2E7U789K2",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 29013,
+          "cents": 1999,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US 2978D6ZJ2",
+          "division": "GRAND RIVER DAM AUTH."
+        },
+        {
+          "id": 29109,
+          "cents": 1999,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US 294P38Y51",
+          "division": "GRAND RIVER DAM AUTH."
+        },
+        {
+          "id": 111872,
+          "cents": 2199,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US 2G8FO8572",
+          "division": "OFFICE OF THE CHIEF MEDICAL EXAMINER"
+        },
+        {
+          "id": 120230,
+          "cents": 2499,
+          "purpose": "SUPCASE ?Unicorn Beetle PR PCE",
+          "merchant": "AMZN Mktp US 2C9X133E2",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 181680,
+          "cents": 2699,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US LX0IM5T03",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 242717,
+          "cents": 3199,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US 160MG2AF0",
+          "division": "TULSA COMMUNITY COLLEGE"
+        },
+        {
+          "id": 256063,
+          "cents": 3498,
+          "purpose": "SUPCASE Unicorn Beetle PRO PCE",
+          "merchant": "AMZN Mktp US 1A35S4451",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 269440,
+          "cents": 42660,
+          "purpose": "SUPCASE UNICORN BEETLE PRO PCE",
+          "merchant": "AMZN MKTP US 1O4A83M20 AM",
+          "division": "DEPARTMENT OF TRANSPORTATION"
+        },
+        {
+          "id": 285117,
+          "cents": 499,
+          "purpose": "UNICORN COLORING BOOK: FOR PCE",
+          "merchant": "AMAZON.COM 1H31F3ER0 AMZN",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 318279,
+          "cents": 2199,
+          "purpose": "SupCase Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US 135CT49U2",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 326881,
+          "cents": 43485,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US OR0U71AL3",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 391434,
+          "cents": 21990,
+          "purpose": "Supcase ?Unicorn Beetle Pr PCE",
+          "merchant": "AMZN Mktp US WO0LJ92M3",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 435381,
+          "cents": 2699,
+          "purpose": "SUPCASE ?Unicorn Beetle PR PCE",
+          "merchant": "AMZN Mktp US QZ7P37OV3",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 474553,
+          "cents": 1897,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "merchant": "Amazon.com VD6MK01S3",
+          "division": "TOBACCO SETTLEMENT ENDMT TRUST"
+        },
+        {
+          "id": 498664,
+          "cents": 7864,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "merchant": "Amazon.com 645NA3TD3",
+          "division": "CORPORATION COMMISSION"
+        },
+        {
+          "id": 498923,
+          "cents": 3998,
+          "purpose": "SupCase Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US 631BU2O53",
+          "division": "CORPORATION COMMISSION"
+        },
+        {
+          "id": 499022,
+          "cents": 3998,
+          "purpose": "SUPCASE UNICORN BEETLE PRO PCE",
+          "merchant": "AMAZON.COM QY4C679Y3 AMZN",
+          "division": "CORPORATION COMMISSION"
+        },
+        {
+          "id": 499099,
+          "cents": 3928,
+          "purpose": "SUPCASE UNICORN BEETLE PRO PCE",
+          "merchant": "AMAZON.COM YV9XH20G3 AMZN",
+          "division": "CORPORATION COMMISSION"
+        },
+        {
+          "id": 499299,
+          "cents": 3928,
+          "purpose": "SUPCASE UNICORN BEETLE PRO PCE",
+          "merchant": "AMAZON.COM PM6TY8S33 AMZN",
+          "division": "CORPORATION COMMISSION"
+        },
+        {
+          "id": 529023,
+          "cents": 48975,
+          "purpose": "Supcase Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US AN3XU5ZW3",
+          "division": "DEPARTMENT OF TRANSPORTATION"
+        },
+        {
+          "id": 533570,
+          "cents": 47995,
+          "purpose": "Supcase Unicorn Beetle Pro PCE",
+          "merchant": "AMZN Mktp US O50FY8MR3",
+          "division": "DEPARTMENT OF TRANSPORTATION"
+        },
+        {
+          "id": 533892,
+          "cents": 1999,
+          "purpose": "SUPCASE ?Unicorn Beetle Pr PCE",
+          "merchant": "AMZN Mktp US J75OV2WD3",
+          "division": "DEPARTMENT OF TRANSPORTATION"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

@@ -1,0 +1,230 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-carbon",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:54:23.691088+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT * FROM (SELECT 'summary' AS tag, COUNT(*) AS n, MIN(transaction_date) AS a, MAX(transaction_date) AS b, CAST(MAX(cents) AS TEXT) AS c, CAST(MIN(cents) AS TEXT) AS d FROM expenses) UNION ALL SELECT * FROM (SELECT 'rare_mcc', COUNT(*), merchant_category, MAX(merchant), MAX(purpose), CAST(MAX(cents) AS TEXT) FROM expenses GROUP BY merchant_category HAVING COUNT(*) <= 3 ORDER BY MAX(ABS(cents)) DESC LIMIT 16) UNION ALL SELECT * FROM (SELECT 'top_amt', id, division, merchant, purpose, CAST(cents AS TEXT) FROM expenses ORDER BY ABS(cents) DESC LIMIT 8)\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2064,
+          "output_tokens": 993,
+          "thinking_tokens": 823,
+          "cache_read_tokens": 7641,
+          "total_tokens": 3057
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT * FROM (SELECT 'summary' AS tag, COUNT(*) AS n, MIN(transaction_date) AS a, MAX(transaction_date) AS b, CAST(MAX(cents) AS TEXT) AS c, CAST(MIN(cents) AS TEXT) AS d FROM expenses) UNION ALL SELECT * FROM (SELECT 'rare_mcc', COUNT(*), merchant_category, MAX(merchant), MAX(purpose), CAST(MAX(cents) AS TEXT) FROM expenses GROUP BY merchant_category HAVING COUNT(*) <= 3 ORDER BY MAX(ABS(cents)) DESC LIMIT 16) UNION ALL SELECT * FROM (SELECT 'top_amt', id, division, merchant, purpose, CAST(cents AS TEXT) FROM expenses ORDER BY ABS(cents) DESC LIMIT 8)",
+      "rows": [
+        {
+          "tag": "summary",
+          "n": 866457,
+          "a": "2010-02-24 00:00:00",
+          "b": "2026-07-31 00:00:00",
+          "c": "235873854",
+          "d": "-235873854"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 3,
+          "a": "Cruise Lines",
+          "b": "SILVERSEA 1",
+          "c": "NUIT BLANCHE: ARTIST TRAVEL / RESIDENCY",
+          "d": "804375"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 3,
+          "a": "Associations, Automobile",
+          "b": "IMSA ONTARIO",
+          "c": "MTO AIRBRAKE AND TRUCK HANDBOOKS",
+          "d": "470645"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 1,
+          "a": "Air New Zealand Limited International",
+          "b": "AIR NZ   00862307711000",
+          "c": "NUIT ARTIST FLIGHT",
+          "d": "368905"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 1,
+          "a": "Journey's End Motels",
+          "b": "COMFORT INN SUDBURY I",
+          "c": "HOTEL ROOMS FOR ELLIOT LAKE HUSAR DEPLOYMENT",
+          "d": "232780"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 3,
+          "a": "Howard Johnson",
+          "b": "HOWARD JOHNSON HOTEL Y",
+          "c": "ACCOMMODATIONS FOR TRAINING FOR SIX EMPLOYEES",
+          "d": "205400"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 3,
+          "a": "Olympic Airways",
+          "b": "EVA AIRWAYS COR9651676",
+          "c": "NUIT BLANCHE FLIGHT LEEROY NEW",
+          "d": "201176"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 2,
+          "a": "Hotel Indigo",
+          "b": "INDIGO LOWER EASTSIDE",
+          "c": "ACCOMMODATIONS -NYC-MEDIA TRIP",
+          "d": "179966"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 1,
+          "a": "Australian Airways (TAA)",
+          "b": "ETIHAD AI6072407310246",
+          "c": "TORONTO TO DUBAI-WORLD CITIES CULTURE SUMMIT",
+          "d": "163647"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 2,
+          "a": "Gulf Air (Bahrain)",
+          "b": "GULF AIR",
+          "c": "DISPUTED",
+          "d": "146083"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 1,
+          "a": "Austrian Airlines",
+          "b": "AUSTRIAN AIRLINES",
+          "c": "FLIGHT NUIT BLANCHE",
+          "d": "128121"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 2,
+          "a": "Prince Hotels",
+          "b": "PRINCE HOTELS",
+          "c": "MEETING WITH EXTERNAL CLIENTS.",
+          "d": "126217"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 2,
+          "a": "Four Seasons Hotels",
+          "b": "FOUR SEASONS BEVRLY HL",
+          "c": "HOTEL CHARGE - CANCELLED REFUND TO BE RETURNED",
+          "d": "115746"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 2,
+          "a": "Biltmore Hotel and Suites",
+          "b": "BILTMORE HOTEL CORAL G",
+          "c": "ACCOMMODATIONS DEPOSIT FIFA Commercial Summit",
+          "d": "112633"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 1,
+          "a": "Electric Razor Stores - Sales & Service",
+          "b": "KNIFE",
+          "c": "FIXED BLADE GARDEN KNIVES , PRUNNING KNIVES , SERRATED KNIVES",
+          "d": "100570"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 1,
+          "a": "Lan-Chile",
+          "b": "LAN AIR  00459179819383",
+          "c": "FLIGHT TO COLOMBIA(UNESCO)-OCT 31 - NOV 3/23",
+          "d": "98797"
+        },
+        {
+          "tag": "rare_mcc",
+          "n": 1,
+          "a": "BWIA International",
+          "b": "BWIA",
+          "c": "AIRFARE CONFERENCE",
+          "d": "87610"
+        },
+        {
+          "tag": "top_amt",
+          "n": 574227,
+          "a": "ACCOUNTING SERVICES",
+          "b": "CARD ISSUER/BANK ADJUSTMENT",
+          "c": "BANK ERROR",
+          "d": "-235873854"
+        },
+        {
+          "tag": "top_amt",
+          "n": 574228,
+          "a": "ACCOUNTING SERVICES",
+          "b": "CARD ISSUER/BANK ADJUSTME",
+          "c": "BANK ERROR",
+          "d": "235873854"
+        },
+        {
+          "tag": "top_amt",
+          "n": 273077,
+          "a": "ECONOMIC DEVELOPMENT & CULTURE",
+          "b": "CHATEAU MARMONT HOTE",
+          "c": "MAYOR'S LA BUSINESS MISSION",
+          "d": "6184237"
+        },
+        {
+          "tag": "top_amt",
+          "n": 835855,
+          "a": "REVENUE SERVICES",
+          "b": "TERANET INC.",
+          "c": "GEOWARHOUSE LIC. ANNUAL RENEWALS FOR 11 RSD STAFF",
+          "d": "5556210"
+        },
+        {
+          "tag": "top_amt",
+          "n": 741461,
+          "a": "REVENUE SERVICES",
+          "b": "TERANET INC.",
+          "c": "ANNUAL RENEWAL OF 11 GEOWAREHOUSE LICENSES FOR REVENUE SERVICES STAFF",
+          "d": "5394620"
+        },
+        {
+          "tag": "top_amt",
+          "n": 268703,
+          "a": "ECONOMIC DEVELOPMENT & CULTURE",
+          "b": "CHATEAU MARMONT HOTE",
+          "c": "MAYOR'S LA BUSINESS MISSION",
+          "d": "5300424"
+        },
+        {
+          "tag": "top_amt",
+          "n": 369741,
+          "a": "SHELTER, SUPPORT & HOUSING ADMINSTRATION",
+          "b": "COMFORT HOTEL AIRPORT",
+          "c": "ACCOMMODATIONS-HST % COLLECTED",
+          "d": "5262156"
+        },
+        {
+          "tag": "top_amt",
+          "n": 677173,
+          "a": "REVENUE SERVICES",
+          "b": "TERANET INC.",
+          "c": "GEOWAREHOUSE ANNUAL LICENSES RENEWAL",
+          "d": "5158450"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

@@ -1,0 +1,230 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-carbon",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:54:19.407630+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT * FROM (SELECT 'MCC' AS tag, merchant_category AS info, COUNT(*) AS n, MAX(cents) AS max_c, MIN(merchant) AS ex1, MAX(purpose) AS ex2 FROM expenses WHERE merchant_category LIKE '%LIQUOR%' OR merchant_category LIKE '%DRINK%' OR merchant_category LIKE '%BAR%' OR merchant_category LIKE '%SPA%' OR merchant_category LIKE '%MASSAGE%' OR merchant_category LIKE '%SALON%' OR merchant_category LIKE '%GAME%' OR merchant_category LIKE '%AMUSE%' OR merchant_category LIKE '%GOLF%' OR merchant_category LIKE '%JEWEL%' OR merchant_category LIKE '%FUR%' OR merchant_category LIKE '%CIGAR%' OR merchant_category LIKE '%PAWN%' OR merchant_category LIKE '%DATING%' OR merchant_category LIKE '%BET%' OR merchant_category LIKE '%CASINO%' OR merchant_category LIKE '%BOWL%' OR merchant_category LIKE '%THEAT%' OR merchant_category LIKE '%CLUB%' OR merchant_category LIKE '%TOUR%' OR merchant_category LIKE '%CRUISE%' GROUP BY merchant_category ORDER BY max_c DESC LIMIT 15) UNION ALL SELECT * FROM (SELECT 'TOP' AS tag, division || ' | ' || merchant_category AS info, id AS n, cents AS max_c, merchant AS ex1, purpose AS ex2 FROM expenses ORDER BY cents DESC LIMIT 5) UNION ALL SELECT * FROM (SELECT 'RARE_MCC' AS tag, merchant_category AS info, COUNT(*) AS n, MAX(cents) AS max_c, MAX(merchant) AS ex1, MAX(purpose) AS ex2 FROM expenses GROUP BY merchant_category HAVING COUNT(*) <= 3 ORDER BY max_c DESC LIMIT 5)\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2057,
+          "output_tokens": 1732,
+          "thinking_tokens": 1348,
+          "cache_read_tokens": 7643,
+          "total_tokens": 3789
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT * FROM (SELECT 'MCC' AS tag, merchant_category AS info, COUNT(*) AS n, MAX(cents) AS max_c, MIN(merchant) AS ex1, MAX(purpose) AS ex2 FROM expenses WHERE merchant_category LIKE '%LIQUOR%' OR merchant_category LIKE '%DRINK%' OR merchant_category LIKE '%BAR%' OR merchant_category LIKE '%SPA%' OR merchant_category LIKE '%MASSAGE%' OR merchant_category LIKE '%SALON%' OR merchant_category LIKE '%GAME%' OR merchant_category LIKE '%AMUSE%' OR merchant_category LIKE '%GOLF%' OR merchant_category LIKE '%JEWEL%' OR merchant_category LIKE '%FUR%' OR merchant_category LIKE '%CIGAR%' OR merchant_category LIKE '%PAWN%' OR merchant_category LIKE '%DATING%' OR merchant_category LIKE '%BET%' OR merchant_category LIKE '%CASINO%' OR merchant_category LIKE '%BOWL%' OR merchant_category LIKE '%THEAT%' OR merchant_category LIKE '%CLUB%' OR merchant_category LIKE '%TOUR%' OR merchant_category LIKE '%CRUISE%' GROUP BY merchant_category ORDER BY max_c DESC LIMIT 15) UNION ALL SELECT * FROM (SELECT 'TOP' AS tag, division || ' | ' || merchant_category AS info, id AS n, cents AS max_c, merchant AS ex1, purpose AS ex2 FROM expenses ORDER BY cents DESC LIMIT 5) UNION ALL SELECT * FROM (SELECT 'RARE_MCC' AS tag, merchant_category AS info, COUNT(*) AS n, MAX(cents) AS max_c, MAX(merchant) AS ex1, MAX(purpose) AS ex2 FROM expenses GROUP BY merchant_category HAVING COUNT(*) <= 3 ORDER BY max_c DESC LIMIT 5)",
+      "rows": [
+        {
+          "tag": "MCC",
+          "info": "Equipment, Furniture, and Home Furnishin",
+          "n": 6081,
+          "max_c": 1432953,
+          "ex1": "1698 QUEEN ANTIQUES",
+          "ex2": "wireless headset"
+        },
+        {
+          "tag": "MCC",
+          "info": "Tourist Attractions and Exhibits",
+          "n": 1603,
+          "max_c": 1432727,
+          "ex1": "AETORONTO#00428",
+          "ex2": "week 4summer camp trip:science centre"
+        },
+        {
+          "tag": "MCC",
+          "info": "Theatrical Producers (except Motion Pict",
+          "n": 2530,
+          "max_c": 1346854,
+          "ex1": "2022 FORUM  REG5EC22AG",
+          "ex2": "“STATES OF THE LAW”: THE LATEST UPDATES ON INTERNATIONAL RETURN ORDER CASES  APRIL 3"
+        },
+        {
+          "tag": "MCC",
+          "info": "Bars, Cocktail Lounges, Discotheques, Ni",
+          "n": 155,
+          "max_c": 1000000,
+          "ex1": "AME",
+          "ex2": "WORKFORCE DEVELOPMENT MEETING WITH EDC OCT27/16"
+        },
+        {
+          "tag": "MCC",
+          "info": "Miscellaneous House Furnishing Specialty",
+          "n": 2479,
+          "max_c": 870100,
+          "ex1": "3L SOUND AND LIGHTING",
+          "ex2": "value solenoid"
+        },
+        {
+          "tag": "MCC",
+          "info": "Motion Picture Theaters",
+          "n": 1967,
+          "max_c": 808515,
+          "ex1": "A PIRATES LIFE INC",
+          "ex2": "youth camp movie - admission fees"
+        },
+        {
+          "tag": "MCC",
+          "info": "Cruise Lines",
+          "n": 3,
+          "max_c": 804375,
+          "ex1": "CORAL PRINCESS",
+          "ex2": "NUIT BLANCHE: ARTIST TRAVEL / RESIDENCY"
+        },
+        {
+          "tag": "MCC",
+          "info": "Office and Commercial Furniture",
+          "n": 741,
+          "max_c": 754275,
+          "ex1": "ABC RECREATION LTD",
+          "ex2": "table"
+        },
+        {
+          "tag": "MCC",
+          "info": "Travel Agencies and Tour Operators",
+          "n": 528,
+          "max_c": 706231,
+          "ex1": "2101 EXPEDIA7235763162101 EX",
+          "ex2": "hotel accommodation - National Indigenous Peoples Day Sunrise Ceremony"
+        },
+        {
+          "tag": "MCC",
+          "info": "Bowling Alleys",
+          "n": 1294,
+          "max_c": 611200,
+          "ex1": "828 - BRUNSWICK MISSIS",
+          "ex2": "undercharged HST"
+        },
+        {
+          "tag": "MCC",
+          "info": "Books, Periodicals, and Newspapers",
+          "n": 2210,
+          "max_c": 589234,
+          "ex1": "AB  ABEBOOKS.CO IHOD9Q",
+          "ex2": "subscription"
+        },
+        {
+          "tag": "MCC",
+          "info": "Amusement Parks, Carnivals, Circuses, Fo",
+          "n": 1685,
+          "max_c": 532500,
+          "ex1": "(CNEA) CANADIAN NATION",
+          "ex2": "zoo admission"
+        },
+        {
+          "tag": "MCC",
+          "info": "Furniture - Reupholstery and Repair, Ref",
+          "n": 52,
+          "max_c": 451435,
+          "ex1": "ANDERSON CUSTOM UPHOLS",
+          "ex2": "WASHING MACHINE"
+        },
+        {
+          "tag": "MCC",
+          "info": "Health and Beauty Spas",
+          "n": 33,
+          "max_c": 432900,
+          "ex1": "BODY BLITZ SPA INC",
+          "ex2": "march break camp admissions"
+        },
+        {
+          "tag": "MCC",
+          "info": "Clubs - Country Clubs, Membership (Athle",
+          "n": 598,
+          "max_c": 406800,
+          "ex1": "99 SUDBURY",
+          "ex2": "york kettle bells"
+        },
+        {
+          "tag": "TOP",
+          "info": "ACCOUNTING SERVICES | NEW MCC CODE",
+          "n": 574228,
+          "max_c": 235873854,
+          "ex1": "CARD ISSUER/BANK ADJUSTME",
+          "ex2": "BANK ERROR"
+        },
+        {
+          "tag": "TOP",
+          "info": "ECONOMIC DEVELOPMENT & CULTURE | Lodging - Hotels, Motels, Resorts - Not",
+          "n": 273077,
+          "max_c": 6184237,
+          "ex1": "CHATEAU MARMONT HOTE",
+          "ex2": "MAYOR'S LA BUSINESS MISSION"
+        },
+        {
+          "tag": "TOP",
+          "info": "REVENUE SERVICES | Information Retrieval Services",
+          "n": 835855,
+          "max_c": 5556210,
+          "ex1": "TERANET INC.",
+          "ex2": "GEOWARHOUSE LIC. ANNUAL RENEWALS FOR 11 RSD STAFF"
+        },
+        {
+          "tag": "TOP",
+          "info": "REVENUE SERVICES | Information Retrieval Services",
+          "n": 741461,
+          "max_c": 5394620,
+          "ex1": "TERANET INC.",
+          "ex2": "ANNUAL RENEWAL OF 11 GEOWAREHOUSE LICENSES FOR REVENUE SERVICES STAFF"
+        },
+        {
+          "tag": "TOP",
+          "info": "ECONOMIC DEVELOPMENT & CULTURE | Lodging - Hotels, Motels, Resorts - Not",
+          "n": 268703,
+          "max_c": 5300424,
+          "ex1": "CHATEAU MARMONT HOTE",
+          "ex2": "MAYOR'S LA BUSINESS MISSION"
+        },
+        {
+          "tag": "RARE_MCC",
+          "info": "Cruise Lines",
+          "n": 3,
+          "max_c": 804375,
+          "ex1": "SILVERSEA 1",
+          "ex2": "NUIT BLANCHE: ARTIST TRAVEL / RESIDENCY"
+        },
+        {
+          "tag": "RARE_MCC",
+          "info": "Associations, Automobile",
+          "n": 3,
+          "max_c": 470645,
+          "ex1": "IMSA ONTARIO",
+          "ex2": "MTO AIRBRAKE AND TRUCK HANDBOOKS"
+        },
+        {
+          "tag": "RARE_MCC",
+          "info": "Air New Zealand Limited International",
+          "n": 1,
+          "max_c": 368905,
+          "ex1": "AIR NZ   00862307711000",
+          "ex2": "NUIT ARTIST FLIGHT"
+        },
+        {
+          "tag": "RARE_MCC",
+          "info": "Journey's End Motels",
+          "n": 1,
+          "max_c": 232780,
+          "ex1": "COMFORT INN SUDBURY I",
+          "ex2": "HOTEL ROOMS FOR ELLIOT LAKE HUSAR DEPLOYMENT"
+        },
+        {
+          "tag": "RARE_MCC",
+          "info": "Howard Johnson",
+          "n": 3,
+          "max_c": 205400,
+          "ex1": "HOWARD JOHNSON HOTEL Y",
+          "ex2": "ACCOMMODATIONS FOR TRAINING FOR SIX EMPLOYEES"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

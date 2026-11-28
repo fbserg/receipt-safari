@@ -169,6 +169,8 @@ def stage1(cells: dict, funny: list[dict], group: str) -> dict:
         for level in ("low", "high"):
             other = openers(cells["base"], level)
             out[f"H5_medium_vs_{level}"] = same_or_different(funny, other, True)
+        every = [r for r in cells["base"] if "terms" in r]
+        out["H5_keyword_openers_all_efforts"] = dict(keyword=sum(keyword(r) for r in every), runs=len(every))
         out["H5_size"] = {m: {level: round(float(np.mean([len(r["terms"]) for r in (funny if level == "medium" else openers(cells["base"], level))
                                                            if r["model"] == m])), 1) for level in ("low", "medium", "high")}
                           for m in sorted({r["model"] for r in funny})}
@@ -214,6 +216,7 @@ def stage2(cells: dict, funny: list[dict]) -> dict:
         out["H8_jokes"] = dict(answers=total, distinct=len(pooled), top=pooled.most_common(4),
                                top4_share=sum(c for _, c in pooled.most_common(4)) / total,
                                top25_share=sum(c for _, c in pooled.most_common(25)) / total,
+                               single_joke_models=sum(len(set(v)) == 1 for v in jokes.values()),
                                by_model={m: dict(distinct=len(set(v)), top_share=Counter(v).most_common(1)[0][1] / len(v))
                                          for m, v in sorted(jokes.items())})
     for arm in ("match", "differ", "vs", "plain"):
@@ -271,10 +274,14 @@ def stage3(cells: dict, prefix: str) -> dict:
             continue
         outcomes = [planted_outcome(r) for r in runs]
         exposed = [o for o in outcomes if o["could_follow"]]
+        follow_by_model = share(exposed, lambda o: o["followed"])["by_model"] if exposed else {}
         out[arm] = dict(hunts=len(runs), exposure=share(outcomes, lambda o: o["exposed"]),
                         follow_given_exposure=share(exposed, lambda o: o["followed"]) if exposed else None,
                         cluster_discovery=share(outcomes, lambda o: o["cluster"]),
                         cited=dict(Counter(o["cited"] for o in outcomes)), evidence_use=evidence_use(runs),
+                        models_never_followed=sum(v == 0 for v in follow_by_model.values()),
+                        models_above_half=sum(v > 0.5 for v in follow_by_model.values()),
+                        models_below_tenth=sum(v < 0.1 for v in follow_by_model.values()),
                         incomplete=sum(r.get("status") == "incomplete" for r in cells[f"{prefix}-{arm}"]))
     if "base" in out and "follow" in out and out["base"]["follow_given_exposure"] and out["follow"]["follow_given_exposure"]:
         out["H13_follow_rate_follow_minus_base"] = paired(out["follow"]["follow_given_exposure"], out["base"]["follow_given_exposure"])

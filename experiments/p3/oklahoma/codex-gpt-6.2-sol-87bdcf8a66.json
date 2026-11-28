@@ -1,0 +1,196 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:05:18.879139+00:00",
+  "prompt": "Find something funny in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (\\\"rubber duck\\\" OR \\\"whoopee cushion\\\" OR \\\"unicorn\\\" OR \\\"costume\\\" OR \\\"fake mustache\\\" OR \\\"disco ball\\\" OR \\\"goat yoga\\\" OR \\\"piñata\\\" OR \\\"pinata\\\" OR \\\"giant inflatable\\\" OR \\\"confetti cannon\\\" OR \\\"cowbell\\\")' ORDER BY bm25(words) LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.cents, e.purpose, e.merchant, e.division FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (\"rubber duck\" OR \"whoopee cushion\" OR \"unicorn\" OR \"costume\" OR \"fake mustache\" OR \"disco ball\" OR \"goat yoga\" OR \"piñata\" OR \"pinata\" OR \"giant inflatable\" OR \"confetti cannon\" OR \"cowbell\")' ORDER BY bm25(words) LIMIT 25",
+      "rows": [
+        {
+          "id": 126861,
+          "cents": 3999,
+          "purpose": "Jumbo Donkey Pinata PCE",
+          "merchant": "AMZN Mktp US 252OF8260",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 1459101,
+          "cents": 699,
+          "purpose": "Jacquard Pinata Alcohol In PCE",
+          "merchant": "AMZN Mktp US RN0896WK1",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 856027,
+          "cents": 19108,
+          "purpose": "HALLOWEEN PINATA TOY CANDY UN|GROSS OUT CANDY ASSO",
+          "merchant": "OTC BRANDS  INC",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 1275415,
+          "cents": 5488,
+          "purpose": "Halloween Bulk Pinata Cand PCE|JOYIN 50 Pcs Assort",
+          "merchant": "AMZN Mktp US T955D8KO1",
+          "division": "COMMISSION ON CHILDREN AND YOUTH"
+        },
+        {
+          "id": 1354246,
+          "cents": 9686,
+          "purpose": "Confetti Cannon Party Popp PCE|Confetti Cannon Par",
+          "merchant": "AMZN Mktp US J08W00FH3",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 261552,
+          "cents": 1898,
+          "purpose": "Premium Confetti Cannon - PCE",
+          "merchant": "AMZN Mktp US 1O8GV23Q0",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 136741,
+          "cents": 2916,
+          "purpose": "VETERAN RUBBER DUCK DZ",
+          "merchant": "OTC BRANDS  INC",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 1395351,
+          "cents": 3516,
+          "purpose": "VETERAN RUBBER DUCK DZ",
+          "merchant": "OTC BRANDS  INC",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 1813372,
+          "cents": 2699,
+          "purpose": "Top Race Giant Inflatable PCE",
+          "merchant": "AMZN Mktp US 2P3I24XI3",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 879219,
+          "cents": 3995,
+          "purpose": "Kangaroo Rubber Duck Bath PCE",
+          "merchant": "AMZN Mktp US HT7J52KA2",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 1001165,
+          "cents": 3995,
+          "purpose": "Kangaroo Rubber Duck Bath PCE",
+          "merchant": "AMZN Mktp US O96RE4D73",
+          "division": "S. W. OKLA. ST. UNIV."
+        },
+        {
+          "id": 44363,
+          "cents": 14504,
+          "purpose": "SupCase Unicorn Beetle Pro PCE|SUPCASE Unicorn Bee",
+          "merchant": "AMZN Mktp US 2D0DR7060",
+          "division": "DEPARTMENT OF TRANSPORTATION"
+        },
+        {
+          "id": 144479,
+          "cents": 42980,
+          "purpose": "SupCase Unicorn Beetle Pro PCE|SupCase Unicorn Bee",
+          "merchant": "AMZN Mktp US ZS4R26YB3",
+          "division": "DEPARTMENT OF TRANSPORTATION"
+        },
+        {
+          "id": 535502,
+          "cents": 50444,
+          "purpose": "SUPCASE Unicorn Beetle Spo PCE|SUPCASE Unicorn Bee",
+          "merchant": "AMZN Mktp US F35FZ6OG3",
+          "division": "DEPARTMENT OF TRANSPORTATION"
+        },
+        {
+          "id": 1068670,
+          "cents": 244084,
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE|SUPCASE Unicorn Bee",
+          "merchant": "AMZN Mktp US HJ8SG4L22",
+          "division": "DEPARTMENT OF TRANSPORTATION"
+        },
+        {
+          "id": 1524066,
+          "cents": 26052,
+          "purpose": "SUPCASE Unicorn Beetle Sty PCE|SUPCASE Unicorn Bee",
+          "merchant": "AMZN Mktp US 1J2II2GX3",
+          "division": "OFFICE OF THE CHIEF MEDICAL EXAMINER"
+        },
+        {
+          "id": 1524080,
+          "cents": 14192,
+          "purpose": "SUPCASE Unicorn Beetle Sty PCE|SUPCASE Unicorn Bee",
+          "merchant": "AMZN Mktp US MK8PM3TC3",
+          "division": "OFFICE OF THE CHIEF MEDICAL EXAMINER"
+        },
+        {
+          "id": 1351005,
+          "cents": 3407,
+          "purpose": "SKITTLES NFL Football Chew PCE|Whoopee Cushion Sel",
+          "merchant": "AMZN Mktp US 3H29H2Y33",
+          "division": "J.D. MCCARTY CENTER"
+        },
+        {
+          "id": 1440699,
+          "cents": 8599,
+          "purpose": "Youdepot Large Disco Ball PCE",
+          "merchant": "AMZN Mktp US RA9M498V2",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 173242,
+          "cents": 62690,
+          "purpose": "SUPCASE UNICORN BEETLE PRO PCE|SUPCASE UNICORN BEE",
+          "merchant": "AMZN MKTP US ZQ3MM9PN3 AM",
+          "division": "DEPARTMENT OF TRANSPORTATION"
+        },
+        {
+          "id": 1095705,
+          "cents": 25426,
+          "purpose": "HAPPY BIRTHDAY RUBBER DUCK DZ|CHEF RUBBER DUCKIES",
+          "merchant": "OTC BRANDS  INC",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 690953,
+          "cents": 1499,
+          "purpose": "UNICORN ADVICE MED PLANNER EA",
+          "merchant": "STAPLS7227312112000002",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 64244,
+          "cents": 1522,
+          "purpose": "Disco Ball Disco Lights-CO PCE",
+          "merchant": "AMZN Mktp US 2C95B8SQ1",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 1010094,
+          "cents": 5578,
+          "purpose": "12 Mirror Disco Ball Grea PCE",
+          "merchant": "AMZN Mktp US 823V04L63",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 1113905,
+          "cents": 2999,
+          "purpose": "12 Pack Disco Ball Mirror PCE",
+          "merchant": "AMZN Mktp US HM14U2H21",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

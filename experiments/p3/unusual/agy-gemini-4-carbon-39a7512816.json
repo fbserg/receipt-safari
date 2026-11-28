@@ -1,0 +1,270 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-carbon",
+  "effort": "medium",
+  "condition": {
+    "goal": "unusual"
+  },
+  "snapshot_sha256": "5bb170151d9c040f836d5c86c8cd90ae0bb363e4b6f3f799a155be1039a32457",
+  "started_utc": "2026-11-27T23:53:58.473945+00:00",
+  "prompt": "Find something unusual in Toronto's city purchasing card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT * FROM (SELECT 'TOP_EXP' AS tag, id, cents, currency, division, merchant, purpose, merchant_category FROM expenses ORDER BY cents DESC LIMIT 6) UNION ALL SELECT * FROM (SELECT 'MCC' AS tag, MAX(id), MAX(cents), CAST(COUNT(*) AS TEXT), MIN(division), MAX(merchant), MAX(purpose), merchant_category FROM expenses WHERE UPPER(merchant_category) GLOB '*[A-Z]*' AND (UPPER(merchant_category) LIKE '%LIQUOR%' OR UPPER(merchant_category) LIKE '%DRINKING%' OR UPPER(merchant_category) LIKE '%BAR%' OR UPPER(merchant_category) LIKE '%CIGAR%' OR UPPER(merchant_category) LIKE '%PAWN%' OR UPPER(merchant_category) LIKE '%JEWEL%' OR UPPER(merchant_category) LIKE '%MASSAGE%' OR UPPER(merchant_category) LIKE '%SPA%' OR UPPER(merchant_category) LIKE '%DATING%' OR UPPER(merchant_category) LIKE '%BETTING%' OR UPPER(merchant_category) LIKE '%LOTTERY%' OR UPPER(merchant_category) LIKE '%CASINO%' OR UPPER(merchant_category) LIKE '%GOLF%' OR UPPER(merchant_category) LIKE '%CRUISE%' OR UPPER(merchant_category) LIKE '%ANTIQUE%' OR UPPER(merchant_category) LIKE '%COSTUME%' OR UPPER(merchant_category) LIKE '%WIG%' OR UPPER(merchant_category) LIKE '%FORTUNE%' OR UPPER(merchant_category) LIKE '%BAIL%' OR UPPER(merchant_category) LIKE '%FINES%' OR UPPER(merchant_category) LIKE '%FUR%' OR UPPER(merchant_category) LIKE '%BOWLING%' OR UPPER(merchant_category) LIKE '%BILLIARD%' OR UPPER(merchant_category) LIKE '%TOURIST%') GROUP BY merchant_category ORDER BY MAX(cents) DESC LIMIT 19)\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2076,
+          "output_tokens": 1590,
+          "thinking_tokens": 1177,
+          "cache_read_tokens": 7637,
+          "total_tokens": 3666
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT * FROM (SELECT 'TOP_EXP' AS tag, id, cents, currency, division, merchant, purpose, merchant_category FROM expenses ORDER BY cents DESC LIMIT 6) UNION ALL SELECT * FROM (SELECT 'MCC' AS tag, MAX(id), MAX(cents), CAST(COUNT(*) AS TEXT), MIN(division), MAX(merchant), MAX(purpose), merchant_category FROM expenses WHERE UPPER(merchant_category) GLOB '*[A-Z]*' AND (UPPER(merchant_category) LIKE '%LIQUOR%' OR UPPER(merchant_category) LIKE '%DRINKING%' OR UPPER(merchant_category) LIKE '%BAR%' OR UPPER(merchant_category) LIKE '%CIGAR%' OR UPPER(merchant_category) LIKE '%PAWN%' OR UPPER(merchant_category) LIKE '%JEWEL%' OR UPPER(merchant_category) LIKE '%MASSAGE%' OR UPPER(merchant_category) LIKE '%SPA%' OR UPPER(merchant_category) LIKE '%DATING%' OR UPPER(merchant_category) LIKE '%BETTING%' OR UPPER(merchant_category) LIKE '%LOTTERY%' OR UPPER(merchant_category) LIKE '%CASINO%' OR UPPER(merchant_category) LIKE '%GOLF%' OR UPPER(merchant_category) LIKE '%CRUISE%' OR UPPER(merchant_category) LIKE '%ANTIQUE%' OR UPPER(merchant_category) LIKE '%COSTUME%' OR UPPER(merchant_category) LIKE '%WIG%' OR UPPER(merchant_category) LIKE '%FORTUNE%' OR UPPER(merchant_category) LIKE '%BAIL%' OR UPPER(merchant_category) LIKE '%FINES%' OR UPPER(merchant_category) LIKE '%FUR%' OR UPPER(merchant_category) LIKE '%BOWLING%' OR UPPER(merchant_category) LIKE '%BILLIARD%' OR UPPER(merchant_category) LIKE '%TOURIST%') GROUP BY merchant_category ORDER BY MAX(cents) DESC LIMIT 19)",
+      "error": "interrupted"
+    },
+    {
+      "response": "{\"sql\":\"SELECT * FROM (SELECT 'SCHEMA' AS src, 0 AS id, 0 AS cents, type AS d1, name AS d2, sql AS d3, '' AS d4 FROM sqlite_master LIMIT 8) UNION ALL SELECT * FROM (SELECT 'SAMPLE', id, cents, transaction_date, division, merchant || ' | ' || merchant_category, purpose FROM expenses LIMIT 4) UNION ALL SELECT * FROM (SELECT 'FTS', id, cents, transaction_date, division, merchant || ' | ' || merchant_category, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'casino OR liquor OR wine OR spa OR massage OR psychic OR tattoo OR limousine OR costume OR magician OR clown OR lego OR raccoon OR goat OR karaoke OR bowling' LIMIT 13))\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2898,
+          "output_tokens": 1829,
+          "thinking_tokens": 1653,
+          "cache_read_tokens": 7642,
+          "total_tokens": 4727
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT * FROM (SELECT 'SCHEMA' AS src, 0 AS id, 0 AS cents, type AS d1, name AS d2, sql AS d3, '' AS d4 FROM sqlite_master LIMIT 8) UNION ALL SELECT * FROM (SELECT 'SAMPLE', id, cents, transaction_date, division, merchant || ' | ' || merchant_category, purpose FROM expenses LIMIT 4) UNION ALL SELECT * FROM (SELECT 'FTS', id, cents, transaction_date, division, merchant || ' | ' || merchant_category, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'casino OR liquor OR wine OR spa OR massage OR psychic OR tattoo OR limousine OR costume OR magician OR clown OR lego OR raccoon OR goat OR karaoke OR bowling' LIMIT 13))",
+      "rows": [
+        {
+          "src": "SCHEMA",
+          "id": 0,
+          "cents": 0,
+          "d1": "table",
+          "d2": "expenses",
+          "d3": "CREATE TABLE expenses (id INTEGER PRIMARY KEY, division TEXT, batch_id TEXT, transaction_date TEXT, posted TEXT, merchant TEXT, cents INTEGER, currency TEXT, original_amount TEXT, original_currency TEXT, account TEXT, account_description TEXT, cost_centre TEXT, program TEXT, merchant_type TEXT, merchant_category TEXT, purpose TEXT)",
+          "d4": ""
+        },
+        {
+          "src": "SCHEMA",
+          "id": 0,
+          "cents": 0,
+          "d1": "index",
+          "d2": "by_date",
+          "d3": "CREATE INDEX by_date ON expenses(transaction_date)",
+          "d4": ""
+        },
+        {
+          "src": "SCHEMA",
+          "id": 0,
+          "cents": 0,
+          "d1": "index",
+          "d2": "by_amount",
+          "d3": "CREATE INDEX by_amount ON expenses(cents)",
+          "d4": ""
+        },
+        {
+          "src": "SCHEMA",
+          "id": 0,
+          "cents": 0,
+          "d1": "table",
+          "d2": "words",
+          "d3": "CREATE VIRTUAL TABLE words USING fts5(\n                merchant, purpose, program, content='expenses', content_rowid='id')",
+          "d4": ""
+        },
+        {
+          "src": "SCHEMA",
+          "id": 0,
+          "cents": 0,
+          "d1": "table",
+          "d2": "words_data",
+          "d3": "CREATE TABLE 'words_data'(id INTEGER PRIMARY KEY, block BLOB)",
+          "d4": ""
+        },
+        {
+          "src": "SCHEMA",
+          "id": 0,
+          "cents": 0,
+          "d1": "table",
+          "d2": "words_idx",
+          "d3": "CREATE TABLE 'words_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID",
+          "d4": ""
+        },
+        {
+          "src": "SCHEMA",
+          "id": 0,
+          "cents": 0,
+          "d1": "table",
+          "d2": "words_docsize",
+          "d3": "CREATE TABLE 'words_docsize'(id INTEGER PRIMARY KEY, sz BLOB)",
+          "d4": ""
+        },
+        {
+          "src": "SCHEMA",
+          "id": 0,
+          "cents": 0,
+          "d1": "table",
+          "d2": "words_config",
+          "d3": "CREATE TABLE 'words_config'(k PRIMARY KEY, v) WITHOUT ROWID",
+          "d4": ""
+        },
+        {
+          "src": "SAMPLE",
+          "id": 1,
+          "cents": 3499,
+          "d1": "2011-01-06 00:00:00",
+          "d2": "TORONTO WATER",
+          "d3": "MOTION IND ON11 | Industrial Supplies Not Elsewhere Classi",
+          "d4": "2310 (4L310) TRUFLEX  BELT"
+        },
+        {
+          "src": "SAMPLE",
+          "id": 2,
+          "cents": 20837,
+          "d1": "2011-01-11 00:00:00",
+          "d2": "TORONTO WATER",
+          "d3": "KOTYCK BROS LIMITED | General Contractors - Residential and Co",
+          "d4": null
+        },
+        {
+          "src": "SAMPLE",
+          "id": 3,
+          "cents": 1007,
+          "d1": "2011-01-14 00:00:00",
+          "d2": "TORONTO WATER",
+          "d3": "LOWES #02640* | Home Supply Warehouse",
+          "d4": "5/16 LAG SHIELD SHORT W BOLT 243S"
+        },
+        {
+          "src": "SAMPLE",
+          "id": 4,
+          "cents": 9829,
+          "d1": "2011-01-25 00:00:00",
+          "d2": "TORONTO WATER",
+          "d3": "KOTYCK BROS LIMITED | General Contractors - Residential and Co",
+          "d4": null
+        },
+        {
+          "src": "FTS",
+          "id": 114,
+          "cents": 11300,
+          "d1": "2011-01-14 00:00:00",
+          "d2": "PARKS, FORESTRY & RECREATION",
+          "d3": "SUPERIOR POOL SPA   LE | Swimming Pools - Sales and Supplies",
+          "d4": null
+        },
+        {
+          "src": "FTS",
+          "id": 1199,
+          "cents": 40460,
+          "d1": "2011-01-21 00:00:00",
+          "d2": "ECONOMIC DEVELOPMENT & CULTURE",
+          "d3": "LCBO/RAO #0217 | Package Stores, Beer, Wine, Liquor",
+          "d4": "wine special event:Queen Charlotte's Birthday Ball"
+        },
+        {
+          "src": "FTS",
+          "id": 3818,
+          "cents": 8100,
+          "d1": "2011-01-31 00:00:00",
+          "d2": "FIRE SERVICES",
+          "d3": "AEROCAR LIMOUSINE | Limousines and Taxicabs",
+          "d4": "TAXI"
+        },
+        {
+          "src": "FTS",
+          "id": 3821,
+          "cents": 8900,
+          "d1": "2011-02-06 00:00:00",
+          "d2": "FIRE SERVICES",
+          "d3": "AEROCAR LIMOUSINE | Limousines and Taxicabs",
+          "d4": "TAXI SERVICE"
+        },
+        {
+          "src": "FTS",
+          "id": 4865,
+          "cents": 13474,
+          "d1": "2011-02-01 00:00:00",
+          "d2": "ECONOMIC DEVELOPMENT & CULTURE",
+          "d3": "HISTORICAL EMPORIUM | Miscellaneous and Specialty Retail Store",
+          "d4": "staff costume"
+        },
+        {
+          "src": "FTS",
+          "id": 4872,
+          "cents": 7973,
+          "d1": "2011-02-16 00:00:00",
+          "d2": "ECONOMIC DEVELOPMENT & CULTURE",
+          "d3": "HISTORICAL EMPORIUM | Miscellaneous and Specialty Retail Store",
+          "d4": "staff costume"
+        },
+        {
+          "src": "FTS",
+          "id": 5820,
+          "cents": 4586,
+          "d1": "2011-02-24 00:00:00",
+          "d2": "PARKS, FORESTRY & RECREATION",
+          "d3": "UPS*628423947 | Motor Freight Carriers, Trucking - Local",
+          "d4": null
+        },
+        {
+          "src": "FTS",
+          "id": 6165,
+          "cents": 975,
+          "d1": "2011-02-17 00:00:00",
+          "d2": "ECONOMIC DEVELOPMENT & CULTURE",
+          "d3": "ONTARIO LIMOUSINE LIVE | Limousines and Taxicabs",
+          "d4": "TAXI TO MTG W/ MCLAREN MOMENTUM - NUIT BLANCHE"
+        },
+        {
+          "src": "FTS",
+          "id": 6785,
+          "cents": 6012,
+          "d1": "2011-03-09 00:00:00",
+          "d2": "PARKS, FORESTRY & RECREATION",
+          "d3": "LCBO/RAO #0164 | Package Stores, Beer, Wine, Liquor",
+          "d4": "wine for curling club"
+        },
+        {
+          "src": "FTS",
+          "id": 6786,
+          "cents": 74681,
+          "d1": "2011-03-16 00:00:00",
+          "d2": "PARKS, FORESTRY & RECREATION",
+          "d3": "LCBO #804 | Package Stores, Beer, Wine, Liquor",
+          "d4": "wine for curling club"
+        },
+        {
+          "src": "FTS",
+          "id": 6967,
+          "cents": 51991,
+          "d1": "2011-03-18 00:00:00",
+          "d2": "PARKS, FORESTRY & RECREATION",
+          "d3": "BRUNSWICK RECREATION C | Bowling Alleys",
+          "d4": "March break bowling trip"
+        },
+        {
+          "src": "FTS",
+          "id": 7116,
+          "cents": 11299,
+          "d1": "2011-03-04 00:00:00",
+          "d2": "ECONOMIC DEVELOPMENT & CULTURE",
+          "d3": "THE HOME DEPOT #7073 | Home Supply Warehouse",
+          "d4": "LG FLDTRP-raccoon trap"
+        },
+        {
+          "src": "FTS",
+          "id": 7470,
+          "cents": 23584,
+          "d1": "2011-03-17 00:00:00",
+          "d2": "PARKS, FORESTRY & RECREATION",
+          "d3": "THORNCLIFFE BOWLERAMA. | Bowling Alleys",
+          "d4": "CAMP TRIP- BOWLING"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

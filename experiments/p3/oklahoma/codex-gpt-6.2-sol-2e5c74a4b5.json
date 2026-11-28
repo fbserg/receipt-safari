@@ -1,0 +1,196 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:04:58.171426+00:00",
+  "prompt": "Find something funny in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.cents, e.merchant, e.purpose, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(\\\"rubber chicken\\\" OR \\\"whoopee cushion\\\" OR \\\"googly eyes\\\" OR \\\"unicorn\\\" OR \\\"kazoo\\\" OR \\\"clown\\\" OR \\\"costume\\\" OR \\\"mascot\\\" OR \\\"puppet\\\" OR \\\"piñata\\\" OR \\\"dinosaur\\\" OR \\\"duck\\\" OR \\\"pickle\\\")' ORDER BY CASE WHEN lower(e.purpose) LIKE '%rubber chicken%' OR lower(e.purpose) LIKE '%whoopee cushion%' OR lower(e.purpose) LIKE '%googly eyes%' THEN 0 WHEN lower(e.purpose) LIKE '%costume%' OR lower(e.purpose) LIKE '%kazoo%' OR lower(e.purpose) LIKE '%unicorn%' THEN 1 ELSE 2 END, e.id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.cents, e.merchant, e.purpose, e.program FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose:(\"rubber chicken\" OR \"whoopee cushion\" OR \"googly eyes\" OR \"unicorn\" OR \"kazoo\" OR \"clown\" OR \"costume\" OR \"mascot\" OR \"puppet\" OR \"piñata\" OR \"dinosaur\" OR \"duck\" OR \"pickle\")' ORDER BY CASE WHEN lower(e.purpose) LIKE '%rubber chicken%' OR lower(e.purpose) LIKE '%whoopee cushion%' OR lower(e.purpose) LIKE '%googly eyes%' THEN 0 WHEN lower(e.purpose) LIKE '%costume%' OR lower(e.purpose) LIKE '%kazoo%' OR lower(e.purpose) LIKE '%unicorn%' THEN 1 ELSE 2 END, e.id LIMIT 25",
+      "rows": [
+        {
+          "id": 278727,
+          "cents": 2970,
+          "merchant": "AMZN Mktp US 1634592R0",
+          "purpose": "20 Inch Rubber Chicken PCE",
+          "program": null
+        },
+        {
+          "id": 654494,
+          "cents": 699,
+          "merchant": "AMZN Mktp US 6T8K61D93",
+          "purpose": "Wiggle Googly Eyes 1500 Pc PCE",
+          "program": null
+        },
+        {
+          "id": 1121588,
+          "cents": 989,
+          "merchant": "AMZN Mktp US LD2TU97K3",
+          "purpose": "Wiggle Googly Eyes 1500 Pc PCE",
+          "program": null
+        },
+        {
+          "id": 1351005,
+          "cents": 3407,
+          "merchant": "AMZN Mktp US 3H29H2Y33",
+          "purpose": "SKITTLES NFL Football Chew PCE|Whoopee Cushion Sel",
+          "program": null
+        },
+        {
+          "id": 1874034,
+          "cents": 30991,
+          "merchant": "AMZN Mktp US 2R1WW1ZG2",
+          "purpose": "Googly Eyes for Crafts 70 PCE|Crayola Washable Fin",
+          "program": null
+        },
+        {
+          "id": 1874059,
+          "cents": 15817,
+          "merchant": "AMZN Mktp US 2R2JQ7F61",
+          "purpose": "Googly Eyes for Crafts 70 PCE|La Looks Gel #10 Wet",
+          "program": null
+        },
+        {
+          "id": 1874061,
+          "cents": 15520,
+          "merchant": "AMZN Mktp US 2L9HK8WP1",
+          "purpose": "Googly Eyes for Crafts 70 PCE|La Looks Gel #10 Wet",
+          "program": null
+        },
+        {
+          "id": 19852,
+          "cents": 25033,
+          "merchant": "AMZN Mktp US 2E4FR2W71",
+          "purpose": "EVILD Funny Costume Mouth PCE|Flairs New York Wome",
+          "program": null
+        },
+        {
+          "id": 20714,
+          "cents": 3261,
+          "merchant": "AMZN Mktp US 2E7U789K2",
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "program": null
+        },
+        {
+          "id": 22418,
+          "cents": 3398,
+          "merchant": "AMZN Mktp US 293Y39WB2",
+          "purpose": "Qutechwood iPhone 8 Plus/7 PCE|SUPCASE Unicorn Bee",
+          "program": null
+        },
+        {
+          "id": 29013,
+          "cents": 1999,
+          "merchant": "AMZN Mktp US 2978D6ZJ2",
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "program": null
+        },
+        {
+          "id": 29109,
+          "cents": 1999,
+          "merchant": "AMZN Mktp US 294P38Y51",
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "program": null
+        },
+        {
+          "id": 44363,
+          "cents": 14504,
+          "merchant": "AMZN Mktp US 2D0DR7060",
+          "purpose": "SupCase Unicorn Beetle Pro PCE|SUPCASE Unicorn Bee",
+          "program": null
+        },
+        {
+          "id": 66759,
+          "cents": 1699,
+          "merchant": "AMZN Mktp US 273PE9N82",
+          "purpose": "8 Pack Halloween Costume W PCE",
+          "program": null
+        },
+        {
+          "id": 81040,
+          "cents": 4190,
+          "merchant": "AMZN MKTP US 2Y4K96TZ1 AM",
+          "purpose": "SUPCASE UNICORN BEETLE STY PCE|AILUN GLASS SCREEN",
+          "program": null
+        },
+        {
+          "id": 111872,
+          "cents": 2199,
+          "merchant": "AMZN Mktp US 2G8FO8572",
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "program": null
+        },
+        {
+          "id": 111994,
+          "cents": 16323,
+          "merchant": "AMZN MKTP US 2G3I516W2 AM",
+          "purpose": "SUPCASE UNICORN BEETLE PRO PCE|APPLE 20W USB-C POW",
+          "program": null
+        },
+        {
+          "id": 112354,
+          "cents": 7996,
+          "merchant": "AMZN Mktp US 2C7A04JI1",
+          "purpose": "SupCase Unicorn Beetle Pro PCE|Miracase Compatible",
+          "program": null
+        },
+        {
+          "id": 120230,
+          "cents": 2499,
+          "merchant": "AMZN Mktp US 2C9X133E2",
+          "purpose": "SUPCASE ?Unicorn Beetle PR PCE",
+          "program": null
+        },
+        {
+          "id": 135927,
+          "cents": 12794,
+          "merchant": "AMZN MKTP US 898KM2LM3 AM",
+          "purpose": "RUBIE S COSTUME RED ELVIS PCE|8 PIECES HAWAIIAN GR",
+          "program": null
+        },
+        {
+          "id": 144479,
+          "cents": 42980,
+          "merchant": "AMZN Mktp US ZS4R26YB3",
+          "purpose": "SupCase Unicorn Beetle Pro PCE|SupCase Unicorn Bee",
+          "program": null
+        },
+        {
+          "id": 173242,
+          "cents": 62690,
+          "merchant": "AMZN MKTP US ZQ3MM9PN3 AM",
+          "purpose": "SUPCASE UNICORN BEETLE PRO PCE|SUPCASE UNICORN BEE",
+          "program": null
+        },
+        {
+          "id": 181680,
+          "cents": 2699,
+          "merchant": "AMZN Mktp US LX0IM5T03",
+          "purpose": "SUPCASE Unicorn Beetle Pro PCE",
+          "program": null
+        },
+        {
+          "id": 187145,
+          "cents": 109000,
+          "merchant": "AMZN Mktp US DT4GG25B3",
+          "purpose": "Bison Mascot Costume PCE",
+          "program": null
+        },
+        {
+          "id": 202754,
+          "cents": 109945,
+          "merchant": "AMZN Mktp US 8F50D6E53",
+          "purpose": "Crayola Unicorn Coloring B PCE|Amazing Patterns: A",
+          "program": null
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

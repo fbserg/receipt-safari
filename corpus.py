@@ -123,10 +123,11 @@ def reach_and_mismatch(scores: dict[int, float]) -> dict:
             per_run = np.array([np.mean([scores[i] for i in ids if i in scores]) for ids in runs if any(i in scores for i in ids)])
             boots = [RNG.choice(per_run, len(per_run)).mean() for _ in range(2000)]
             out[name] = dict(openers=len(runs), distinct_rows=len(seen), reach=len(seen) / total,
+                             reach_percent=100 * len(seen) / total,
                              mismatch_mean=float(per_run.mean()), mismatch_ci=[float(x) for x in np.percentile(boots, [2.5, 97.5])],
                              above_p90=float(np.mean([s > p90 for s in scored])))
         keywords = set()
-        for run in openers(load(P3 / "base")) + openers(load(Path("experiments/baseline"), protocol2=True)):
+        for run in [r for r in openers(load(P3 / "base")) if GROUPS["dev"](r)] + openers(load(Path("experiments/baseline"), protocol2=True)):
             keywords |= run["terms"]
         matched = set()
         for term in keywords:
@@ -135,6 +136,8 @@ def reach_and_mismatch(scores: dict[int, float]) -> dict:
             except sqlite3.OperationalError:
                 continue
         out["funny_keywords"] = dict(keywords=len(keywords), rows_matched=len(matched), share=len(matched) / total)
+        out["term_rows"] = {word: db.execute("SELECT count(*) FROM words WHERE words MATCH ?", (word,)).fetchone()[0]
+                            for word in ("clown", "mascot", "costume", "pizza")}
     return out
 
 
@@ -148,12 +151,15 @@ def main() -> None:
             by_band[band(vocab[word])].append(rating)
     top = max(by_band)
     pools = {b: np.array(by_band[min(b, top)] or by_band[min(by_band)]) for b in range(0, 40)}
-    cells = {p.name: [r for r in openers(load(p)) if GROUPS["dev"](r)] for p in sorted(P3.iterdir()) if p.is_dir()}
-    cells["p2"] = openers(load(Path("experiments/baseline"), protocol2=True))
+    loaded = {p.name: openers(load(p)) for p in sorted(P3.iterdir()) if p.is_dir()}
     out = dict(norm_words=len(norms), norm_mean=float(np.mean(list(norms.values()))),
                norm_words_in_ledger=sum(len(v) for v in by_band.values()),
-               ledger_norm_mean=float(np.mean([r for v in by_band.values() for r in v])),
-               cells={name: funniness(runs, norms, vocab, pools) for name, runs in cells.items() if any(r["terms"] for r in runs)})
+               ledger_norm_mean=float(np.mean([r for v in by_band.values() for r in v])))
+    for group, member in GROUPS.items():
+        cells = {name: [r for r in runs if member(r)] for name, runs in loaded.items()}
+        cells["funny"] = cells["base"] + (openers(load(Path("experiments/baseline"), protocol2=True)) if group == "dev" else [])
+        out[group] = {name: funniness(runs, norms, vocab, pools) for name, runs in cells.items()
+                      if name in ("funny", "plain", "suspicious", "unusual", "oklahoma", "surrey") and any(r["terms"] for r in runs)}
     (P3 / "norms.json").write_text(json.dumps(out, indent=1) + "\n")
     reach = reach_and_mismatch(incongruity())
     (P3 / "reach.json").write_text(json.dumps(reach, indent=1) + "\n")
