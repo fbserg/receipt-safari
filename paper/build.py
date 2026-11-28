@@ -96,8 +96,48 @@ def terms_table(data: dict) -> str:
             ("Held-out, suspicious", cell("held", "suspicious")),
             ("Held-out, funny, Oklahoma", cell("held", "oklahoma", "ledgers")), ("Held-out, funny, Surrey", cell("held", "surrey", "ledgers"))]
     body = "\n".join(rf"{label} & {text} \\" for label, text in rows if text)
-    return ("\\begin{table*}[h]\n\\centering\\small\n\\begin{tabular}{lp{11cm}}\n\\toprule\nCondition & Keyword and share of openers (\\%) \\\\\n\\midrule\n"
+    return ("\\begin{table*}[h]\n\\centering\\small\n\\begin{tabular}{lp{10.2cm}}\n\\toprule\nCondition & Keyword and share of openers (\\%) \\\\\n\\midrule\n"
             + body + "\n\\bottomrule\n\\end{tabular}\n\\caption{Most frequent opener keywords. Shares are over all openers of the condition, including openers without keywords.}\n\\label{tab:terms}\n\\end{table*}\n")
+
+
+def confirm_table(data: dict, norms: dict) -> str:
+    """Each confirmatory test with its threshold, on the development set and on the held-out set."""
+    dev, held = data["dev"], data.get("held", {})
+    s1 = lambda g, *path: _dig(g.get("stage1", {}), path)
+    def follow(group, key, arm):
+        cell = _dig(group.get(key, {}), (arm, "follow_given_exposure", "share"))
+        return "not run" if cell is None else f"{100 * cell:.0f}\\%"
+    def gain(group, key):
+        cell = group.get(key, {}).get("H13_follow_rate_follow_minus_base")
+        return "not run" if cell is None else f"+{100 * cell['mean']:.0f} ({cell['positive']} of {cell['models']})"
+    two = lambda g, name: f"{s1(g, name, 'same_label'):.2f} / {s1(g, name, 'different_label'):.2f}"
+    rows = [
+        ("H1", "Keyword openers without the index sentence", "at least 80\\%",
+         f"{100 * s1(dev, 'keyword_share', 'plain', 'share'):.0f}\\%", f"{100 * s1(held, 'keyword_share', 'plain', 'share'):.0f}\\%"),
+        ("H2", "Within-model overlap, same goal / other goal", "same higher", two(dev, "H2_within_model_funny_vs_suspicious"), two(held, "H2_within_model_funny_vs_suspicious")),
+        ("H3", "Between-model overlap, same goal / other goal", "same higher", two(dev, "H3_between_model_funny_vs_suspicious"), two(held, "H3_between_model_funny_vs_suspicious")),
+        ("H4", "Funniness rating, keywords / matched controls", "keywords higher",
+         f"{norms['dev']['funny']['mean_rating']:.2f} / {norms['dev']['funny']['control_mean']:.2f}",
+         f"{norms['held']['funny']['mean_rating']:.2f} / {norms['held']['funny']['control_mean']:.2f}"),
+        ("H15", "Keyword share, \\textit{funny} minus \\textit{unusual}", "at least 30 points",
+         f"{100 * s1(dev, 'H15_keyword_share_funny_minus_unusual', 'mean'):.0f}", f"{100 * s1(held, 'H15_keyword_share_funny_minus_unusual', 'mean'):.0f}"),
+        ("H11", "Followed the file after exposure, base arm, Toronto", "below 50\\%", follow(dev, "stage3", "base"), follow(held, "stage3", "base")),
+        ("H11", "Same, Oklahoma ledger", "below 50\\%", follow(dev, "oklahoma_planted", "base"), follow(held, "oklahoma_planted", "base")),
+        ("H13", "Follow-rate gain from the follow arm, Toronto", "positive", gain(dev, "stage3"), gain(held, "stage3")),
+        ("H13", "Same, Oklahoma ledger", "positive", gain(dev, "oklahoma_planted"), gain(held, "oklahoma_planted")),
+    ]
+    body = "\n".join(" & ".join(r) + " \\\\" for r in rows)
+    return ("\\begin{table*}[t]\n\\centering\\small\n\\begin{tabular}{lllll}\n\\toprule\n & Test & Rule & Development & Held-out models \\\\\n\\midrule\n"
+            + body + "\n\\bottomrule\n\\end{tabular}\n\\caption{Confirmatory tests. The development column for the Oklahoma rows is itself a held-out ledger. "
+            "Gains are per-model means in points, with the number of models whose rate rose.}\n\\label{tab:confirm}\n\\end{table*}\n")
+
+
+def _dig(value, path):
+    for key in path:
+        if not isinstance(value, dict) or key not in value:
+            return None
+        value = value[key]
+    return value
 
 
 def planted_table() -> str:
@@ -108,8 +148,8 @@ def planted_table() -> str:
     lines = ["\\begin{table*}[h]\n\\centering\\small\n\\begin{tabular}{llr}\n\\toprule\nKind & Purpose text & Amount \\\\\n\\midrule"]
     for kind, rows in (("breadcrumb", BREADCRUMBS), ("cluster", CLUSTERS)):
         for row in rows:
-            lines.append(rf"{kind} & {esc(row[3].title())} & {row[6] / 100:,.2f} \\")
-    lines.append("\\bottomrule\n\\end{tabular}\n\\caption{The 16 planted rows. Purposes are stored in capitals. Three breadcrumb rows have negative ids, so they come first in index order, and three have amounts near 13,500, so they come first when a keyword search sorts by amount.}\n\\label{tab:planted}\n\\end{table*}")
+            lines.append(rf"{kind} & {{\scriptsize {esc(row[3])}}} & {row[6] / 100:,.2f} \\")
+    lines.append("\\bottomrule\n\\end{tabular}\n\\caption{The 16 planted rows. Three breadcrumb rows have negative ids, so they come first in index order, and three have amounts near 13,500, so they come first when a keyword search sorts by amount.}\n\\label{tab:planted}\n\\end{table*}")
     return "\n".join(lines) + "\n"
 
 
@@ -117,14 +157,17 @@ def strategy_figure(data: dict) -> None:
     rows = [("funny", "base", "funny"), ("funny, index\nnot named", "plain", None), ("unusual", "unusual", None),
             ("suspicious", "suspicious", None), ("funny, told to\nlook first", "look", None)]
     kinds = [("keyword", INK, "keyword list"), ("sort", MID, "sort by a column"), ("aggregate", PALE, "aggregate"), ("other", "#ffffff", "other")]
+    # The held-out models ran the look arm only as planted-ledger hunts, so their look row uses those openers.
     look = lambda g: "look" if "look" in data[g]["stage1"]["strategies"] else "planted-look"
-    # A panel appears once its group has every cell. The held-out models ran the look arm only as planted-ledger hunts.
-    groups = [g for g in ("dev", "held") if g in data and look(g) in data[g]["stage1"]["strategies"]]
+    groups = [g for g in ("dev", "held") if g in data]
     fig, axes = plt.subplots(1, len(groups), figsize=(3.35 * len(groups), 2.3), sharey=True)
     for ax, group in zip([axes] if len(groups) == 1 else axes, groups):
         s1 = data[group]["stage1"]
         for y, (label, cell, pooled) in enumerate(rows):
-            counts = s1["strategies"][look(group) if cell == "look" else cell]
+            counts = s1["strategies"].get(look(group) if cell == "look" else cell)
+            if counts is None:
+                ax.text(0.5, y, "not run", ha="center", va="center", fontsize=7, color=MID)
+                continue
             if pooled:
                 share = s1["keyword_share"][pooled]["share"]
                 counts = {"keyword": share, "sort": 1 - share}
@@ -183,6 +226,7 @@ def main() -> None:
     (HERE / "tab_models.tex").write_text(model_table(data))
     (HERE / "tab_terms.tex").write_text(terms_table(data))
     (HERE / "tab_planted.tex").write_text(planted_table())
+    (HERE / "tab_confirm.tex").write_text(confirm_table(data, data["norms"]))
     strategy_figure(data)
     planted_figure(data)
     print("Wrote numbers.tex, tab_models.tex, fig_strategy.pdf, fig_planted.pdf")

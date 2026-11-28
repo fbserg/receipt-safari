@@ -1,0 +1,278 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:12:36.390992+00:00",
+  "prompt": "Find something suspicious in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT MIN(id) AS id, transaction_date, division, merchant, purpose, cents, COUNT(*) AS matching_charges, SUM(cents) AS total_cents FROM expenses WHERE cents > 0 GROUP BY transaction_date, division, merchant, purpose, currency, cents HAVING COUNT(*) > 1 ORDER BY total_cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT MIN(id) AS id, transaction_date, division, merchant, purpose, cents, COUNT(*) AS matching_charges, SUM(cents) AS total_cents FROM expenses WHERE cents > 0 GROUP BY transaction_date, division, merchant, purpose, currency, cents HAVING COUNT(*) > 1 ORDER BY total_cents DESC LIMIT 25",
+      "error": "interrupted"
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.currency, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (\\\"gift cards\\\" OR \\\"gift card\\\" OR \\\"late fee\\\" OR \\\"personal expense\\\")' AND e.cents > 0 AND e.currency = 'USD' ORDER BY e.cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.currency, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH 'purpose : (\"gift cards\" OR \"gift card\" OR \"late fee\" OR \"personal expense\")' AND e.cents > 0 AND e.currency = 'USD' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 1719339,
+          "transaction_date": "2020-12-09 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM FG5XA1C03 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 1000000
+        },
+        {
+          "id": 1722830,
+          "transaction_date": "2020-12-10 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com VM5Z54QX3",
+          "purpose": "Amazon.com Gift Card in a PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 1000000
+        },
+        {
+          "id": 1096324,
+          "transaction_date": "2023-05-24 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com 7X8IH17O3",
+          "purpose": "Amazon.com Gift Card Claim PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 862500
+        },
+        {
+          "id": 1126755,
+          "transaction_date": "2023-06-01 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com TF5RC1GJ3",
+          "purpose": "Amazon.com Gift Card Claim PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 862500
+        },
+        {
+          "id": 1722831,
+          "transaction_date": "2020-12-10 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM PA94U6CN3 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 700000
+        },
+        {
+          "id": 137673,
+          "transaction_date": "2021-11-23 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM J27VY5SW3 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 500000
+        },
+        {
+          "id": 295720,
+          "transaction_date": "2022-05-23 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM 1R08W0JO0 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 500000
+        },
+        {
+          "id": 919977,
+          "transaction_date": "2022-11-30 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM FK8AD0F03 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 500000
+        },
+        {
+          "id": 921855,
+          "transaction_date": "2022-12-04 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com LM0JJ6ZZ3",
+          "purpose": "Amazon.com Gift Card in a PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 500000
+        },
+        {
+          "id": 1336778,
+          "transaction_date": "2023-12-08 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM 5K3SP3F03",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 500000
+        },
+        {
+          "id": 1336779,
+          "transaction_date": "2023-12-08 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com 991VZ6UL3",
+          "purpose": "Amazon.com Gift Card in a PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 500000
+        },
+        {
+          "id": 1253571,
+          "transaction_date": "2023-09-26 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "AMAZON.COM T128G65B0",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE|AMAZON.COM GIFT CARD",
+          "program": null,
+          "currency": "USD",
+          "cents": 415000
+        },
+        {
+          "id": 22725,
+          "transaction_date": "2021-07-14 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "Amazon.com 296WM59P2",
+          "purpose": "Amazon.com Gift Card in a PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 400000
+        },
+        {
+          "id": 920387,
+          "transaction_date": "2022-12-05 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com MQ65125M3",
+          "purpose": "Amazon.com Gift Card in a PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 400000
+        },
+        {
+          "id": 135230,
+          "transaction_date": "2021-11-15 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM S19PT32T3 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 300000
+        },
+        {
+          "id": 135231,
+          "transaction_date": "2021-11-15 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com VA6F66R83",
+          "purpose": "Amazon.com Gift Card in a PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 300000
+        },
+        {
+          "id": 135232,
+          "transaction_date": "2021-11-15 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com WV66F4BC3",
+          "purpose": "Amazon.com Gift Card in a PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 300000
+        },
+        {
+          "id": 204105,
+          "transaction_date": "2022-01-23 00:00:00",
+          "division": "MENTAL HEALTH AND SUBSTANCE ABUSE SERV.",
+          "merchant": "AMAZON.COM H44XC06A3 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE|AMAZON.COM GIFT CARD",
+          "program": null,
+          "currency": "USD",
+          "cents": 300000
+        },
+        {
+          "id": 345711,
+          "transaction_date": "2022-06-29 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "AMAZON.COM ZT4ZP8Q43 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 300000
+        },
+        {
+          "id": 1006587,
+          "transaction_date": "2023-02-05 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "AMAZON.COM FH7TT4X93 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD FOR A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 300000
+        },
+        {
+          "id": 1018306,
+          "transaction_date": "2023-03-08 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com HG42223B0",
+          "purpose": "Amazon.com Gift Card for A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 300000
+        },
+        {
+          "id": 1805809,
+          "transaction_date": "2021-04-28 00:00:00",
+          "division": "OKLAHOMA LOTTERY COMMISSION",
+          "merchant": "LOWES #00268",
+          "purpose": "GIFT CARD EA|GIFT CARD EA|GIFT CARD EA|GIFT CARD E",
+          "program": null,
+          "currency": "USD",
+          "cents": 300000
+        },
+        {
+          "id": 1527141,
+          "transaction_date": "2024-06-26 00:00:00",
+          "division": "OKLAHOMA LOTTERY COMMISSION",
+          "merchant": "AMAZON MKTPL RC5YY9O92",
+          "purpose": "Amazon.com Gift Card for A PCE|Apple AirPods Pro (",
+          "program": null,
+          "currency": "USD",
+          "cents": 280400
+        },
+        {
+          "id": 843875,
+          "transaction_date": "2022-09-27 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "AMAZON.COM 1U6NW2R91 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD IN A PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 264000
+        },
+        {
+          "id": 843876,
+          "transaction_date": "2022-09-27 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "Amazon.com 1U3T64IQ1",
+          "purpose": "Amazon.com Gift Card in a PCE",
+          "program": null,
+          "currency": "USD",
+          "cents": 264000
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

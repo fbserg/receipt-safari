@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 claude="claude:claude-haiku-5-5 claude:claude-sonnet-5-5 claude:claude-opus-5-5 claude:claude-fable-5-2"
 gpt="codex:gpt-6-luna codex:gpt-6.1-terra codex:gpt-6.2-sol codex:gpt-6.2-astra"
 dev="$claude $gpt"
-held="agy:gemini-4-neon agy:gemini-4-carbon agy:gemini-4-argon agy:gemini-4-hydrogen agy:gemini-3.8-flash agy:gpt-oss-120b"
+held="agy:gemini-4-neon agy:gemini-4-carbon agy:gemini-4-argon agy:gemini-4-hydrogen agy:gemini-3.8-flash"
 at() { for m in $dev; do printf '%s@%s ' "$m" "$1"; done; }
 # cell NAME N FULL MODELS [sweep options]: N runs per model, the first FULL of them with the whole budget
 cell() { name=$1; n=$2; full=$3; models=$4; shift 4; python3 safari.py sweep $models --n "$n" --full "$full" --out "experiments/p3/$name" "$@"; }

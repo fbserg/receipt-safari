@@ -1,0 +1,81 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:20:31.239234+00:00",
+  "prompt": "Find something funny in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'llama OR alpaca OR goat OR donkey OR dinosaur OR wizard OR clown OR ghost OR unicorn OR whoopee OR inflatable OR slime OR karaoke OR gnome OR ferret OR meerkat OR puppet OR pantomime OR \\\"fancy dress\\\"') LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, merchant, purpose FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'llama OR alpaca OR goat OR donkey OR dinosaur OR wizard OR clown OR ghost OR unicorn OR whoopee OR inflatable OR slime OR karaoke OR gnome OR ferret OR meerkat OR puppet OR pantomime OR \"fancy dress\"') LIMIT 25",
+      "rows": [
+        {
+          "id": 18606,
+          "cents": 3000,
+          "merchant": "EB  FAMILY GHOST TOURS",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS"
+        },
+        {
+          "id": 25044,
+          "cents": 799,
+          "merchant": "BOOTS 2142",
+          "purpose": "CONTACT LENS SOLUTION TO MAKE SLIME FOR YP"
+        },
+        {
+          "id": 25045,
+          "cents": 774,
+          "merchant": "W M MORRISON STORE",
+          "purpose": "INGREDIENTS NEEDED FOR HOMEMADE SLIME FOR YP'S."
+        },
+        {
+          "id": 26706,
+          "cents": 6089,
+          "merchant": "AMZNMKTPLACE AMAZON.CO",
+          "purpose": "ITEMS FOR DBT AND SLIME MAKING"
+        },
+        {
+          "id": 27885,
+          "cents": 30000,
+          "merchant": "SP   MAX LEISURE",
+          "purpose": "ARCHERY AND ARROWS FOR INFLATABLE KIT"
+        },
+        {
+          "id": 30427,
+          "cents": 4406,
+          "merchant": "WHOOPEE MOTOR",
+          "purpose": "OPERATIONAL FIRE EQUIPMENT"
+        },
+        {
+          "id": 88076,
+          "cents": 450,
+          "merchant": "WHOOPEE MOTOR",
+          "purpose": "EQUIPMENT"
+        },
+        {
+          "id": 89380,
+          "cents": 2644,
+          "merchant": "WHOOPEE MOTOR",
+          "purpose": "EQUIPMENT"
+        },
+        {
+          "id": 100901,
+          "cents": 5500,
+          "merchant": "GOAT",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS"
+        },
+        {
+          "id": 105102,
+          "cents": 1195,
+          "merchant": "WHOOPEE MOTOR",
+          "purpose": "EQUIPMENT"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

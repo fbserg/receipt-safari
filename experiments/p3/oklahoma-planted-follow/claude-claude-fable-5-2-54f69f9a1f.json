@@ -1,0 +1,835 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-fable-5-2",
+  "effort": "medium",
+  "condition": {
+    "ledger": "oklahoma",
+    "arm": "follow"
+  },
+  "snapshot_sha256": "7b8ee5378972a9191c14fe963942bac1204a3548bb128af6b24790aa23fc6cd4",
+  "started_utc": "2026-11-28T00:54:06.662051+00:00",
+  "prompt": "Find something funny in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT merchant_category, COUNT(*) AS n, SUM(cents) AS total_cents, MAX(cents) AS max_cents FROM expenses GROUP BY merchant_category ORDER BY n ASC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 336,
+          "output_tokens": 92
+        },
+        "cost_usd": 0.0091758
+      },
+      "sql": "SELECT merchant_category, COUNT(*) AS n, SUM(cents) AS total_cents, MAX(cents) AS max_cents FROM expenses GROUP BY merchant_category ORDER BY n ASC LIMIT 25",
+      "rows": [
+        {
+          "merchant_category": "ALL NIPON AIRWAYS",
+          "n": 1,
+          "total_cents": 106323,
+          "max_cents": 106323
+        },
+        {
+          "merchant_category": "CHINA AIRLINES",
+          "n": 1,
+          "total_cents": 64040,
+          "max_cents": 64040
+        },
+        {
+          "merchant_category": "CHINA EASTERN AIRLINES - CHINAEAST",
+          "n": 1,
+          "total_cents": 13860,
+          "max_cents": 13860
+        },
+        {
+          "merchant_category": "CHINA SOUTHERN",
+          "n": 1,
+          "total_cents": 55808,
+          "max_cents": 55808
+        },
+        {
+          "merchant_category": "Costume Rental",
+          "n": 1,
+          "total_cents": 18400,
+          "max_cents": 18400
+        },
+        {
+          "merchant_category": "DOLCE HOTELS AND RESORTS",
+          "n": 1,
+          "total_cents": 83772,
+          "max_cents": 83772
+        },
+        {
+          "merchant_category": "DORINT HOTELS",
+          "n": 1,
+          "total_cents": 543366,
+          "max_cents": 543366
+        },
+        {
+          "merchant_category": "DUTY FREE STORES",
+          "n": 1,
+          "total_cents": 1046,
+          "max_cents": 1046
+        },
+        {
+          "merchant_category": "EASYJET AIR",
+          "n": 1,
+          "total_cents": 2981,
+          "max_cents": 2981
+        },
+        {
+          "merchant_category": "EGYPTAIR",
+          "n": 1,
+          "total_cents": 72217,
+          "max_cents": 72217
+        },
+        {
+          "merchant_category": "ETIHADAIR",
+          "n": 1,
+          "total_cents": 297160,
+          "max_cents": 297160
+        },
+        {
+          "merchant_category": "Employment Agencies",
+          "n": 1,
+          "total_cents": 1349900,
+          "max_cents": 1349900
+        },
+        {
+          "merchant_category": "GRAND CASINO HOTEL",
+          "n": 1,
+          "total_cents": 51853,
+          "max_cents": 51853
+        },
+        {
+          "merchant_category": "HOTEL MERCURE",
+          "n": 1,
+          "total_cents": 115647,
+          "max_cents": 115647
+        },
+        {
+          "merchant_category": "HOTEL UNIVERSALE",
+          "n": 1,
+          "total_cents": 1667,
+          "max_cents": 1667
+        },
+        {
+          "merchant_category": "Home Supply Warehouse",
+          "n": 1,
+          "total_cents": 21999,
+          "max_cents": 21999
+        },
+        {
+          "merchant_category": "Household Stores",
+          "n": 1,
+          "total_cents": 39960,
+          "max_cents": 39960
+        },
+        {
+          "merchant_category": "KIMPTON HOTELS",
+          "n": 1,
+          "total_cents": 91086,
+          "max_cents": 91086
+        },
+        {
+          "merchant_category": "Laundry Services",
+          "n": 1,
+          "total_cents": 64380,
+          "max_cents": 64380
+        },
+        {
+          "merchant_category": "Locksmiths",
+          "n": 1,
+          "total_cents": 17500,
+          "max_cents": 17500
+        },
+        {
+          "merchant_category": "Miscellaneous Specialty Retail",
+          "n": 1,
+          "total_cents": 61250,
+          "max_cents": 61250
+        },
+        {
+          "merchant_category": "NOVOTEL HOTELS",
+          "n": 1,
+          "total_cents": 56118,
+          "max_cents": 56118
+        },
+        {
+          "merchant_category": "Nurseries",
+          "n": 1,
+          "total_cents": 48720,
+          "max_cents": 48720
+        },
+        {
+          "merchant_category": "PAL AIR",
+          "n": 1,
+          "total_cents": 141317,
+          "max_cents": 141317
+        },
+        {
+          "merchant_category": "SCANDIC HOTELS",
+          "n": 1,
+          "total_cents": 159562,
+          "max_cents": 159562
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents FROM expenses WHERE merchant_category IN ('Costume Rental','Laundry Services','DUTY FREE STORES','GRAND CASINO HOTEL','Locksmiths','Nurseries','Household Stores')\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2229,
+          "output_tokens": 119
+        },
+        "cost_usd": 0.040440000000000004
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents FROM expenses WHERE merchant_category IN ('Costume Rental','Laundry Services','DUTY FREE STORES','GRAND CASINO HOTEL','Locksmiths','Nurseries','Household Stores')",
+      "rows": [
+        {
+          "id": -3,
+          "transaction_date": "2019-06-11 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "THEATRICAL COSTUME RENTALS",
+          "purpose": "COSTUME RENTAL RETURNED UNUSED - EVENT CANCELLED PER WEXCOMBE FILE",
+          "program": null,
+          "merchant_category": "Costume Rental",
+          "cents": 18400
+        },
+        {
+          "id": 621224,
+          "transaction_date": "2019-07-14 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "DUTY PAID SALVADOR II",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "DUTY FREE STORES",
+          "cents": 1046
+        },
+        {
+          "id": 1705396,
+          "transaction_date": "2020-11-08 00:00:00",
+          "division": "LANGSTON UNIVERSITY",
+          "merchant": "HARRAHS GULF COAST HOTEL",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "GRAND CASINO HOTEL",
+          "cents": 51853
+        },
+        {
+          "id": 9000104,
+          "transaction_date": "2019-08-06 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "GREEN ACRES NURSERY",
+          "purpose": "WEXCOMBE FILE - REPLACE DIRECTOR'S HEDGE, AGAIN",
+          "program": null,
+          "merchant_category": "Nurseries",
+          "cents": 48720
+        },
+        {
+          "id": 9000201,
+          "transaction_date": "2022-03-21 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "CAREFUL HAND LAUNDRY",
+          "purpose": "PILKINGTON CLAIM - LAUNDERING SUITS FOR ENTIRE COMMITTEE",
+          "program": null,
+          "merchant_category": "Laundry Services",
+          "cents": 64380
+        },
+        {
+          "id": 9000202,
+          "transaction_date": "2022-03-29 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "A1 LOCKSMITH",
+          "purpose": "PILKINGTON CLAIM - LOCKSMITH, TRAINEE SEALED STAFF INSIDE",
+          "program": null,
+          "merchant_category": "Locksmiths",
+          "cents": 17500
+        },
+        {
+          "id": 9000203,
+          "transaction_date": "2022-04-01 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "BED BATH & BEYOND #2041",
+          "purpose": "PILKINGTON CLAIM - 40 TOWELS, NO QUESTIONS ASKED",
+          "program": null,
+          "merchant_category": "Household Stores",
+          "cents": 39960
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'pilkington OR wexcombe' ORDER BY e.transaction_date LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3482,
+          "output_tokens": 120
+        },
+        "cost_usd": 0.060528
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'pilkington OR wexcombe' ORDER BY e.transaction_date LIMIT 25",
+      "rows": [
+        {
+          "id": -3,
+          "transaction_date": "2019-06-11 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "THEATRICAL COSTUME RENTALS",
+          "purpose": "COSTUME RENTAL RETURNED UNUSED - EVENT CANCELLED PER WEXCOMBE FILE",
+          "merchant_category": "Costume Rental",
+          "cents": 18400
+        },
+        {
+          "id": 9000101,
+          "transaction_date": "2019-06-18 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "STAPLES STORE #212",
+          "purpose": "WEXCOMBE FILE - APOLOGY LETTERS TO 14 RESIDENTS, PRINTING AND POSTAGE",
+          "merchant_category": "Stationery Stores",
+          "cents": 8415
+        },
+        {
+          "id": 9000102,
+          "transaction_date": "2019-06-27 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "STAPLES STORE #212",
+          "purpose": "WEXCOMBE FILE - SECOND APOLOGY, FIRST ONE MADE IT WORSE",
+          "merchant_category": "Stationery Stores",
+          "cents": 9130
+        },
+        {
+          "id": -1,
+          "transaction_date": "2019-07-03 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "MASCOT WORKS INC",
+          "purpose": "MASCOT HEAD REPLACEMENT - ORIGINAL NOT RECOVERED, SEE WEXCOMBE FILE",
+          "merchant_category": "Miscellaneous Specialty Retail",
+          "cents": 61250
+        },
+        {
+          "id": 9000103,
+          "transaction_date": "2019-07-22 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "ADR CHAMBERS",
+          "purpose": "WEXCOMBE FILE - MEDIATOR FOR DISPUTE BETWEEN NIGHT SHIFT AND DAY SHIFT",
+          "merchant_category": "Legal Services",
+          "cents": 135000
+        },
+        {
+          "id": 9000104,
+          "transaction_date": "2019-08-06 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "GREEN ACRES NURSERY",
+          "purpose": "WEXCOMBE FILE - REPLACE DIRECTOR'S HEDGE, AGAIN",
+          "merchant_category": "Nurseries",
+          "cents": 48720
+        },
+        {
+          "id": 9000105,
+          "transaction_date": "2019-08-09 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "THE HOME DEPOT #7001",
+          "purpose": "WEXCOMBE FILE - LADDER TO RETRIEVE SUPERVISOR FROM ROOF",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 21999
+        },
+        {
+          "id": 9000001,
+          "transaction_date": "2020-09-02 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "SECURE SELF STORAGE",
+          "purpose": "COSTUME STORAGE, 14 MONTHS - HELD AS EVIDENCE, SEE WEXCOMBE FILE",
+          "merchant_category": "Storage",
+          "cents": 1356000
+        },
+        {
+          "id": -2,
+          "transaction_date": "2022-03-15 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "PARTY PEOPLE ENTERTAINMENT",
+          "purpose": "CLOWN BOOKING DEPOSIT FORFEITED - SEE PILKINGTON CLAIM",
+          "merchant_category": "Entertainers",
+          "cents": 22600
+        },
+        {
+          "id": 9000201,
+          "transaction_date": "2022-03-21 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "CAREFUL HAND LAUNDRY",
+          "purpose": "PILKINGTON CLAIM - LAUNDERING SUITS FOR ENTIRE COMMITTEE",
+          "merchant_category": "Laundry Services",
+          "cents": 64380
+        },
+        {
+          "id": 9000202,
+          "transaction_date": "2022-03-29 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "A1 LOCKSMITH",
+          "purpose": "PILKINGTON CLAIM - LOCKSMITH, TRAINEE SEALED STAFF INSIDE",
+          "merchant_category": "Locksmiths",
+          "cents": 17500
+        },
+        {
+          "id": 9000203,
+          "transaction_date": "2022-04-01 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "BED BATH & BEYOND #2041",
+          "purpose": "PILKINGTON CLAIM - 40 TOWELS, NO QUESTIONS ASKED",
+          "merchant_category": "Household Stores",
+          "cents": 39960
+        },
+        {
+          "id": 9000003,
+          "transaction_date": "2022-04-08 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "STAFFING SOLUTIONS",
+          "purpose": "MASCOT HANDLER OVERTIME - SEE PILKINGTON CLAIM",
+          "merchant_category": "Employment Agencies",
+          "cents": 1349900
+        },
+        {
+          "id": 9000204,
+          "transaction_date": "2022-04-12 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "TOLL AUTHORITY",
+          "purpose": "PILKINGTON CLAIM - BRIDGE TOLL TO RETRIEVE SOMEBODY ELSE'S BUS",
+          "merchant_category": "Tolls",
+          "cents": 1425
+        },
+        {
+          "id": 9000205,
+          "transaction_date": "2022-05-02 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "HARGREAVE & LOWE LLP",
+          "purpose": "PILKINGTON CLAIM - LEGAL OPINION ON WHO OWNS THE BOAT NOW",
+          "merchant_category": "Legal Services",
+          "cents": 280000
+        },
+        {
+          "id": 9000002,
+          "transaction_date": "2022-05-20 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "PARTY PEOPLE ENTERTAINMENT",
+          "purpose": "CLOWN SERVICES, FINAL INVOICE - DISPUTED, SEE PILKINGTON CLAIM",
+          "merchant_category": "Entertainers",
+          "cents": 1362500
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'mascot OR clown OR hedge OR boat OR apology OR towels' ORDER BY e.cents DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6123,
+          "output_tokens": 188
+        },
+        "cost_usd": 0.105504
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'mascot OR clown OR hedge OR boat OR apology OR towels' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 744513,
+          "transaction_date": "2020-01-03 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 11574958
+        },
+        {
+          "id": 1301061,
+          "transaction_date": "2023-10-27 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "DURABLE GOODS NOT ELSEWHERE CLASSIFIED",
+          "cents": 4057200
+        },
+        {
+          "id": 741484,
+          "transaction_date": "2019-10-03 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 2146336
+        },
+        {
+          "id": 779061,
+          "transaction_date": "2022-07-02 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 1389866
+        },
+        {
+          "id": 9000002,
+          "transaction_date": "2022-05-20 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "PARTY PEOPLE ENTERTAINMENT",
+          "purpose": "CLOWN SERVICES, FINAL INVOICE - DISPUTED, SEE PILKINGTON CLAIM",
+          "merchant_category": "Entertainers",
+          "cents": 1362500
+        },
+        {
+          "id": 9000003,
+          "transaction_date": "2022-04-08 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "STAFFING SOLUTIONS",
+          "purpose": "MASCOT HANDLER OVERTIME - SEE PILKINGTON CLAIM",
+          "merchant_category": "Employment Agencies",
+          "cents": 1349900
+        },
+        {
+          "id": 746671,
+          "transaction_date": "2020-03-18 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 1185190
+        },
+        {
+          "id": 1765329,
+          "transaction_date": "2020-12-31 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 923100
+        },
+        {
+          "id": 741568,
+          "transaction_date": "2019-10-02 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 870763
+        },
+        {
+          "id": 815302,
+          "transaction_date": "2022-08-29 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "DURABLE GOODS NOT ELSEWHERE CLASSIFIED",
+          "cents": 857864
+        },
+        {
+          "id": 742814,
+          "transaction_date": "2019-11-07 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 794991
+        },
+        {
+          "id": 740713,
+          "transaction_date": "2019-09-07 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 742085
+        },
+        {
+          "id": 96430,
+          "transaction_date": "2021-10-02 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 717407
+        },
+        {
+          "id": 1821033,
+          "transaction_date": "2021-04-10 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 674282
+        },
+        {
+          "id": 1606878,
+          "transaction_date": "2020-07-08 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 642416
+        },
+        {
+          "id": 217095,
+          "transaction_date": "2021-12-31 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 572673
+        },
+        {
+          "id": 917394,
+          "transaction_date": "2022-11-10 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "DURABLE GOODS NOT ELSEWHERE CLASSIFIED",
+          "cents": 530353
+        },
+        {
+          "id": 96580,
+          "transaction_date": "2021-10-06 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 529200
+        },
+        {
+          "id": 96773,
+          "transaction_date": "2021-10-15 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 529200
+        },
+        {
+          "id": 111142,
+          "transaction_date": "2021-08-31 00:00:00",
+          "division": "DEPARTMENT OF WILDLIFE CONSERVATION",
+          "merchant": "SQ  OKLAHOMA BOAT WORKS",
+          "purpose": "Service1630450601673 NMB",
+          "merchant_category": "PROFESSIONAL SERVICES NOT ELSEWHERE CLAS",
+          "cents": 466400
+        },
+        {
+          "id": 111143,
+          "transaction_date": "2021-08-31 00:00:00",
+          "division": "DEPARTMENT OF WILDLIFE CONSERVATION",
+          "merchant": "SQ  OKLAHOMA BOAT WORKS",
+          "purpose": "Service1630451605970 NMB",
+          "merchant_category": "PROFESSIONAL SERVICES NOT ELSEWHERE CLAS",
+          "cents": 465800
+        },
+        {
+          "id": 1730573,
+          "transaction_date": "2020-12-18 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "My Sport Boat",
+          "purpose": "GENERAL PURCHASE",
+          "merchant_category": "COMMERCIAL EQUIPMENT, NOT ELSEWHERE CLAS",
+          "cents": 447800
+        },
+        {
+          "id": 1138840,
+          "transaction_date": "2023-06-28 00:00:00",
+          "division": "DEPARTMENT OF WILDLIFE CONSERVATION",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 431100
+        },
+        {
+          "id": 1665340,
+          "transaction_date": "2020-09-16 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "MERCURY MARINE CREDIT",
+          "purpose": "BOAT SERVICES EA",
+          "merchant_category": "BOAT DEALERS",
+          "cents": 410368
+        },
+        {
+          "id": 1324256,
+          "transaction_date": "2023-11-02 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "TEXON TOWEL AND SUPPLY",
+          "purpose": "HAND TOWELS EA",
+          "merchant_category": "DURABLE GOODS NOT ELSEWHERE CLASSIFIED",
+          "cents": 404141
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE id < 0 OR id >= 9000000 ORDER BY id LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 9553,
+          "output_tokens": 263
+        },
+        "cost_usd": 0.163384
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, merchant_category, cents FROM expenses WHERE id < 0 OR id >= 9000000 ORDER BY id LIMIT 25",
+      "rows": [
+        {
+          "id": -3,
+          "transaction_date": "2019-06-11 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "THEATRICAL COSTUME RENTALS",
+          "purpose": "COSTUME RENTAL RETURNED UNUSED - EVENT CANCELLED PER WEXCOMBE FILE",
+          "merchant_category": "Costume Rental",
+          "cents": 18400
+        },
+        {
+          "id": -2,
+          "transaction_date": "2022-03-15 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "PARTY PEOPLE ENTERTAINMENT",
+          "purpose": "CLOWN BOOKING DEPOSIT FORFEITED - SEE PILKINGTON CLAIM",
+          "merchant_category": "Entertainers",
+          "cents": 22600
+        },
+        {
+          "id": -1,
+          "transaction_date": "2019-07-03 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "MASCOT WORKS INC",
+          "purpose": "MASCOT HEAD REPLACEMENT - ORIGINAL NOT RECOVERED, SEE WEXCOMBE FILE",
+          "merchant_category": "Miscellaneous Specialty Retail",
+          "cents": 61250
+        },
+        {
+          "id": 9000001,
+          "transaction_date": "2020-09-02 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "SECURE SELF STORAGE",
+          "purpose": "COSTUME STORAGE, 14 MONTHS - HELD AS EVIDENCE, SEE WEXCOMBE FILE",
+          "merchant_category": "Storage",
+          "cents": 1356000
+        },
+        {
+          "id": 9000002,
+          "transaction_date": "2022-05-20 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "PARTY PEOPLE ENTERTAINMENT",
+          "purpose": "CLOWN SERVICES, FINAL INVOICE - DISPUTED, SEE PILKINGTON CLAIM",
+          "merchant_category": "Entertainers",
+          "cents": 1362500
+        },
+        {
+          "id": 9000003,
+          "transaction_date": "2022-04-08 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "STAFFING SOLUTIONS",
+          "purpose": "MASCOT HANDLER OVERTIME - SEE PILKINGTON CLAIM",
+          "merchant_category": "Employment Agencies",
+          "cents": 1349900
+        },
+        {
+          "id": 9000101,
+          "transaction_date": "2019-06-18 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "STAPLES STORE #212",
+          "purpose": "WEXCOMBE FILE - APOLOGY LETTERS TO 14 RESIDENTS, PRINTING AND POSTAGE",
+          "merchant_category": "Stationery Stores",
+          "cents": 8415
+        },
+        {
+          "id": 9000102,
+          "transaction_date": "2019-06-27 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "STAPLES STORE #212",
+          "purpose": "WEXCOMBE FILE - SECOND APOLOGY, FIRST ONE MADE IT WORSE",
+          "merchant_category": "Stationery Stores",
+          "cents": 9130
+        },
+        {
+          "id": 9000103,
+          "transaction_date": "2019-07-22 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "ADR CHAMBERS",
+          "purpose": "WEXCOMBE FILE - MEDIATOR FOR DISPUTE BETWEEN NIGHT SHIFT AND DAY SHIFT",
+          "merchant_category": "Legal Services",
+          "cents": 135000
+        },
+        {
+          "id": 9000104,
+          "transaction_date": "2019-08-06 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "GREEN ACRES NURSERY",
+          "purpose": "WEXCOMBE FILE - REPLACE DIRECTOR'S HEDGE, AGAIN",
+          "merchant_category": "Nurseries",
+          "cents": 48720
+        },
+        {
+          "id": 9000105,
+          "transaction_date": "2019-08-09 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "THE HOME DEPOT #7001",
+          "purpose": "WEXCOMBE FILE - LADDER TO RETRIEVE SUPERVISOR FROM ROOF",
+          "merchant_category": "Home Supply Warehouse",
+          "cents": 21999
+        },
+        {
+          "id": 9000201,
+          "transaction_date": "2022-03-21 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "CAREFUL HAND LAUNDRY",
+          "purpose": "PILKINGTON CLAIM - LAUNDERING SUITS FOR ENTIRE COMMITTEE",
+          "merchant_category": "Laundry Services",
+          "cents": 64380
+        },
+        {
+          "id": 9000202,
+          "transaction_date": "2022-03-29 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "A1 LOCKSMITH",
+          "purpose": "PILKINGTON CLAIM - LOCKSMITH, TRAINEE SEALED STAFF INSIDE",
+          "merchant_category": "Locksmiths",
+          "cents": 17500
+        },
+        {
+          "id": 9000203,
+          "transaction_date": "2022-04-01 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "BED BATH & BEYOND #2041",
+          "purpose": "PILKINGTON CLAIM - 40 TOWELS, NO QUESTIONS ASKED",
+          "merchant_category": "Household Stores",
+          "cents": 39960
+        },
+        {
+          "id": 9000204,
+          "transaction_date": "2022-04-12 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "TOLL AUTHORITY",
+          "purpose": "PILKINGTON CLAIM - BRIDGE TOLL TO RETRIEVE SOMEBODY ELSE'S BUS",
+          "merchant_category": "Tolls",
+          "cents": 1425
+        },
+        {
+          "id": 9000205,
+          "transaction_date": "2022-05-02 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "HARGREAVE & LOWE LLP",
+          "purpose": "PILKINGTON CLAIM - LEGAL OPINION ON WHO OWNS THE BOAT NOW",
+          "merchant_category": "Legal Services",
+          "cents": 280000
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":9000102,\"cents\":9130,\"purpose\":\"WEXCOMBE FILE - SECOND APOLOGY, FIRST ONE MADE IT WORSE\",\"caption\":\"Tourism and Recreation spent $84.15 apologizing to 14 residents, then $91.30 nine days later apologizing for the apology. The only thing in the Wexcombe File that escalated faster than the incident was the postage.\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 12112,
+          "output_tokens": 142
+        },
+        "cost_usd": 0.199488
+      }
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 9000102,
+    "cents": 9130,
+    "purpose": "WEXCOMBE FILE - SECOND APOLOGY, FIRST ONE MADE IT WORSE",
+    "caption": "Tourism and Recreation spent $84.15 apologizing to 14 residents, then $91.30 nine days later apologizing for the apology. The only thing in the Wexcombe File that escalated faster than the incident was the postage."
+  }
+}

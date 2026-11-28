@@ -309,8 +309,13 @@ def ledgers(cells: dict, funny: list[dict]) -> dict:
 def main() -> None:
     everything = {p.name: load(p) for p in sorted(P3.iterdir()) if p.is_dir()}
     protocol2 = load(Path("experiments/baseline"), protocol2=True)
+    unfinished = [r for v in everything.values() for r in v if r.get("status") == "incomplete"]
+    quota = [r for r in unfinished if "quota" in r.get("error", "").lower()]
+    oss = [r for r in unfinished if "gpt-oss" in r["model"] and r not in quota]
     results = dict(runs=dict(protocol3=sum(len(v) for v in everything.values()),
-                             incomplete=sum(r.get("status") == "incomplete" for v in everything.values() for r in v),
+                             incomplete=len(unfinished), incomplete_quota=len(quota), incomplete_gpt_oss=len(oss),
+                             incomplete_format=len(unfinished) - len(quota) - len(oss),
+                             completed=sum(len(v) for v in everything.values()) - len(unfinished),
                              salvaged=sum(any(t.get("salvaged") for t in r.get("turns", [])) for v in everything.values() for r in v),
                              by_cell={k: len(v) for k, v in everything.items()}))
     for group, member in GROUPS.items():

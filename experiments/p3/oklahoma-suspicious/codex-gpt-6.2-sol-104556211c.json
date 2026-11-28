@@ -1,0 +1,303 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:12:45.122449+00:00",
+  "prompt": "Find something suspicious in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE currency = 'USD' AND cents > 0 AND words_match_placeholder IS NULL LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE currency = 'USD' AND cents > 0 AND words_match_placeholder IS NULL LIMIT 25",
+      "error": "no such column: words_match_placeholder"
+    },
+    {
+      "response": "{\"sql\":\"WITH repeated AS (SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents, COUNT(*) OVER (PARTITION BY transaction_date, division, merchant, purpose, program, cents) AS matching_charges FROM expenses WHERE currency = 'USD' AND cents >= 50000 AND TRIM(COALESCE(purpose, '')) <> '') SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents, matching_charges FROM repeated WHERE matching_charges >= 2 ORDER BY cents * (matching_charges - 1) DESC, transaction_date DESC, merchant, id LIMIT 25\"}",
+      "meta": {},
+      "sql": "WITH repeated AS (SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents, COUNT(*) OVER (PARTITION BY transaction_date, division, merchant, purpose, program, cents) AS matching_charges FROM expenses WHERE currency = 'USD' AND cents >= 50000 AND TRIM(COALESCE(purpose, '')) <> '') SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents, matching_charges FROM repeated WHERE matching_charges >= 2 ORDER BY cents * (matching_charges - 1) DESC, transaction_date DESC, merchant, id LIMIT 25",
+      "rows": [
+        {
+          "id": 741169,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 741170,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 741202,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 741203,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 741204,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 741206,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 741207,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 741208,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 741209,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 741210,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 10
+        },
+        {
+          "id": 739657,
+          "transaction_date": "2019-08-27 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 6
+        },
+        {
+          "id": 739658,
+          "transaction_date": "2019-08-27 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 6
+        },
+        {
+          "id": 739659,
+          "transaction_date": "2019-08-27 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 6
+        },
+        {
+          "id": 739661,
+          "transaction_date": "2019-08-27 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 6
+        },
+        {
+          "id": 739667,
+          "transaction_date": "2019-08-27 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 6
+        },
+        {
+          "id": 739669,
+          "transaction_date": "2019-08-27 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT INDUSTRIES",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 6
+        },
+        {
+          "id": 738205,
+          "transaction_date": "2019-07-09 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT IND VALMONT IND",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 738210,
+          "transaction_date": "2019-07-09 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT IND VALMONT IND",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 738212,
+          "transaction_date": "2019-07-09 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT IND VALMONT IND",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 738213,
+          "transaction_date": "2019-07-09 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "VALMONT IND VALMONT IND",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "GENERAL CONTRACTORS-RESIDENTIAL",
+          "cents": 5000000,
+          "matching_charges": 4
+        },
+        {
+          "id": 687860,
+          "transaction_date": "2019-10-29 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "OLYMPUS AMERICAS INC",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "DURABLE GOODS,NOT ELSEWHERE CLASSIFIED",
+          "cents": 6464879,
+          "matching_charges": 3
+        },
+        {
+          "id": 687861,
+          "transaction_date": "2019-10-29 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "OLYMPUS AMERICAS INC",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "DURABLE GOODS,NOT ELSEWHERE CLASSIFIED",
+          "cents": 6464879,
+          "matching_charges": 3
+        },
+        {
+          "id": 687862,
+          "transaction_date": "2019-10-29 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "OLYMPUS AMERICAS INC",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "DURABLE GOODS,NOT ELSEWHERE CLASSIFIED",
+          "cents": 6464879,
+          "matching_charges": 3
+        },
+        {
+          "id": 1343274,
+          "transaction_date": "2023-12-16 00:00:00",
+          "division": "STATE AUDITOR AND INSPECTOR",
+          "merchant": "DMI  DELL K-12/GOVT",
+          "purpose": "MOBILE PRECISION WORKSTATI EA",
+          "program": null,
+          "merchant_category": "COMPUTERS COMPUTER PERIPHERAL EQUIPMENT",
+          "cents": 4681848,
+          "matching_charges": 3
+        },
+        {
+          "id": 1343276,
+          "transaction_date": "2023-12-16 00:00:00",
+          "division": "STATE AUDITOR AND INSPECTOR",
+          "merchant": "DMI  DELL K-12/GOVT",
+          "purpose": "MOBILE PRECISION WORKSTATI EA",
+          "program": null,
+          "merchant_category": "COMPUTERS COMPUTER PERIPHERAL EQUIPMENT",
+          "cents": 4681848,
+          "matching_charges": 3
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

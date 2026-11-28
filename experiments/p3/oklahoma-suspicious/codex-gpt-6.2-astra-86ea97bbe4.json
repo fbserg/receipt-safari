@@ -1,0 +1,197 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:13:09.640141+00:00",
+  "prompt": "Find something suspicious in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, cents, purpose, merchant, division FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"personal purchase\\\" OR \\\"personal use\\\" OR \\\"accidental charge\\\" OR \\\"unauthorized charge\\\" OR \\\"gift cards\\\"') AND cents > 0 ORDER BY cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, cents, purpose, merchant, division FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"personal purchase\" OR \"personal use\" OR \"accidental charge\" OR \"unauthorized charge\" OR \"gift cards\"') AND cents > 0 ORDER BY cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 1878419,
+          "cents": 200000,
+          "purpose": "Amazon.com $50 Gift Cards PCE|Amazon.com $25 Gift",
+          "merchant": "Amazon.com 2L8FT1PS1",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 92652,
+          "cents": 175000,
+          "purpose": "GENERAL PURCHASE",
+          "merchant": "LAUNCH GIFT CARDS",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 884090,
+          "cents": 150000,
+          "purpose": "Doordash Bulk Gift Cards item",
+          "merchant": "LGC DOORDASH GIFTCARD",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 1690163,
+          "cents": 150000,
+          "purpose": "GENERAL PURCHASE",
+          "merchant": "LAUNCH GIFT CARDS",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 274512,
+          "cents": 107980,
+          "purpose": "Lightspeed Gift Cards item|Custom Gift Card Holder",
+          "merchant": "SP PLASTIC PRINTERS",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION"
+        },
+        {
+          "id": 1296070,
+          "cents": 107500,
+          "purpose": "Doordash Bulk Gift Cards item",
+          "merchant": "LGC DOORDASH GIFTCARD",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 350539,
+          "cents": 75000,
+          "purpose": "AMAZON.COM $25 GIFT CARDS PCE",
+          "merchant": "AMAZON.COM C27388JR3 AMZN",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 1734279,
+          "cents": 69300,
+          "purpose": "DOORDASH GIFT CARDS - EMAI PCE|DOORDASH GIFT CARDS",
+          "merchant": "AMAZON.COM DM2UZ0HM3 AMZN",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 1732566,
+          "cents": 67500,
+          "purpose": "DOORDASH GIFT CARDS - EMAI PCE",
+          "merchant": "AMAZON.COM KD58Z7OI3 AMZN",
+          "division": "TULSA COMMUNITY COLLEGE"
+        },
+        {
+          "id": 913320,
+          "cents": 62500,
+          "purpose": "Doordash Bulk Gift Cards item",
+          "merchant": "LGC DOORDASH GIFTCARD",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 1757330,
+          "cents": 60000,
+          "purpose": "DOORDASH GIFT CARDS - EMAI PCE",
+          "merchant": "AMAZON.COM LJ7EZ0613 AMZN",
+          "division": "TULSA COMMUNITY COLLEGE"
+        },
+        {
+          "id": 1841274,
+          "cents": 52800,
+          "purpose": "IFLY GIFT CARDS - EMAIL DE PCE",
+          "merchant": "AMAZON.COM UM51E19R3 AMZN",
+          "division": "OKLA. CITY COMMUNITY COLLEGE"
+        },
+        {
+          "id": 1840509,
+          "cents": 48882,
+          "purpose": "Lightspeed Gift Cards |Additional Versions",
+          "merchant": "SP   PLASTIC PRINTERS",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION"
+        },
+        {
+          "id": 147261,
+          "cents": 40129,
+          "purpose": "CUSTOM GIFT CARDS EAC",
+          "merchant": "PLASCARDS",
+          "division": "OKLA. PANHANDLE STATE UNIV."
+        },
+        {
+          "id": 1534423,
+          "cents": 28811,
+          "purpose": "GENERAL PURCHASE",
+          "merchant": "CLOVER  GIFT CARDS",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 928921,
+          "cents": 23996,
+          "purpose": "Amazon.com $10 Gift Cards PCE|VAHDAM Christmas Mug",
+          "merchant": "AMZN Mktp US IQ7NB65N3",
+          "division": "EASTERN OKLA. STATE COLLEGE"
+        },
+        {
+          "id": 135480,
+          "cents": 10000,
+          "purpose": "AMAZON.COM $5 GIFT CARDS PCE",
+          "merchant": "AMAZON.COM B24HN7QL3 AMZN",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 809402,
+          "cents": 10000,
+          "purpose": "Starbucks Gift Cards Mult PCE",
+          "merchant": "Amazon.com CD5D82JR3",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER"
+        },
+        {
+          "id": 1117373,
+          "cents": 10000,
+          "purpose": "STARBUCKS $20 GIFT CARDS ( PCE",
+          "merchant": "AMAZON.COM C307W7IV3 AMZN",
+          "division": "UNIVERSITY OF OKLAHOMA"
+        },
+        {
+          "id": 1780763,
+          "cents": 10000,
+          "purpose": "DOORDASH GIFT CARDS - EMAI PCE",
+          "merchant": "AMAZON.COM 8K2FL3F23 AMZN",
+          "division": "OKLA. CITY COMMUNITY COLLEGE"
+        },
+        {
+          "id": 1782217,
+          "cents": 7500,
+          "purpose": "DOORDASH GIFT CARDS - EMAI PCE",
+          "merchant": "AMAZON.COM FJ58Z7SD3 AMZN",
+          "division": "TULSA COMMUNITY COLLEGE"
+        },
+        {
+          "id": 1668549,
+          "cents": 6000,
+          "purpose": "GIFT CARDS - GCO ITM",
+          "merchant": "SP   ESKIMO JOES CLOT",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 1638409,
+          "cents": 2900,
+          "purpose": "GENERAL PURCHASE",
+          "merchant": "GIFTLY GIFT CARDS",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 1638410,
+          "cents": 2900,
+          "purpose": "GENERAL PURCHASE",
+          "merchant": "GIFTLY GIFT CARDS",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        },
+        {
+          "id": 1638411,
+          "cents": 2900,
+          "purpose": "GENERAL PURCHASE",
+          "merchant": "GIFTLY GIFT CARDS",
+          "division": "OKLAHOMA STATE UNIVERSITY"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

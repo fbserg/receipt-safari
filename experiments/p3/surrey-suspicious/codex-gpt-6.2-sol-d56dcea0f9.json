@@ -1,0 +1,297 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:27:34.268020+00:00",
+  "prompt": "Find something suspicious in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT MIN(id) AS id, transaction_date, division, merchant, purpose, currency, cents, COUNT(*) AS matching_receipts, GROUP_CONCAT(id) AS receipt_ids FROM expenses WHERE cents > 0 GROUP BY transaction_date, division, merchant, purpose, currency, cents HAVING COUNT(*) > 1 ORDER BY (COUNT(*) - 1) * cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT MIN(id) AS id, transaction_date, division, merchant, purpose, currency, cents, COUNT(*) AS matching_receipts, GROUP_CONCAT(id) AS receipt_ids FROM expenses WHERE cents > 0 GROUP BY transaction_date, division, merchant, purpose, currency, cents HAVING COUNT(*) > 1 ORDER BY (COUNT(*) - 1) * cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 4628,
+          "transaction_date": "2024-09-24 00:00:00",
+          "division": "ASSET DATA MANAGER",
+          "merchant": "WWW.THOMASTELFORD.ORG.",
+          "purpose": "SUBSCRIPTIONS (NON STAFF)",
+          "currency": "GBP",
+          "cents": 500000,
+          "matching_receipts": 4,
+          "receipt_ids": "4628,4629,4630,4631"
+        },
+        {
+          "id": 7415,
+          "transaction_date": "2023-09-19 00:00:00",
+          "division": "PROJECT INDIGO",
+          "merchant": "WWW.THOMASTELFORD.ORG.",
+          "purpose": "SUBSCRIPTIONS (NON STAFF)",
+          "currency": "GBP",
+          "cents": 500000,
+          "matching_receipts": 3,
+          "receipt_ids": "7415,7416,7417"
+        },
+        {
+          "id": 107571,
+          "transaction_date": "2015-04-21 00:00:00",
+          "division": "FIRE EQUIPMENT (ERR)",
+          "merchant": "ANGUS FIRE",
+          "purpose": "CE03 CAPITAL VEHICLES AND PLANT",
+          "currency": "GBP",
+          "cents": 561510,
+          "matching_receipts": 2,
+          "receipt_ids": "107571,107597"
+        },
+        {
+          "id": 12276,
+          "transaction_date": "2021-10-07 00:00:00",
+          "division": "ASSET DATA MANAGER",
+          "merchant": "WWW.THOMASTELFORD.ORG.",
+          "purpose": "COMPUTER SOFTWARE",
+          "currency": "GBP",
+          "cents": 500000,
+          "matching_receipts": 2,
+          "receipt_ids": "12276,12277"
+        },
+        {
+          "id": 10492,
+          "transaction_date": "2022-10-04 00:00:00",
+          "division": "ASSET DATA MANAGER",
+          "merchant": "WWW.THOMASTELFORD.ORG.",
+          "purpose": "MISCELLANEOUS PUBLISHING AND PRINTING",
+          "currency": "GBP",
+          "cents": 500000,
+          "matching_receipts": 2,
+          "receipt_ids": "10492,10493"
+        },
+        {
+          "id": 8823,
+          "transaction_date": "2023-04-25 00:00:00",
+          "division": "TS SERVICE MANAGEMENT",
+          "merchant": "GB GROUP PLC",
+          "purpose": "GOVERNMENT SERVICES-NOT ELSEWHERE CLASSIFIED",
+          "currency": "GBP",
+          "cents": 500000,
+          "matching_receipts": 2,
+          "receipt_ids": "8823,8824"
+        },
+        {
+          "id": 12673,
+          "transaction_date": "2021-12-17 00:00:00",
+          "division": "TRANSPORT",
+          "merchant": "GBP JAMES BOYLAN SAFE",
+          "purpose": null,
+          "currency": "GBP",
+          "cents": 495900,
+          "matching_receipts": 2,
+          "receipt_ids": "12673,12674"
+        },
+        {
+          "id": 12671,
+          "transaction_date": "2021-12-17 00:00:00",
+          "division": "TRANSPORT",
+          "merchant": "GBP JAMES BOYLAN SAFE",
+          "purpose": "CLOTHING, UNIFORM AND LAUNDRY",
+          "currency": "GBP",
+          "cents": 495900,
+          "matching_receipts": 2,
+          "receipt_ids": "12671,12672"
+        },
+        {
+          "id": 2822,
+          "transaction_date": "2025-08-27 00:00:00",
+          "division": "SYSTEM",
+          "merchant": "B&Q MARKETPLACE",
+          "purpose": "GENERAL OFFICE EXPENSES",
+          "currency": "GBP",
+          "cents": 495618,
+          "matching_receipts": 2,
+          "receipt_ids": "2822,2823"
+        },
+        {
+          "id": 67754,
+          "transaction_date": "2017-03-27 00:00:00",
+          "division": "CAMHS SOCIAL WORKERS",
+          "merchant": "H G WELLS CONF & EVENT",
+          "purpose": "VENUE COSTS (INCLUDING HIRE OF ROOMS)",
+          "currency": "GBP",
+          "cents": 458100,
+          "matching_receipts": 2,
+          "receipt_ids": "67754,77372"
+        },
+        {
+          "id": 12926,
+          "transaction_date": "2021-08-03 00:00:00",
+          "division": "HR - CENTRALISED TRAINING BUDGET(CONTGY)",
+          "merchant": "WWW.THOMASTELFORD.ORG.",
+          "purpose": "TRAINING EXPENSES EXTERNAL GENERAL",
+          "currency": "GBP",
+          "cents": 215866,
+          "matching_receipts": 3,
+          "receipt_ids": "12926,12927,12928"
+        },
+        {
+          "id": 45730,
+          "transaction_date": "2018-04-03 00:00:00",
+          "division": "TS SERVICE MANAGEMENT",
+          "merchant": "GB GROUP PLC",
+          "purpose": "COMPUTER SERVICES",
+          "currency": "GBP",
+          "cents": 386100,
+          "matching_receipts": 2,
+          "receipt_ids": "45730,45731"
+        },
+        {
+          "id": 7786,
+          "transaction_date": "2023-11-01 00:00:00",
+          "division": "FUEL POVERY PROGRAMME",
+          "merchant": "DUNELM SOFTFURNISHINGS",
+          "purpose": "OTHER SUPPLIES & SERVICES",
+          "currency": "GBP",
+          "cents": 26000,
+          "matching_receipts": 15,
+          "receipt_ids": "7786,7787,7788,7789,7790,7791,7792,7793,7794,7795,7796,7797,7798,7799,7800"
+        },
+        {
+          "id": 2849,
+          "transaction_date": "2025-09-01 00:00:00",
+          "division": "SYSTEM",
+          "merchant": "LET US FURNISH VT",
+          "purpose": "GENERAL OFFICE EXPENSES",
+          "currency": "GBP",
+          "cents": 360400,
+          "matching_receipts": 2,
+          "receipt_ids": "2849,2851"
+        },
+        {
+          "id": 67762,
+          "transaction_date": "2017-03-27 00:00:00",
+          "division": "TS SERVICE MANAGEMENT",
+          "merchant": "WWW.FORCE4.CO.UK",
+          "purpose": "OPERATIONAL FIRE EQUIPMENT",
+          "currency": "GBP",
+          "cents": 343970,
+          "matching_receipts": 2,
+          "receipt_ids": "67762,77337"
+        },
+        {
+          "id": 3704,
+          "transaction_date": "2025-03-31 00:00:00",
+          "division": "VIRTUAL SCHOOL FOR LAC PUPIL PREMIUM",
+          "merchant": "ZETTLE_ WORTH PUBLISHI",
+          "purpose": "MATERIALS LEARNING- BOOKS",
+          "currency": "GBP",
+          "cents": 339000,
+          "matching_receipts": 2,
+          "receipt_ids": "3704,3705"
+        },
+        {
+          "id": 84646,
+          "transaction_date": "2016-07-22 00:00:00",
+          "division": "TRANSPORT",
+          "merchant": "VINES OF REDHILL",
+          "purpose": "VEHICLE REPAIRS AND MAINTENANCE",
+          "currency": "GBP",
+          "cents": 325950,
+          "matching_receipts": 2,
+          "receipt_ids": "84646,84660"
+        },
+        {
+          "id": 33672,
+          "transaction_date": "2019-02-19 00:00:00",
+          "division": "SCHOOLS PROGRAMS",
+          "merchant": "WWW.WARWICKMUSIC.COM",
+          "purpose": "EQUIPMENT",
+          "currency": "GBP",
+          "cents": 319680,
+          "matching_receipts": 2,
+          "receipt_ids": "33672,33673"
+        },
+        {
+          "id": 15565,
+          "transaction_date": "2020-01-22 00:00:00",
+          "division": "SURREY ARTS GENERAL",
+          "merchant": "WWW.JOHNLEWIS.COM",
+          "purpose": "COMPUTER HARDWARE",
+          "currency": "GBP",
+          "cents": 319000,
+          "matching_receipts": 2,
+          "receipt_ids": "15565,15566"
+        },
+        {
+          "id": 70232,
+          "transaction_date": "2017-05-15 00:00:00",
+          "division": "SFRS TRAINING",
+          "merchant": "PREMIER INN44015020",
+          "purpose": "TRAINING EXPENSES EXTERNAL GENERAL",
+          "currency": "GBP",
+          "cents": 25998,
+          "matching_receipts": 13,
+          "receipt_ids": "70232,70233,70234,70235,70236,70237,70238,70239,70240,70241,70242,70243,70244"
+        },
+        {
+          "id": 91534,
+          "transaction_date": "2016-06-14 00:00:00",
+          "division": "CHEYNE WALK COMMUNITY HOME",
+          "merchant": "CENTER PARCS, INHOUSE",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "currency": "GBP",
+          "cents": 96900,
+          "matching_receipts": 4,
+          "receipt_ids": "91534,91545,91556,91583"
+        },
+        {
+          "id": 1997,
+          "transaction_date": "2025-10-16 00:00:00",
+          "division": "VIRTUAL SCHOOL FOR LAC PUPIL PREMIUM",
+          "merchant": "WWW.NAVSH.ORG.UK",
+          "purpose": "OTHER HIRED & CONTRACTING SERVICES",
+          "currency": "GBP",
+          "cents": 40900,
+          "matching_receipts": 8,
+          "receipt_ids": "1997,2002,2004,2005,2006,2007,2008,2009"
+        },
+        {
+          "id": 90339,
+          "transaction_date": "2016-05-24 00:00:00",
+          "division": "FIRE EQUIPMENT (ERR)",
+          "merchant": "CURRYS ONLINE",
+          "purpose": "CE02 FURNITURE AND EQUIPMENT",
+          "currency": "GBP",
+          "cents": 139995,
+          "matching_receipts": 3,
+          "receipt_ids": "90339,90342,90394"
+        },
+        {
+          "id": 13307,
+          "transaction_date": "2021-05-11 00:00:00",
+          "division": "YOUTH OFFER SERVICE",
+          "merchant": "GORDON FARLEY MOTO",
+          "purpose": "EQUIPMENT",
+          "currency": "GBP",
+          "cents": 275000,
+          "matching_receipts": 2,
+          "receipt_ids": "13307,13308"
+        },
+        {
+          "id": 257,
+          "transaction_date": "2026-08-03 00:00:00",
+          "division": "TRAINING AND DEVELOPMENT",
+          "merchant": "CONTINUITY SHOP",
+          "purpose": "TRAINING EXPENSES - EXTERNAL GENERAL",
+          "currency": "GBP",
+          "cents": 273000,
+          "matching_receipts": 2,
+          "receipt_ids": "257,258"
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

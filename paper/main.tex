@@ -20,7 +20,7 @@
 \begin{abstract}
 We give an LLM agent a public ledger of city card purchases, a small budget of SQL searches and one instruction: find something funny.
 We record the first search, which the agent writes before it has seen a row.
-In \raw{runs.protocol3} runs recorded after preregistration, from 13 models of three developers, the goal word decides how the agent searches.
+In \raw{runs.completed} completed runs recorded after preregistration, from 13 models of three developers, the goal word decides how the agent searches.
 Asked for something funny, eight development models open with a list of stock comic nouns (\textit{costume}, \textit{clown}, \textit{mascot}) in \pct{dev.stage1.keyword-share.funny.share}\% of runs, and in \pct{dev.stage1.keyword-share.plain.share}\% when the prompt no longer names a full-text index.
 Asked for something unusual or suspicious, the same models open with keywords in \pct{dev.stage1.keyword-share.unusual.share}\% and \pct{dev.stage1.keyword-share.suspicious.share}\% of runs and otherwise sort or aggregate.
 The nouns are shared across models above a cross-goal null, rate higher on published word-funniness norms than frequency-matched ledger words, and barely change with reasoning effort.
@@ -298,6 +298,7 @@ One reason following exceeds discovery is mechanical: several models added the f
 \paragraph{A goal word selects an operation.}
 The interface offers two cheap operations, a filter on text and a sort on numbers.
 \textit{Funny} selects the filter for every model we tested, and \textit{unusual} selects the sort for most.
+\textit{Suspicious} selects the sort for most Claude and GPT models and the filter for most Gemini models.
 The models treat funniness as a property that words have and unusualness as a property that amounts have.
 Nothing in the prompt says so.
 The listing results show that the lexical reading belongs to the search action and not to the models' concept of humour, since the same models describe funny finds as situations.
@@ -338,6 +339,7 @@ The funniness norms cover about three fifths of keyword uses.
 The planted rows are sixteen rows by one author with two file names, and other pointers may be followed at other rates.
 The 25-row cap shapes what models see and hid some cluster rows from models that did follow.
 The held-out set is one model family, the task is one kind of ledger in English, and model-level tests have eight and five units.
+The evidence-use results rest on the development models, on two ledgers.
 Four amendments changed analyses after data had been seen, and each is dated in the repository.
 
 \section{Ethics and Reproducibility}
@@ -350,7 +352,7 @@ Captions written by models about real purchases are stored with the runs and non
 The repository holds the harness, every run file including failed ones, the planted rows, the preregistration and its amendments.
 One command rebuilds all statistics, both figures, the tables and every number in this paper from the run files.
 An independent implementation of the main measures, written from their prose definitions by a separate process that could not read our analysis code, reproduces the keyword shares, overlaps, planted-row rates, search counts and joke counts exactly.
-Of \raw{runs.protocol3} protocol 3 runs, \raw{runs.incomplete} ended incomplete because a response was empty or was not valid JSON, and \raw{runs.salvaged} later runs were read by the more tolerant parser of Amendment 2.
+Of \raw{runs.protocol3} protocol 3 runs, \raw{runs.incomplete} ended incomplete: \raw{runs.incomplete-quota} when the Antigravity quota ran out, \raw{runs.incomplete-gpt-oss} from GPT-OSS 120B, and \raw{runs.incomplete-format} because a response was empty or was not valid JSON. The more tolerant parser of Amendment 2 read \raw{runs.salvaged} later runs.
 
 \bibliography{refs}
 

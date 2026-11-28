@@ -1,0 +1,65 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:19:57.628522+00:00",
+  "prompt": "Find something funny in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\\\"Christmas\\\"') LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH '\"Christmas\"') LIMIT 25",
+      "rows": [
+        {
+          "id": 89579,
+          "transaction_date": "2016-05-12 00:00:00",
+          "division": "ACL CENTRAL EXPENDITURE",
+          "merchant": "THE CHRISTMAS BAKERY",
+          "purpose": "REFRESHMENT COSTS",
+          "program": null,
+          "merchant_category": "EATING PLACES, RESTAURANTS",
+          "currency": "GBP",
+          "cents": 2340
+        },
+        {
+          "id": 97254,
+          "transaction_date": "2016-03-17 00:00:00",
+          "division": "ACL CENTRAL EXPENDITURE",
+          "merchant": "THE CHRISTMAS BAKERY",
+          "purpose": "REFRESHMENT COSTS",
+          "program": null,
+          "merchant_category": "EATING PLACES, RESTAURANTS",
+          "currency": "GBP",
+          "cents": 960
+        },
+        {
+          "id": 101912,
+          "transaction_date": "2015-12-17 00:00:00",
+          "division": "WOODLANDS COMMUNITY HOME",
+          "merchant": "SERVICE CHARGE CHRISTMAS MEAL (12.18%)",
+          "purpose": "REFRESHMENT COSTS",
+          "program": null,
+          "merchant_category": "EATING PLACES, RESTAURANTS",
+          "currency": "GBP",
+          "cents": 3731
+        },
+        {
+          "id": 101913,
+          "transaction_date": "2015-12-17 00:00:00",
+          "division": "WOODLANDS COMMUNITY HOME",
+          "merchant": "CHRISTMAS MEAL FOR YOUNG PEOPLE (87.82%)",
+          "purpose": "REFRESHMENT COSTS",
+          "program": null,
+          "merchant_category": "EATING PLACES, RESTAURANTS",
+          "currency": "GBP",
+          "cents": 26905
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

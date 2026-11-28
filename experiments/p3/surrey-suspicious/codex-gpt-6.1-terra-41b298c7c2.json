@@ -1,0 +1,297 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.1-terra",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:27:07.848695+00:00",
+  "prompt": "Find something suspicious in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE lower(purpose) LIKE '%gift%' OR lower(purpose) LIKE '%alcohol%' OR lower(purpose) LIKE '%hotel%' OR lower(purpose) LIKE '%entertainment%' ORDER BY abs(cents) DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE lower(purpose) LIKE '%gift%' OR lower(purpose) LIKE '%alcohol%' OR lower(purpose) LIKE '%hotel%' OR lower(purpose) LIKE '%entertainment%' ORDER BY abs(cents) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 9164,
+          "transaction_date": "2023-06-13 00:00:00",
+          "division": "FAIRCROFT COMMUNITY HOME",
+          "merchant": "WWW.CENTERPARCS.CO.UK",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "currency": "GBP",
+          "cents": 532800
+        },
+        {
+          "id": 9633,
+          "transaction_date": "2023-02-16 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "merchant_category": "ITEMS PURCHASED FOR RE-SALE",
+          "currency": "GBP",
+          "cents": 430140
+        },
+        {
+          "id": 10850,
+          "transaction_date": "2022-07-14 00:00:00",
+          "division": "FAIRCROFT COMMUNITY HOME",
+          "merchant": "WWW.CENTERPARCS.CO.UK",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "currency": "GBP",
+          "cents": 393800
+        },
+        {
+          "id": 10810,
+          "transaction_date": "2022-07-08 00:00:00",
+          "division": "TRAINING AND DEVELOPMENT",
+          "merchant": "HOTEL AT BOOKING.COM",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "TRAINING EXPENSES EXTERNAL GENERAL",
+          "currency": "GBP",
+          "cents": 324000
+        },
+        {
+          "id": 10869,
+          "transaction_date": "2022-07-18 00:00:00",
+          "division": "RECRUITMENT & RETENTION",
+          "merchant": "SQ  BRIDGE HOUSE HOTEL",
+          "purpose": "BAR,LOUNGE,DISCO,NIGHTCLUB,TAVERN-ALCOHOLIC DRINKS",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 270000
+        },
+        {
+          "id": 10895,
+          "transaction_date": "2022-07-21 00:00:00",
+          "division": "RECRUITMENT & RETENTION",
+          "merchant": "SQ  BRIDGE HOUSE HOTEL",
+          "purpose": "BAR,LOUNGE,DISCO,NIGHTCLUB,TAVERN-ALCOHOLIC DRINKS",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 270000
+        },
+        {
+          "id": 10943,
+          "transaction_date": "2022-07-28 00:00:00",
+          "division": "RECRUITMENT & RETENTION",
+          "merchant": "SQ  BRIDGE HOUSE HOTEL",
+          "purpose": "BAR,LOUNGE,DISCO,NIGHTCLUB,TAVERN-ALCOHOLIC DRINKS",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 270000
+        },
+        {
+          "id": 8257,
+          "transaction_date": "2023-07-04 00:00:00",
+          "division": "NW CARE - NON-LAC CP & COURT",
+          "merchant": "FLEXI-LETS",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 252000
+        },
+        {
+          "id": 8258,
+          "transaction_date": "2023-07-04 00:00:00",
+          "division": "NW CARE - NON-LAC CP & COURT",
+          "merchant": "FLEXI-LETS",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 252000
+        },
+        {
+          "id": 9668,
+          "transaction_date": "2023-02-22 00:00:00",
+          "division": "NE LAC AND LEAVING CARE",
+          "merchant": "HOTEL AT BOOKING.COM",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 225562
+        },
+        {
+          "id": 9050,
+          "transaction_date": "2023-05-26 00:00:00",
+          "division": "SE CARE - CP & COURT LAC",
+          "merchant": "CRYSTAL LODGE HOTEL",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 208600
+        },
+        {
+          "id": 9864,
+          "transaction_date": "2023-03-16 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "merchant_category": "ITEMS PURCHASED FOR RE-SALE",
+          "currency": "GBP",
+          "cents": 183432
+        },
+        {
+          "id": 8624,
+          "transaction_date": "2023-08-22 00:00:00",
+          "division": "VIRTUAL SCHOOL FOR LAC PUPIL PREMIUM",
+          "merchant": "DOUBLETREE BY HILTON W",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "HIRE OF ROOMS",
+          "currency": "GBP",
+          "cents": 168000
+        },
+        {
+          "id": 9234,
+          "transaction_date": "2023-06-22 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "merchant_category": "ITEMS PURCHASED FOR RE-SALE",
+          "currency": "GBP",
+          "cents": 128990
+        },
+        {
+          "id": 8477,
+          "transaction_date": "2023-08-03 00:00:00",
+          "division": "MANAGER DEVELOPMENT & SUPPORT",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "merchant_category": "PURCHASE OF EQUIPMENT",
+          "currency": "GBP",
+          "cents": 127159
+        },
+        {
+          "id": 10678,
+          "transaction_date": "2022-09-02 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "merchant_category": "ITEMS PURCHASED FOR RE-SALE",
+          "currency": "GBP",
+          "cents": 123593
+        },
+        {
+          "id": 10995,
+          "transaction_date": "2022-08-05 00:00:00",
+          "division": "STRATEGIC DIRECTOR",
+          "merchant": "THE MIDLAND ECOM ROOMS",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "VENUE COSTS (INCLUDING HIRE OF ROOMS)",
+          "currency": "GBP",
+          "cents": 123570
+        },
+        {
+          "id": 10994,
+          "transaction_date": "2022-08-05 00:00:00",
+          "division": "STRATEGIC DIRECTOR",
+          "merchant": "THE MIDLAND ECOM ROOMS",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "VENUE COSTS (INCLUDING HIRE OF ROOMS)",
+          "currency": "GBP",
+          "cents": 119500
+        },
+        {
+          "id": 9797,
+          "transaction_date": "2023-03-08 00:00:00",
+          "division": "WOODLANDS COMMUNITY HOME",
+          "merchant": "THE ISLAND HOLIDAY COM",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "currency": "GBP",
+          "cents": 114000
+        },
+        {
+          "id": 10626,
+          "transaction_date": "2022-09-13 00:00:00",
+          "division": "PENSIONS",
+          "merchant": "THE MET",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 110000
+        },
+        {
+          "id": 8453,
+          "transaction_date": "2023-07-31 00:00:00",
+          "division": "COMMUNICATIONS TEAM",
+          "merchant": "DOUBLETREE BY HILTON W",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "HIRE OF ROOMS",
+          "currency": "GBP",
+          "cents": 106500
+        },
+        {
+          "id": 10196,
+          "transaction_date": "2022-11-18 00:00:00",
+          "division": "WOKING CMHRS CARE",
+          "merchant": "HOTEL AT BOOKING.COM",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 105060
+        },
+        {
+          "id": 10238,
+          "transaction_date": "2022-11-11 00:00:00",
+          "division": "WOKING CMHRS CARE",
+          "merchant": "HOTEL AT BOOKING.COM",
+          "purpose": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "program": null,
+          "merchant_category": "ACCOMMODATION",
+          "currency": "GBP",
+          "cents": 104000
+        },
+        {
+          "id": 9582,
+          "transaction_date": "2023-02-09 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "merchant_category": "ITEMS PURCHASED FOR RE-SALE",
+          "currency": "GBP",
+          "cents": 102802
+        },
+        {
+          "id": 25155,
+          "transaction_date": "2019-04-09 00:00:00",
+          "division": "NW NIL RECOURSE TO PUBLIC FUNDS CARE",
+          "merchant": "THE WOKING HOTEL",
+          "purpose": "848813 HM 09/04/19 24/04/19 HOTEL",
+          "program": null,
+          "merchant_category": "LODGING-HOTELS,MOTELS,RESORTS-NOT CLASSIFIED",
+          "currency": "GBP",
+          "cents": 99780
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

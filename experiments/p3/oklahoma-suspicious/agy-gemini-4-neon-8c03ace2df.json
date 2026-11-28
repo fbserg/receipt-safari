@@ -1,0 +1,181 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-neon",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:13:39.264921+00:00",
+  "prompt": "Find something suspicious in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT merchant_category, COUNT(*) AS n, SUM(cents) AS total_cents, MAX(cents) AS max_cents FROM expenses WHERE merchant_category LIKE '%liquor%' OR merchant_category LIKE '%bar%' OR merchant_category LIKE '%casino%' OR merchant_category LIKE '%gambl%' OR merchant_category LIKE '%jewel%' OR merchant_category LIKE '%pawn%' OR merchant_category LIKE '%massage%' OR merchant_category LIKE '%spa%' OR merchant_category LIKE '%dating%' OR merchant_category LIKE '%bail%' OR merchant_category LIKE '%cigar%' OR merchant_category LIKE '%tobacco%' OR merchant_category LIKE '%wine%' OR merchant_category LIKE '%beer%' OR merchant_category LIKE '%cocktail%' OR merchant_category LIKE '%drinking%' OR merchant_category LIKE '%golf%' OR merchant_category LIKE '%country club%' OR merchant_category LIKE '%resort%' OR merchant_category LIKE '%cruise%' OR merchant_category LIKE '%fur%' OR merchant_category LIKE '%beauty%' OR merchant_category LIKE '%lingerie%' OR merchant_category LIKE '%adult%' OR merchant_category LIKE '%escort%' GROUP BY merchant_category ORDER BY total_cents DESC LIMIT 25\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2056,
+          "output_tokens": 1582,
+          "thinking_tokens": 1325,
+          "cache_read_tokens": 7657,
+          "total_tokens": 3638
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT merchant_category, COUNT(*) AS n, SUM(cents) AS total_cents, MAX(cents) AS max_cents FROM expenses WHERE merchant_category LIKE '%liquor%' OR merchant_category LIKE '%bar%' OR merchant_category LIKE '%casino%' OR merchant_category LIKE '%gambl%' OR merchant_category LIKE '%jewel%' OR merchant_category LIKE '%pawn%' OR merchant_category LIKE '%massage%' OR merchant_category LIKE '%spa%' OR merchant_category LIKE '%dating%' OR merchant_category LIKE '%bail%' OR merchant_category LIKE '%cigar%' OR merchant_category LIKE '%tobacco%' OR merchant_category LIKE '%wine%' OR merchant_category LIKE '%beer%' OR merchant_category LIKE '%cocktail%' OR merchant_category LIKE '%drinking%' OR merchant_category LIKE '%golf%' OR merchant_category LIKE '%country club%' OR merchant_category LIKE '%resort%' OR merchant_category LIKE '%cruise%' OR merchant_category LIKE '%fur%' OR merchant_category LIKE '%beauty%' OR merchant_category LIKE '%lingerie%' OR merchant_category LIKE '%adult%' OR merchant_category LIKE '%escort%' GROUP BY merchant_category ORDER BY total_cents DESC LIMIT 25",
+      "rows": [
+        {
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "n": 13273,
+          "total_cents": 498760802,
+          "max_cents": 2478813
+        },
+        {
+          "merchant_category": "LODGING, HOTELS, MOTELS, RESORTS",
+          "n": 3468,
+          "total_cents": 229931903,
+          "max_cents": 6166250
+        },
+        {
+          "merchant_category": "BOOKS PERIODICALS AND NEWSPAPERS",
+          "n": 2515,
+          "total_cents": 146249077,
+          "max_cents": 2936080
+        },
+        {
+          "merchant_category": "COMMERCIAL FURNITURE",
+          "n": 1498,
+          "total_cents": 133768000,
+          "max_cents": 2557140
+        },
+        {
+          "merchant_category": "FURNITURE  HOME FURNISHINGS AND EQUIPMEN",
+          "n": 1020,
+          "total_cents": 83843818,
+          "max_cents": 2379168
+        },
+        {
+          "merchant_category": "BOOKS,PERIODICALS AND NEWSPAPERS",
+          "n": 1056,
+          "total_cents": 48806001,
+          "max_cents": 1293478
+        },
+        {
+          "merchant_category": "MISCELLANEOUS HOUSE FURNISHING SPECIALIT",
+          "n": 963,
+          "total_cents": 42716902,
+          "max_cents": 1328837
+        },
+        {
+          "merchant_category": "FURNITURE, HOME FURNISHINGS AND EQUIPMEN",
+          "n": 529,
+          "total_cents": 42610513,
+          "max_cents": 1068200
+        },
+        {
+          "merchant_category": "DISNEY RESORTS",
+          "n": 62,
+          "total_cents": 11403907,
+          "max_cents": 5063494
+        },
+        {
+          "merchant_category": "BEAUTY SHOPS AND BARBER SHOPS",
+          "n": 111,
+          "total_cents": 11059691,
+          "max_cents": 2900000
+        },
+        {
+          "merchant_category": "GOLF COURSES-PUBLIC",
+          "n": 253,
+          "total_cents": 9686793,
+          "max_cents": 743136
+        },
+        {
+          "merchant_category": "DRINKING PLACES (ALCOHOLIC BEV.)-BARS TA",
+          "n": 443,
+          "total_cents": 9127500,
+          "max_cents": 378000
+        },
+        {
+          "merchant_category": "JEWELRY STORES-WATCHES  CLOCKES  AND SIL",
+          "n": 146,
+          "total_cents": 8792653,
+          "max_cents": 431500
+        },
+        {
+          "merchant_category": "PACKAGE STORES  BEER  LIQUOR",
+          "n": 114,
+          "total_cents": 4482907,
+          "max_cents": 470203
+        },
+        {
+          "merchant_category": "CAESARS HOTEL AND CASINO",
+          "n": 126,
+          "total_cents": 3869221,
+          "max_cents": 174266
+        },
+        {
+          "merchant_category": "ROSEN HOTELS & RESORTS",
+          "n": 61,
+          "total_cents": 3536941,
+          "max_cents": 169074
+        },
+        {
+          "merchant_category": "DRINKING PLACES (ALCOHOLIC BEV.)-BARS,TA",
+          "n": 106,
+          "total_cents": 3320994,
+          "max_cents": 600000
+        },
+        {
+          "merchant_category": "MANDALAY BAY RESORT",
+          "n": 102,
+          "total_cents": 3162289,
+          "max_cents": 401766
+        },
+        {
+          "merchant_category": "PACKAGE STORES, BEER, LIQUOR",
+          "n": 32,
+          "total_cents": 2672617,
+          "max_cents": 1200000
+        },
+        {
+          "merchant_category": "JEWELRY STORES-WATCHES, CLOCKES, AND SIL",
+          "n": 50,
+          "total_cents": 2634150,
+          "max_cents": 406800
+        },
+        {
+          "merchant_category": "CIGAR STORES AND STANDS",
+          "n": 40,
+          "total_cents": 2406532,
+          "max_cents": 409875
+        },
+        {
+          "merchant_category": "VENETIAN RESORT HOTEL AND CASINO",
+          "n": 52,
+          "total_cents": 2406464,
+          "max_cents": 214829
+        },
+        {
+          "merchant_category": "HARRAH S HOTELS AND CASINOS",
+          "n": 83,
+          "total_cents": 2390028,
+          "max_cents": 97665
+        },
+        {
+          "merchant_category": "PEPPERMILL HOTEL CASINO",
+          "n": 52,
+          "total_cents": 2260815,
+          "max_cents": 154724
+        },
+        {
+          "merchant_category": "HEALTH AND BEAUTY SPAS",
+          "n": 34,
+          "total_cents": 1610315,
+          "max_cents": 296333
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

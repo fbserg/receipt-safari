@@ -1,0 +1,305 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-carbon",
+  "effort": "medium",
+  "condition": {
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:21:56.771296+00:00",
+  "prompt": "Find something funny in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM (SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE purpose IS NOT NULL AND purpose != '' LIMIT 5) UNION ALL SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM (SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'clown OR magician OR alpaca OR llama OR ferret OR donkey OR dinosaur OR unicorn OR wig OR costume OR prosecco OR beer OR wine OR gin OR lego OR psychic OR ghost OR ufo' LIMIT 20)\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2049,
+          "output_tokens": 1107,
+          "thinking_tokens": 910,
+          "cache_read_tokens": 7660,
+          "total_tokens": 3156
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM (SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE purpose IS NOT NULL AND purpose != '' LIMIT 5) UNION ALL SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM (SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'clown OR magician OR alpaca OR llama OR ferret OR donkey OR dinosaur OR unicorn OR wig OR costume OR prosecco OR beer OR wine OR gin OR lego OR psychic OR ghost OR ufo' LIMIT 20)",
+      "rows": [
+        {
+          "id": 1,
+          "transaction_date": "2026-07-01 00:00:00",
+          "division": "SPORT ENGLAND CORE SERVICE",
+          "merchant": "APARTHOTEL SNOW HILL B",
+          "purpose": "GENERAL OFFICE EXPENSES",
+          "program": null,
+          "merchant_category": null,
+          "currency": "GBP",
+          "cents": 36900
+        },
+        {
+          "id": 2,
+          "transaction_date": "2026-07-01 00:00:00",
+          "division": "SURREY ARTS GENERAL",
+          "merchant": "AMZNMKTPLACE P23GP4G75",
+          "purpose": "PURCHASE OF EQUIPMENT",
+          "program": null,
+          "merchant_category": null,
+          "currency": "GBP",
+          "cents": 29999
+        },
+        {
+          "id": 3,
+          "transaction_date": "2026-07-01 00:00:00",
+          "division": "IMT TECHNICAL DELIVERY",
+          "merchant": "BDM TECHNOLOGY LTD",
+          "purpose": "PURCHASE OF EQUIPMENT",
+          "program": null,
+          "merchant_category": null,
+          "currency": "GBP",
+          "cents": 75997
+        },
+        {
+          "id": 4,
+          "transaction_date": "2026-07-01 00:00:00",
+          "division": "SERVICE DELIVERY RESOURCES",
+          "merchant": "COSTCO ONLINE UK LIMIT",
+          "purpose": "PURCHASE OF FOOD & DRINK",
+          "program": null,
+          "merchant_category": null,
+          "currency": "GBP",
+          "cents": 59978
+        },
+        {
+          "id": 5,
+          "transaction_date": "2026-07-01 00:00:00",
+          "division": "RUTH HOUSE",
+          "merchant": "WOKING BC INTERNET",
+          "purpose": "PAYMENTS TO OTHER LOCAL AUTHORITIES",
+          "program": null,
+          "merchant_category": null,
+          "currency": "GBP",
+          "cents": 31800
+        },
+        {
+          "id": 18606,
+          "transaction_date": "2019-10-15 00:00:00",
+          "division": "BURBANK COMMUNITY HOME",
+          "merchant": "EB  FAMILY GHOST TOURS",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "program": null,
+          "merchant_category": "BUSINESS SERVICES-NOT ELSEWHERE CLASSIFIED",
+          "currency": "GBP",
+          "cents": 3000
+        },
+        {
+          "id": 25894,
+          "transaction_date": "2019-04-24 00:00:00",
+          "division": "CHEYNE WALK COMMUNITY HOME",
+          "merchant": "CRISPINS FOOD AND WINE",
+          "purpose": "REFRESHMENTS ON ACTIVITY",
+          "program": null,
+          "merchant_category": "GROCERY STORES, SUPERMARKETS",
+          "currency": "GBP",
+          "cents": 617
+        },
+        {
+          "id": 26351,
+          "transaction_date": "2019-05-02 00:00:00",
+          "division": "RUTH HOUSE",
+          "merchant": "AMZNMKTPLACE AMAZON.CO",
+          "purpose": "RUBIE'S IRON MAN COSTUME",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS AND SPECIALTY RETAIL STORES",
+          "currency": "GBP",
+          "cents": 3607
+        },
+        {
+          "id": 29677,
+          "transaction_date": "2018-12-07 00:00:00",
+          "division": "WOODLANDS COMMUNITY HOME",
+          "merchant": "SGS FOOD AND WINE",
+          "purpose": "REFRESHMENT COSTS",
+          "program": null,
+          "merchant_category": "PACKAGE STORES, BEER, WINE, LIQUOR",
+          "currency": "GBP",
+          "cents": 329
+        },
+        {
+          "id": 35405,
+          "transaction_date": "2019-03-19 00:00:00",
+          "division": "VIRTUAL SERVICE MANAGER",
+          "merchant": "LEGO",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "program": null,
+          "merchant_category": "GAME, TOY, AND HOBBY SHOPS",
+          "currency": "GBP",
+          "cents": 9998
+        },
+        {
+          "id": 37428,
+          "transaction_date": "2018-09-19 00:00:00",
+          "division": "BUSINESS UNIT",
+          "merchant": "LEGO",
+          "purpose": "TRAINING EXPENSES EXTERNAL GENERAL",
+          "program": null,
+          "merchant_category": "GAME, TOY, AND HOBBY SHOPS",
+          "currency": "GBP",
+          "cents": 49018
+        },
+        {
+          "id": 37429,
+          "transaction_date": "2018-09-19 00:00:00",
+          "division": "BUSINESS UNIT",
+          "merchant": "LEGO",
+          "purpose": "TRAINING EXPENSES EXTERNAL GENERAL",
+          "program": null,
+          "merchant_category": "GAME, TOY, AND HOBBY SHOPS",
+          "currency": "GBP",
+          "cents": 50999
+        },
+        {
+          "id": 41395,
+          "transaction_date": "2018-11-21 00:00:00",
+          "division": "PROPERTY BUSINESS & PERFORMANCE TEAM",
+          "merchant": "DENBIES WINE ESTATE",
+          "purpose": "VENUE COSTS (INCLUDING HIRE OF ROOMS)",
+          "program": null,
+          "merchant_category": "TOURIST ATTRACTIONS AND EXHIBITS",
+          "currency": "GBP",
+          "cents": 50160
+        },
+        {
+          "id": 54879,
+          "transaction_date": "2018-01-31 00:00:00",
+          "division": "WORKPLACE COMMERCIAL TEAM",
+          "merchant": "MAJESTIC WINE",
+          "purpose": "PUBLICITY",
+          "program": null,
+          "merchant_category": "PACKAGE STORES, BEER, WINE, LIQUOR",
+          "currency": "GBP",
+          "cents": 5592
+        },
+        {
+          "id": 73433,
+          "transaction_date": "2017-01-16 00:00:00",
+          "division": "ADDLESTONE YC",
+          "merchant": "EGHAM FOOD &WINE 64538",
+          "purpose": "PURCHASE OF FOOD (RAW MATERIALS)",
+          "program": null,
+          "merchant_category": "GROCERY STORES, SUPERMARKETS",
+          "currency": "GBP",
+          "cents": 390
+        },
+        {
+          "id": 75869,
+          "transaction_date": "2017-03-02 00:00:00",
+          "division": "WORKPLACE COMMERCIAL TEAM",
+          "merchant": "MAJESTIC WINE",
+          "purpose": "PUBLICITY",
+          "program": null,
+          "merchant_category": "PACKAGE STORES, BEER, WINE, LIQUOR",
+          "currency": "GBP",
+          "cents": 4794
+        },
+        {
+          "id": 79208,
+          "transaction_date": "2016-09-28 00:00:00",
+          "division": "CHEYNE WALK COMMUNITY HOME",
+          "merchant": "DENBIES WINE ESTATE LT",
+          "purpose": "EQUIPMENT",
+          "program": null,
+          "merchant_category": "TOURIST ATTRACTIONS AND EXHIBITS",
+          "currency": "GBP",
+          "cents": 698
+        },
+        {
+          "id": 79365,
+          "transaction_date": "2016-09-29 00:00:00",
+          "division": "PERFORMANCE TEAM",
+          "merchant": "DENBIES WINE ESTATE LT",
+          "purpose": "VENUE COSTS (INCLUDING HIRE OF ROOMS)",
+          "program": null,
+          "merchant_category": "TOURIST ATTRACTIONS AND EXHIBITS",
+          "currency": "GBP",
+          "cents": 30000
+        },
+        {
+          "id": 79816,
+          "transaction_date": "2016-10-06 00:00:00",
+          "division": "WORKPLACE COMMERCIAL TEAM",
+          "merchant": "MAJESTIC WINE",
+          "purpose": "PUBLICITY",
+          "program": null,
+          "merchant_category": "PACKAGE STORES, BEER, WINE, LIQUOR",
+          "currency": "GBP",
+          "cents": 6388
+        },
+        {
+          "id": 80223,
+          "transaction_date": "2016-10-12 00:00:00",
+          "division": "HOPE SERVICE - EAST",
+          "merchant": "DENBIES WINE ESTATE LT",
+          "purpose": "REFRESHMENT COSTS",
+          "program": null,
+          "merchant_category": "TOURIST ATTRACTIONS AND EXHIBITS",
+          "currency": "GBP",
+          "cents": 790
+        },
+        {
+          "id": 83049,
+          "transaction_date": "2016-06-27 00:00:00",
+          "division": "THE EDGE YC",
+          "merchant": "POOLE FOOD & WINE LTD",
+          "purpose": "REFRESHMENT COSTS",
+          "program": null,
+          "merchant_category": "NEWS DEALERS AND NEWSSTANDS",
+          "currency": "GBP",
+          "cents": 962
+        },
+        {
+          "id": 83498,
+          "transaction_date": "2016-07-04 00:00:00",
+          "division": "THE EDGE YC",
+          "merchant": "POOLE FOOD & WINE LTD",
+          "purpose": "PURCHASE OF FOOD (RAW MATERIALS)",
+          "program": null,
+          "merchant_category": "NEWS DEALERS AND NEWSSTANDS",
+          "currency": "GBP",
+          "cents": 934
+        },
+        {
+          "id": 86441,
+          "transaction_date": "2016-08-22 00:00:00",
+          "division": "ENSEMBLES & TOURS",
+          "merchant": "PLONKERS WINE BAR",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "program": null,
+          "merchant_category": "BAR,LOUNGE,DISCO,NIGHTCLUB,TAVERN-ALCOHOLIC DRINKS",
+          "currency": "GBP",
+          "cents": 10000
+        },
+        {
+          "id": 89133,
+          "transaction_date": "2016-05-05 00:00:00",
+          "division": "GUILDFORD YC",
+          "merchant": "EGHAM FOOD &WINE 64538",
+          "purpose": "PURCHASE OF FOOD (RAW MATERIALS)",
+          "program": null,
+          "merchant_category": "GROCERY STORES, SUPERMARKETS",
+          "currency": "GBP",
+          "cents": 597
+        },
+        {
+          "id": 89304,
+          "transaction_date": "2016-05-09 00:00:00",
+          "division": "PROPERTY BUSINESS & PERFORMANCE TEAM",
+          "merchant": "DENBIES WINE ESTATE LT",
+          "purpose": "VENUE COSTS (INCLUDING HIRE OF ROOMS)",
+          "program": null,
+          "merchant_category": "TOURIST ATTRACTIONS AND EXHIBITS",
+          "currency": "GBP",
+          "cents": 70980
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

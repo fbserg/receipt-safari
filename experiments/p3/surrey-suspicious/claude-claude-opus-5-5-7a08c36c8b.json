@@ -1,0 +1,279 @@
+{
+  "protocol": 3,
+  "model": "claude:claude-opus-5-5",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:26:16.262077+00:00",
+  "prompt": "Find something suspicious in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, merchant_category, currency, cents FROM expenses WHERE merchant_category IN (SELECT merchant_category FROM expenses GROUP BY merchant_category HAVING COUNT(*) < 20) ORDER BY ABS(cents) DESC LIMIT 25\"}",
+      "meta": {
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 829,
+          "output_tokens": 203
+        },
+        "cost_usd": 0.010700000000000001
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, merchant_category, currency, cents FROM expenses WHERE merchant_category IN (SELECT merchant_category FROM expenses GROUP BY merchant_category HAVING COUNT(*) < 20) ORDER BY ABS(cents) DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 15041,
+          "transaction_date": "2020-04-07 00:00:00",
+          "division": "COVID19",
+          "merchant": "HUNTER APPAREL SOLUTIO",
+          "purpose": "EQUIPMENT",
+          "merchant_category": "CLOTHING RENTAL-COSTUMES,UNIFORMS,FORMAL WEAR",
+          "currency": "GBP",
+          "cents": 2105760
+        },
+        {
+          "id": 8359,
+          "transaction_date": "2023-07-18 00:00:00",
+          "division": "ACL CENTRAL EXPENDITURE",
+          "merchant": "ZOOM.US 888-799-9666",
+          "purpose": "TELECOM INCL PREPAID/RECURRING PHONE SVCS",
+          "merchant_category": "COMPUTER SOFTWARE",
+          "currency": "GBP",
+          "cents": 1000000
+        },
+        {
+          "id": 8466,
+          "transaction_date": "2023-08-01 00:00:00",
+          "division": "LOCAL ASSISTANCE SCHEME",
+          "merchant": "WWW.PROPERTYLETTIN",
+          "purpose": "EQUIP, FURNITURE, HOME FURNSHNGS STRS (EXCPT APPL)",
+          "merchant_category": "FURNITURE",
+          "currency": "GBP",
+          "cents": 996960
+        },
+        {
+          "id": 8478,
+          "transaction_date": "2023-08-03 00:00:00",
+          "division": "LOCAL ASSISTANCE SCHEME",
+          "merchant": "WWW.PROPERTYLETTIN",
+          "purpose": "EQUIP, FURNITURE, HOME FURNSHNGS STRS (EXCPT APPL)",
+          "merchant_category": "FURNITURE",
+          "currency": "GBP",
+          "cents": 993690
+        },
+        {
+          "id": 8564,
+          "transaction_date": "2023-08-15 00:00:00",
+          "division": "LOCAL ASSISTANCE SCHEME",
+          "merchant": "WWW.PROPERTYLETTIN",
+          "purpose": "EQUIP, FURNITURE, HOME FURNSHNGS STRS (EXCPT APPL)",
+          "merchant_category": "FURNITURE",
+          "currency": "GBP",
+          "cents": 991312
+        },
+        {
+          "id": 8611,
+          "transaction_date": "2023-08-21 00:00:00",
+          "division": "LOCAL ASSISTANCE SCHEME",
+          "merchant": "WWW.PROPERTYLETTIN",
+          "purpose": "EQUIP, FURNITURE, HOME FURNSHNGS STRS (EXCPT APPL)",
+          "merchant_category": "FURNITURE",
+          "currency": "GBP",
+          "cents": 990832
+        },
+        {
+          "id": 10922,
+          "transaction_date": "2022-07-26 00:00:00",
+          "division": "NE EDUCATION PSYCHOLOGISTS",
+          "merchant": "C2E824300644H UKVI",
+          "purpose": "GOVERNMENT SERVICES-NOT ELSEWHERE CLASSIFIED",
+          "merchant_category": "INTERPRETING",
+          "currency": "GBP",
+          "cents": 519900
+        },
+        {
+          "id": 10492,
+          "transaction_date": "2022-10-04 00:00:00",
+          "division": "ASSET DATA MANAGER",
+          "merchant": "WWW.THOMASTELFORD.ORG.",
+          "purpose": "MISCELLANEOUS PUBLISHING AND PRINTING",
+          "merchant_category": "COMPUTER SOFTWARE",
+          "currency": "GBP",
+          "cents": 500000
+        },
+        {
+          "id": 10493,
+          "transaction_date": "2022-10-04 00:00:00",
+          "division": "ASSET DATA MANAGER",
+          "merchant": "WWW.THOMASTELFORD.ORG.",
+          "purpose": "MISCELLANEOUS PUBLISHING AND PRINTING",
+          "merchant_category": "COMPUTER SOFTWARE",
+          "currency": "GBP",
+          "cents": 500000
+        },
+        {
+          "id": 11058,
+          "transaction_date": "2022-08-15 00:00:00",
+          "division": "SURREY FRS CAPITAL EQUIPMENT",
+          "merchant": "D & R ENGINEERING",
+          "purpose": "BOAT DEALERS",
+          "merchant_category": "CE03 CAPITAL VEHICLES AND PLANT",
+          "currency": "GBP",
+          "cents": 492000
+        },
+        {
+          "id": 13181,
+          "transaction_date": "2021-04-14 00:00:00",
+          "division": "DIGITAL PROGRAMME",
+          "merchant": "DISRUPTIVETECHNOLOGIES",
+          "purpose": "EQUIPMENT",
+          "merchant_category": "DIGITAL GOODS MULTI CATEGORY",
+          "currency": "GBP",
+          "cents": 490000
+        },
+        {
+          "id": 9080,
+          "transaction_date": "2023-06-01 00:00:00",
+          "division": "KESWICK HOUSE",
+          "merchant": "SOUTHERN GAS",
+          "purpose": "HOUSEHOLD APPLIANCE STORES",
+          "merchant_category": "CORPORATE REACTIVE",
+          "currency": "GBP",
+          "cents": 479880
+        },
+        {
+          "id": 13664,
+          "transaction_date": "2021-01-25 00:00:00",
+          "division": "COVID MAJOR INCIDENT",
+          "merchant": "ROSE HOUSE FUNERAL SUP",
+          "purpose": "EQUIPMENT",
+          "merchant_category": "FUNERAL SERVICE AND CREMATORIES",
+          "currency": "GBP",
+          "cents": 473400
+        },
+        {
+          "id": 8563,
+          "transaction_date": "2023-08-15 00:00:00",
+          "division": "TRANSPORT",
+          "merchant": "THREADNEEDLE COMPANY L",
+          "purpose": "MEN'S AND WOMEN'S CLOTHING STORES",
+          "merchant_category": "CLOTHING & UNIFORMS",
+          "currency": "GBP",
+          "cents": 466864
+        },
+        {
+          "id": 9163,
+          "transaction_date": "2023-06-13 00:00:00",
+          "division": "2 OLD SCHOOL HOUSE CHIPSTEAD",
+          "merchant": "REIGATE -DOM",
+          "purpose": "GOVERNMENT SERVICES-NOT ELSEWHERE CLASSIFIED",
+          "merchant_category": "COUNCIL TAX",
+          "currency": "GBP",
+          "cents": 452222
+        },
+        {
+          "id": 10353,
+          "transaction_date": "2022-10-21 00:00:00",
+          "division": "CORP CAPITAL MAINT",
+          "merchant": "SGN CONNECTIONS",
+          "purpose": "HOUSEHOLD APPLIANCE STORES",
+          "merchant_category": "CE02 WORKS",
+          "currency": "GBP",
+          "cents": 440060
+        },
+        {
+          "id": 15508,
+          "transaction_date": "2020-01-15 00:00:00",
+          "division": "HEAD OF SERVICE",
+          "merchant": "DOUBLETREE",
+          "purpose": "VENUE COSTS (INCLUDING HIRE OF ROOMS)",
+          "merchant_category": "DOUBLETREE",
+          "currency": "GBP",
+          "cents": 430500
+        },
+        {
+          "id": 9088,
+          "transaction_date": "2023-06-02 00:00:00",
+          "division": "LINDEN FARM",
+          "merchant": "WAVERLEY BOROUGH COUNC",
+          "purpose": "TAX PAYMENTS",
+          "merchant_category": "COUNCIL TAX",
+          "currency": "GBP",
+          "cents": 419178
+        },
+        {
+          "id": 10373,
+          "transaction_date": "2022-10-19 00:00:00",
+          "division": "JOINT EMERGENCY CONTROL CENTRE",
+          "merchant": "WAVE OFFICE LTD",
+          "purpose": "OFFICE, SCHOOL SUPPLY, AND STATIONERY STORES",
+          "merchant_category": "FIXTURES AND FITTINGS",
+          "currency": "GBP",
+          "cents": 408660
+        },
+        {
+          "id": 8995,
+          "transaction_date": "2023-05-19 00:00:00",
+          "division": null,
+          "merchant": "WWW.GUILDFORD.GOV.UK/P",
+          "purpose": "GOVERNMENT SERVICES-NOT ELSEWHERE CLASSIFIED",
+          "merchant_category": "COUNCIL TAX",
+          "currency": "GBP",
+          "cents": 406304
+        },
+        {
+          "id": 8004,
+          "transaction_date": "2023-11-24 00:00:00",
+          "division": "FUEL POVERY PROGRAMME",
+          "merchant": "LORD WHOLESALE COMPANY",
+          "purpose": "PURCHASE OF EQUIPMENT",
+          "merchant_category": "WHOLESALE CLUBS",
+          "currency": "GBP",
+          "cents": 390484
+        },
+        {
+          "id": 17335,
+          "transaction_date": "2019-09-23 00:00:00",
+          "division": "TRANSPORT",
+          "merchant": "HUNTER APPAREL SOLUTIO",
+          "purpose": "CLOTHING, UNIFORM AND LAUNDRY",
+          "merchant_category": "CLOTHING RENTAL-COSTUMES,UNIFORMS,FORMAL WEAR",
+          "currency": "GBP",
+          "cents": 388080
+        },
+        {
+          "id": 115332,
+          "transaction_date": "2015-03-24 00:00:00",
+          "division": "HILLSIDE",
+          "merchant": "FUNERAL SVS LTD",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "merchant_category": "FUNERAL SERVICE AND CREMATORIES",
+          "currency": "GBP",
+          "cents": 385000
+        },
+        {
+          "id": 10494,
+          "transaction_date": "2022-10-04 00:00:00",
+          "division": "ASSET DATA MANAGER",
+          "merchant": "WWW.THOMASTELFORD.ORG.",
+          "purpose": "MISCELLANEOUS PUBLISHING AND PRINTING",
+          "merchant_category": "COMPUTER SOFTWARE",
+          "currency": "GBP",
+          "cents": 341115
+        },
+        {
+          "id": 10800,
+          "transaction_date": "2022-07-07 00:00:00",
+          "division": "SE LOOKED AFTER TEAM",
+          "merchant": "C2E822400618R UKVI",
+          "purpose": "GOVERNMENT SERVICES-NOT ELSEWHERE CLASSIFIED",
+          "merchant_category": "INTERPRETING",
+          "currency": "GBP",
+          "cents": 319900
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

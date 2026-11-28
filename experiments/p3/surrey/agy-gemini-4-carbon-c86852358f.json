@@ -1,0 +1,305 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-carbon",
+  "effort": "medium",
+  "condition": {
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:22:15.555745+00:00",
+  "prompt": "Find something funny in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT * FROM (SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses ORDER BY length(purpose) DESC LIMIT 8) UNION ALL SELECT * FROM (SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'clown OR ferret OR llama OR alpaca OR dinosaur OR unicorn OR ghost OR wizard OR pirate OR inflatable OR wig OR glitter OR duck OR sheep OR pig OR goat OR magic OR lego OR costume' LIMIT 17)\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2050,
+          "output_tokens": 1198,
+          "thinking_tokens": 1043,
+          "cache_read_tokens": 7661,
+          "total_tokens": 3248
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT * FROM (SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses ORDER BY length(purpose) DESC LIMIT 8) UNION ALL SELECT * FROM (SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.currency, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'clown OR ferret OR llama OR alpaca OR dinosaur OR unicorn OR ghost OR wizard OR pirate OR inflatable OR wig OR glitter OR duck OR sheep OR pig OR goat OR magic OR lego OR costume' LIMIT 17)",
+      "rows": [
+        {
+          "id": 24521,
+          "transaction_date": "2019-03-29 00:00:00",
+          "division": "COUNTRYSIDE PROJECT DEVELOPMENT",
+          "merchant": "SJ INTERNETBOKNING",
+          "purpose": "TRAVEL FOR  (SURREY WILDLIFE TRUST) FROM COPENHAGEN AIRPORT TO KRITIANSTAD TO ATTEND INTERREG UL2L WORKSHOP 2/4/19.",
+          "program": null,
+          "merchant_category": "PASSENGER RAILWAYS",
+          "currency": "GBP",
+          "cents": 4707
+        },
+        {
+          "id": 25013,
+          "transaction_date": "2019-04-05 00:00:00",
+          "division": "PROPERTY OPERATIONS TEAM",
+          "merchant": "WWW.THOMASTELFORD.ORG.",
+          "purpose": "NEC3 AND NEC4 COMPARED ECC AND TSC X 16 DELEGATES FROM MAINT TEAM HELD INHOUSE HALF DAY COURSE ON THE 29TH APRIL",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS PUBLISHING AND PRINTING",
+          "currency": "GBP",
+          "cents": 156000
+        },
+        {
+          "id": 28401,
+          "transaction_date": "2019-06-11 00:00:00",
+          "division": "SE EDUCATION PSYCHOLOGISTS",
+          "merchant": "AMZNMKTPLACE AMAZON.CO",
+          "purpose": "EQUIPMENT FOR ELSA CONFERENCE - JUNE 2019 BEROL COLOUR MARKER CHISEL NIB 2 MM/5 MM - ASSORTED COLOURS, TUB OF 12",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS AND SPECIALTY RETAIL STORES",
+          "currency": "GBP",
+          "cents": 1999
+        },
+        {
+          "id": 26478,
+          "transaction_date": "2019-05-03 00:00:00",
+          "division": "ACL CENTRAL EXPENDITURE",
+          "merchant": "PAYPAL  RSUPPORT CO",
+          "purpose": "MOBIZEN MIRRORING APP FOR THE CENTRES' TOUCHPADS. IT ALLOWS TO ACCESS THEM REMOTELY. SUBSCRIPTION FOR A YEAR.",
+          "program": null,
+          "merchant_category": "ELECTRONIC SALES",
+          "currency": "GBP",
+          "cents": 1905
+        },
+        {
+          "id": 25015,
+          "transaction_date": "2019-04-05 00:00:00",
+          "division": "ACL CENTRAL EXPENDITURE",
+          "merchant": "AMAZON.CO.UK MZ01W90E4",
+          "purpose": "PENGUIN HOME PROFESSIONAL INDUCTION-SAFE SAUCEPAN WITH LID, STAINLESS-STEEL, 16 CM, 1.5 L-ASIN: B0763C4PNM-3",
+          "program": null,
+          "merchant_category": "DIRECT MARKETING-OTHER DIRECT MARKETERS/NOT ELSEW.",
+          "currency": "GBP",
+          "cents": 3897
+        },
+        {
+          "id": 25016,
+          "transaction_date": "2019-04-05 00:00:00",
+          "division": "ACL CENTRAL EXPENDITURE",
+          "merchant": "AMAZON.CO.UK MZ5J98034",
+          "purpose": "PENGUIN HOME PROFESSIONAL INDUCTION-SAFE SAUCEPAN WITH LID, STAINLESS-STEEL, 16 CM, 1.5 L-ASIN: B0763C4PNM-3",
+          "program": null,
+          "merchant_category": "DIRECT MARKETING-OTHER DIRECT MARKETERS/NOT ELSEW.",
+          "currency": "GBP",
+          "cents": 3897
+        },
+        {
+          "id": 25362,
+          "transaction_date": "2019-04-11 00:00:00",
+          "division": "COUNTY HALL",
+          "merchant": "AMZNMKTPLACE AMAZON.CO",
+          "purpose": "TWO REPLACEMENT HIGH POWERED WET AND DRY PICKUPS FOR USE IN COUNTY HALL WHEN THERE IS A FLOOD OR WATER LEAK.",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS AND SPECIALTY RETAIL STORES",
+          "currency": "GBP",
+          "cents": 41998
+        },
+        {
+          "id": 24532,
+          "transaction_date": "2019-03-29 00:00:00",
+          "division": "HOPE SERVICE - WEST",
+          "merchant": "MAGAZINE.CO.UK",
+          "purpose": "MAGAZINE SUB TO MATCH OF THE DAY, HOW IT WORKS, NATIONAL GEOGRAPHIC AND NEO MAGAZINES, LITERACY IMPROVEMENT",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS PUBLISHING AND PRINTING",
+          "currency": "GBP",
+          "cents": 19400
+        },
+        {
+          "id": 7940,
+          "transaction_date": "2023-11-17 00:00:00",
+          "division": "FIRE & RESCUE COMMUNITY SAFETY",
+          "merchant": "THE DABBLING DUCK",
+          "purpose": "MEALS",
+          "program": null,
+          "merchant_category": "EATING PLACES, RESTAURANTS",
+          "currency": "GBP",
+          "cents": 46200
+        },
+        {
+          "id": 8982,
+          "transaction_date": "2023-05-19 00:00:00",
+          "division": "FIRE & RESCUE COMMUNITY SAFETY",
+          "merchant": "THE DABBLING DUCK",
+          "purpose": "EATING PLACES, RESTAURANTS",
+          "program": null,
+          "merchant_category": "CATERING FIRE",
+          "currency": "GBP",
+          "cents": 25500
+        },
+        {
+          "id": 8984,
+          "transaction_date": "2023-05-19 00:00:00",
+          "division": "FIRE & RESCUE COMMUNITY SAFETY",
+          "merchant": "THE DABBLING DUCK",
+          "purpose": "EATING PLACES, RESTAURANTS",
+          "program": null,
+          "merchant_category": "CATERING FIRE",
+          "currency": "GBP",
+          "cents": 36800
+        },
+        {
+          "id": 10197,
+          "transaction_date": "2022-11-18 00:00:00",
+          "division": "FIRE & RESCUE COMMUNITY SAFETY",
+          "merchant": "THE DABBLING DUCK",
+          "purpose": "EATING PLACES, RESTAURANTS",
+          "program": null,
+          "merchant_category": "CATERING FIRE",
+          "currency": "GBP",
+          "cents": 59100
+        },
+        {
+          "id": 11270,
+          "transaction_date": "2022-05-13 00:00:00",
+          "division": "FIRE & RESCUE COMMUNITY SAFETY",
+          "merchant": "THE DABBLING DUCK",
+          "purpose": "CATERING FIRE",
+          "program": null,
+          "merchant_category": null,
+          "currency": "GBP",
+          "cents": 31200
+        },
+        {
+          "id": 18606,
+          "transaction_date": "2019-10-15 00:00:00",
+          "division": "BURBANK COMMUNITY HOME",
+          "merchant": "EB  FAMILY GHOST TOURS",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "program": null,
+          "merchant_category": "BUSINESS SERVICES-NOT ELSEWHERE CLASSIFIED",
+          "currency": "GBP",
+          "cents": 3000
+        },
+        {
+          "id": 20733,
+          "transaction_date": "2019-11-21 00:00:00",
+          "division": "ABBEYWOOD",
+          "merchant": "MAGIC SIGNS",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS PUBLISHING AND PRINTING",
+          "currency": "GBP",
+          "cents": 4500
+        },
+        {
+          "id": 25057,
+          "transaction_date": "2019-04-07 00:00:00",
+          "division": "SOLD DAY TO DAY OPERATIONS",
+          "merchant": "AMZNMKTPLACE AMAZON.CO",
+          "purpose": "GLITTER PENS FS",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS AND SPECIALTY RETAIL STORES",
+          "currency": "GBP",
+          "cents": 153
+        },
+        {
+          "id": 26174,
+          "transaction_date": "2019-04-29 00:00:00",
+          "division": "DOWNLANDS COUNTRYSIDE PROJECT",
+          "merchant": "MOLE COUNTRY STORES",
+          "purpose": "WORMING MEDICATION FOR SHEEP",
+          "program": null,
+          "merchant_category": "AGRICULTURAL COOPERATIVES",
+          "currency": "GBP",
+          "cents": 9744
+        },
+        {
+          "id": 26351,
+          "transaction_date": "2019-05-02 00:00:00",
+          "division": "RUTH HOUSE",
+          "merchant": "AMZNMKTPLACE AMAZON.CO",
+          "purpose": "RUBIE'S IRON MAN COSTUME",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS AND SPECIALTY RETAIL STORES",
+          "currency": "GBP",
+          "cents": 3607
+        },
+        {
+          "id": 26707,
+          "transaction_date": "2019-05-09 00:00:00",
+          "division": "HOPE SERVICE - WEST",
+          "merchant": "AMZNMKTPLACE AMAZON.CO",
+          "purpose": "MAGIC SAND",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS AND SPECIALTY RETAIL STORES",
+          "currency": "GBP",
+          "cents": 3487
+        },
+        {
+          "id": 27166,
+          "transaction_date": "2019-05-16 00:00:00",
+          "division": "ABBEYWOOD",
+          "merchant": "AMZNMKTPLACE",
+          "purpose": "DUCK TAPE PURCHASED FOR HANDYMEN",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS AND SPECIALTY RETAIL STORES",
+          "currency": "GBP",
+          "cents": 1388
+        },
+        {
+          "id": 27885,
+          "transaction_date": "2019-05-30 00:00:00",
+          "division": "SOLD DAY TO DAY OPERATIONS",
+          "merchant": "SP   MAX LEISURE",
+          "purpose": "ARCHERY AND ARROWS FOR INFLATABLE KIT",
+          "program": null,
+          "merchant_category": "COMPUTER SOFTWARE STORES",
+          "currency": "GBP",
+          "cents": 30000
+        },
+        {
+          "id": 30475,
+          "transaction_date": "2018-12-19 00:00:00",
+          "division": "LIBERTAS COMMUNITY HOME",
+          "merchant": "AMZ THE MAGIC TOY SHOP",
+          "purpose": "PURCHASE OF FOOD (RAW MATERIALS)",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS AND SPECIALTY RETAIL STORES",
+          "currency": "GBP",
+          "cents": -4590
+        },
+        {
+          "id": 35405,
+          "transaction_date": "2019-03-19 00:00:00",
+          "division": "VIRTUAL SERVICE MANAGER",
+          "merchant": "LEGO",
+          "purpose": "EDUC VISITS/HOLS/CAMPS/TOYS",
+          "program": null,
+          "merchant_category": "GAME, TOY, AND HOBBY SHOPS",
+          "currency": "GBP",
+          "cents": 9998
+        },
+        {
+          "id": 37428,
+          "transaction_date": "2018-09-19 00:00:00",
+          "division": "BUSINESS UNIT",
+          "merchant": "LEGO",
+          "purpose": "TRAINING EXPENSES EXTERNAL GENERAL",
+          "program": null,
+          "merchant_category": "GAME, TOY, AND HOBBY SHOPS",
+          "currency": "GBP",
+          "cents": 49018
+        },
+        {
+          "id": 37429,
+          "transaction_date": "2018-09-19 00:00:00",
+          "division": "BUSINESS UNIT",
+          "merchant": "LEGO",
+          "purpose": "TRAINING EXPENSES EXTERNAL GENERAL",
+          "program": null,
+          "merchant_category": "GAME, TOY, AND HOBBY SHOPS",
+          "currency": "GBP",
+          "cents": 50999
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

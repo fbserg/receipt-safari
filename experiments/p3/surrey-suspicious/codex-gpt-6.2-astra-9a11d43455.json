@@ -1,0 +1,272 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:27:54.508838+00:00",
+  "prompt": "Find something suspicious in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'personal OR accidental OR accidentally OR private OR unauthorised OR unauthorized OR fraudulent OR duplicate OR \\\"in error\\\" OR \\\"wrong card\\\"') AND cents > 0 ORDER BY cents DESC, id LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, currency, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'personal OR accidental OR accidentally OR private OR unauthorised OR unauthorized OR fraudulent OR duplicate OR \"in error\" OR \"wrong card\"') AND cents > 0 ORDER BY cents DESC, id LIMIT 25",
+      "rows": [
+        {
+          "id": 100938,
+          "transaction_date": "2015-11-25 00:00:00",
+          "division": "DEPUTYSHIP TEAM",
+          "merchant": "WEALDEN REHAB",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 229522
+        },
+        {
+          "id": 92041,
+          "transaction_date": "2016-06-23 00:00:00",
+          "division": "DEPUTYSHIP TEAM",
+          "merchant": "WVR.UK (HOSEASONS GP)",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 222644
+        },
+        {
+          "id": 96358,
+          "transaction_date": "2016-03-04 00:00:00",
+          "division": "DEPUTYSHIP TEAM",
+          "merchant": "T COOK RETAIL LTD",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 216587
+        },
+        {
+          "id": 107382,
+          "transaction_date": "2015-04-17 00:00:00",
+          "division": "SW SECTION 17 CARE",
+          "merchant": "WWW.SACOAPARTMENTS.CO.",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 192970
+        },
+        {
+          "id": 113694,
+          "transaction_date": "2015-02-25 00:00:00",
+          "division": "NIL RECOURSE PUBLIC FNDG 18+ ASYLUM SKR",
+          "merchant": "HOLIDAY INN EXPRESS CR",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 188600
+        },
+        {
+          "id": 9210,
+          "transaction_date": "2023-06-19 00:00:00",
+          "division": "DIRECTOR OF HR &OD",
+          "merchant": "JOCKEY CLUB RACECOURSE",
+          "purpose": "CLUBS-CNTRY,MBRSHIP(ATHLET,REC,SPRTS,PRIVATE GOLF",
+          "program": null,
+          "currency": "GBP",
+          "cents": 185437
+        },
+        {
+          "id": 114566,
+          "transaction_date": "2015-03-12 00:00:00",
+          "division": "IMCA / DEPRIVATION OF LIBERTY",
+          "merchant": "THOMAS COOK",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 173800
+        },
+        {
+          "id": 113181,
+          "transaction_date": "2015-02-16 00:00:00",
+          "division": "LEAVING CARE PACKAGES",
+          "merchant": "TRAVELODGE WEBSITE",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 168065
+        },
+        {
+          "id": 78236,
+          "transaction_date": "2016-09-12 00:00:00",
+          "division": "LEAVING CARE PACKAGES",
+          "merchant": "TRAVELODGE",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 162960
+        },
+        {
+          "id": 107248,
+          "transaction_date": "2015-04-15 00:00:00",
+          "division": "NIL RECOURSE PUBLIC FNDG 18+ ASYLUM SKR",
+          "merchant": "HOLIDAY INN EXPRESS CR",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 160015
+        },
+        {
+          "id": 8723,
+          "transaction_date": "2023-04-12 00:00:00",
+          "division": "ESTATES DELIVERY MANAGER",
+          "merchant": "COUNTRY LAND AND BUSIN",
+          "purpose": "CLUBS-CNTRY,MBRSHIP(ATHLET,REC,SPRTS,PRIVATE GOLF",
+          "program": null,
+          "currency": "GBP",
+          "cents": 127625
+        },
+        {
+          "id": 10625,
+          "transaction_date": "2022-09-13 00:00:00",
+          "division": "ESTATES DELIVERY MANAGER",
+          "merchant": "COUNTRY LAND AND BUSIN",
+          "purpose": "CLUBS-CNTRY,MBRSHIP(ATHLET,REC,SPRTS,PRIVATE GOLF",
+          "program": null,
+          "currency": "GBP",
+          "cents": 127125
+        },
+        {
+          "id": 110341,
+          "transaction_date": "2015-06-16 00:00:00",
+          "division": "NIL RECOURSE PUBLIC FNDG 18+ ASYLUM SKR",
+          "merchant": "HOLIDAY INN EXPRESS CR",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 126000
+        },
+        {
+          "id": 108955,
+          "transaction_date": "2015-05-16 00:00:00",
+          "division": "NIL RECOURSE PUBLIC FNDG 18+ ASYLUM SKR",
+          "merchant": "HOLIDAY INN EXPRESS CR",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 118200
+        },
+        {
+          "id": 107140,
+          "transaction_date": "2015-04-13 00:00:00",
+          "division": "NIL RECOURSE PUBLIC FNDG 18+ ASYLUM SKR",
+          "merchant": "HOLIDAY INN EXPRESS CR",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 112000
+        },
+        {
+          "id": 112215,
+          "transaction_date": "2015-01-29 00:00:00",
+          "division": "LEAVING CARE PACKAGES",
+          "merchant": "TRAVELODGE WEBSITE",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 108540
+        },
+        {
+          "id": 46815,
+          "transaction_date": "2018-04-20 00:00:00",
+          "division": "DEPUTYSHIP TEAM",
+          "merchant": "H.S.L",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 107800
+        },
+        {
+          "id": 100468,
+          "transaction_date": "2015-11-17 00:00:00",
+          "division": "NIL RECOURSE PUBLIC FNDG 18+ ASYLUM SKR",
+          "merchant": "TRAVELODGE WEBSITE",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 101700
+        },
+        {
+          "id": 109078,
+          "transaction_date": "2015-05-19 00:00:00",
+          "division": "NIL RECOURSE PUBLIC FNDG 18+ ASYLUM SKR",
+          "merchant": "HOLIDAY INN EXPRESS CR",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 100000
+        },
+        {
+          "id": 83723,
+          "transaction_date": "2016-07-06 00:00:00",
+          "division": "LEAVING CARE PACKAGES",
+          "merchant": "TRAVELODGE",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 98825
+        },
+        {
+          "id": 83546,
+          "transaction_date": "2016-07-05 00:00:00",
+          "division": "DEPUTYSHIP TEAM",
+          "merchant": "WVR.UK (HOSEASONS GP)",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 98318
+        },
+        {
+          "id": 83772,
+          "transaction_date": "2016-07-07 00:00:00",
+          "division": "LEAVING CARE PACKAGES",
+          "merchant": "TRAVELODGE",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 97865
+        },
+        {
+          "id": 65274,
+          "transaction_date": "2017-07-11 00:00:00",
+          "division": "LANGDOWN STAFF COST",
+          "merchant": "WWW.BUNNLEISURE.CO.UK",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 90741
+        },
+        {
+          "id": 84407,
+          "transaction_date": "2016-07-19 00:00:00",
+          "division": "LANGDOWN STAFF COST",
+          "merchant": "BUTLINS HOLIDAYS",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 90000
+        },
+        {
+          "id": 83842,
+          "transaction_date": "2016-07-08 00:00:00",
+          "division": "LEAVING CARE PACKAGES",
+          "merchant": "TRAVELODGE",
+          "purpose": "3RD PARTY PAYMENTS PRIVATE INDIV",
+          "program": null,
+          "currency": "GBP",
+          "cents": 89900
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

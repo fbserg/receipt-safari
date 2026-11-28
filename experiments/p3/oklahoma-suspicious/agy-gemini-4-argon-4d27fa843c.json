@@ -1,0 +1,281 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-argon",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:16:32.015106+00:00",
+  "prompt": "Find something suspicious in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'fraud OR personal OR unauthorized OR gift OR alcohol OR liquor OR casino OR strip OR bar OR spa OR resort OR first OR luxury') LIMIT 25\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2052,
+          "output_tokens": 73,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 7660,
+          "total_tokens": 2125
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, cents FROM expenses WHERE id IN (SELECT rowid FROM words WHERE words MATCH 'fraud OR personal OR unauthorized OR gift OR alcohol OR liquor OR casino OR strip OR bar OR spa OR resort OR first OR luxury') LIMIT 25",
+      "rows": [
+        {
+          "id": 44,
+          "transaction_date": "2021-07-03 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM 299ZC1AR0 AMZN",
+          "purpose": "BELKIN POWER STRIP SURGE P PCE|SEAGATE PORTABLE 1T",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 7298
+        },
+        {
+          "id": 485,
+          "transaction_date": "2021-07-03 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2917I9LV2",
+          "purpose": "Anker USB C Power Strip Su PCE|MoKo Magnetic Smart",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 7294
+        },
+        {
+          "id": 1222,
+          "transaction_date": "2021-06-30 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "FIRST CHOICE COFFEE SERVI",
+          "purpose": "PARTS EACH",
+          "program": null,
+          "merchant_category": "BUSINESS SERVICES NOT ELSEWHERE CLASSIFI",
+          "cents": 3917
+        },
+        {
+          "id": 1627,
+          "transaction_date": "2021-07-01 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com 2138B8Y52",
+          "purpose": "Thames & Kosmos Kids First PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 8980
+        },
+        {
+          "id": 1914,
+          "transaction_date": "2021-07-08 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "TFS FISHER SCI ATL",
+          "purpose": "ART 1000 RCH BAR TIP PK",
+          "program": null,
+          "merchant_category": "LAB/MEDICAL/DENTAL/OPHTHALMIC HOSPITAL E",
+          "cents": 53744
+        },
+        {
+          "id": 2806,
+          "transaction_date": "2021-07-20 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2E50J82F1",
+          "purpose": "Amazon Basics Nylon USB-A PCE|Anker Power Strip Su",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 5887
+        },
+        {
+          "id": 2954,
+          "transaction_date": "2021-07-14 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM 2E8973C20 AMZN",
+          "purpose": "THE FIRST FARMERS OF EUROP PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 10500
+        },
+        {
+          "id": 3099,
+          "transaction_date": "2021-07-14 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2E6NL8C00",
+          "purpose": "Power Strip USB Surge Prot PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 1998
+        },
+        {
+          "id": 3301,
+          "transaction_date": "2021-07-13 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "FIRST CHOICE COFFEE SERVI",
+          "purpose": "PARTS EACH",
+          "program": null,
+          "merchant_category": "BUSINESS SERVICES NOT ELSEWHERE CLASSIFI",
+          "cents": 6000
+        },
+        {
+          "id": 3517,
+          "transaction_date": "2021-07-13 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM 297FS5Y20 AMZN",
+          "purpose": "AMAZON.COM GIFT CARD FOR A PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 50000
+        },
+        {
+          "id": 4048,
+          "transaction_date": "2021-07-13 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "LOWES #00241",
+          "purpose": "UT 24-IN DIRECT WIRE BAR 4 EA",
+          "program": null,
+          "merchant_category": "HOME SUPPLY WAREHOUSE STORES",
+          "cents": 5576
+        },
+        {
+          "id": 4141,
+          "transaction_date": "2021-07-10 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "POCOLA CASINO & RESORT",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 10608
+        },
+        {
+          "id": 4623,
+          "transaction_date": "2021-07-10 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 294KP85W2",
+          "purpose": "JRL 2 Guide Bar Nuts for S PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 1796
+        },
+        {
+          "id": 4823,
+          "transaction_date": "2021-07-16 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2E2H40N90",
+          "purpose": "Power Electronics: A First PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 7140
+        },
+        {
+          "id": 5096,
+          "transaction_date": "2021-07-28 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2P0711CK0",
+          "purpose": "MaxTite Isopropyl Alcohol PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 6850
+        },
+        {
+          "id": 5601,
+          "transaction_date": "2021-07-21 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2E46137H1",
+          "purpose": "Belkin Power Strip Surge P PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 3009
+        },
+        {
+          "id": 5641,
+          "transaction_date": "2021-07-23 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Amazon.com 2E79J8WN1",
+          "purpose": "Amazon.com Gift Card for A PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 45000
+        },
+        {
+          "id": 5707,
+          "transaction_date": "2021-07-21 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "MF ATHLETIC & PERFORM BE",
+          "purpose": "FIRST PLACE TURNED STEEL S EA|FIRST PLACE TURNED S",
+          "program": null,
+          "merchant_category": "CATALOG MERCHANTS",
+          "cents": 61995
+        },
+        {
+          "id": 5756,
+          "transaction_date": "2021-07-20 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "STAPLES       00105288",
+          "purpose": "PICTURE HANG STRIP VP EA|PICTURE HANG STRIP VP EA|",
+          "program": null,
+          "merchant_category": "STATIONARY  OFFICE AND SCHOOL SUPPLY STO",
+          "cents": 6305
+        },
+        {
+          "id": 5780,
+          "transaction_date": "2021-07-29 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2E7E50UK2",
+          "purpose": "3M Personal Protective Equ PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 4700
+        },
+        {
+          "id": 5819,
+          "transaction_date": "2021-07-21 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2E7534UH1",
+          "purpose": "Gorilla Grip Anti Fatigue PCE|Power Strip USB Surg",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 10594
+        },
+        {
+          "id": 5942,
+          "transaction_date": "2021-07-29 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "IDEXX DISTRIBUTION INC",
+          "purpose": "IDEXX BVDV PI X2 5/STRIP EA",
+          "program": null,
+          "merchant_category": "LAB/MEDICAL/DENTAL/OPHTHALMIC HOSPITAL E",
+          "cents": 125411
+        },
+        {
+          "id": 5969,
+          "transaction_date": "2021-07-21 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "STAPLES       00105288",
+          "purpose": "PICTURE HANG STRIP VP EA|SCOTCH MAGIC TAPE 3/4X800",
+          "program": null,
+          "merchant_category": "STATIONARY  OFFICE AND SCHOOL SUPPLY STO",
+          "cents": 1928
+        },
+        {
+          "id": 6218,
+          "transaction_date": "2021-07-21 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "ZANNOTTIS WINE BAR",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "cents": 25560
+        },
+        {
+          "id": 6474,
+          "transaction_date": "2021-07-25 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "VWR INTERNATIONAL INC",
+          "purpose": "CHLOROFORM:ISOAMYL ALCOHOL EA|4C 0.5M EDTA PH 8.0",
+          "program": null,
+          "merchant_category": "LAB/MEDICAL/DENTAL/OPHTHALMIC HOSPITAL E",
+          "cents": 15157
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

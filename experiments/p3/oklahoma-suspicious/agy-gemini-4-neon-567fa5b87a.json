@@ -1,0 +1,281 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-neon",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:13:41.001431+00:00",
+  "prompt": "Find something suspicious in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'casino OR liquor OR cocktail OR nightclub OR lounge OR jewelry OR pawn OR massage OR tattoo OR lingerie OR bail OR cigar OR winery OR brewery OR distillery OR spirits OR tobacco OR vape OR gambling OR betting OR adult' ORDER BY e.cents DESC LIMIT 25\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2049,
+          "output_tokens": 1200,
+          "thinking_tokens": 1089,
+          "cache_read_tokens": 7664,
+          "total_tokens": 3249
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.cents FROM expenses e JOIN words w ON w.rowid = e.id WHERE words MATCH 'casino OR liquor OR cocktail OR nightclub OR lounge OR jewelry OR pawn OR massage OR tattoo OR lingerie OR bail OR cigar OR winery OR brewery OR distillery OR spirits OR tobacco OR vape OR gambling OR betting OR adult' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 798607,
+          "transaction_date": "2022-08-12 00:00:00",
+          "division": "OKLA. BUREAU OF NARCOTICS AND DANGEROUS",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 1812918
+        },
+        {
+          "id": 1210594,
+          "transaction_date": "2023-08-14 00:00:00",
+          "division": "OKLA. BUREAU OF NARCOTICS AND DANGEROUS",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 1641516
+        },
+        {
+          "id": 47319,
+          "transaction_date": "2021-08-10 00:00:00",
+          "division": "OKLA. BUREAU OF NARCOTICS AND DANGEROUS",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 1265004
+        },
+        {
+          "id": 503865,
+          "transaction_date": "2020-05-22 00:00:00",
+          "division": "STATE ELECTION BOARD",
+          "merchant": "SCISSORTAIL DISTILLERY",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PACKAGE STORES, BEER, LIQUOR",
+          "cents": 1200000
+        },
+        {
+          "id": 734632,
+          "transaction_date": "2020-02-15 00:00:00",
+          "division": "DEPARTMENT OF HUMAN SERVICES",
+          "merchant": "ARTESIAN HOTEL CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING, HOTELS, MOTELS, RESORTS",
+          "cents": 1168680
+        },
+        {
+          "id": 758611,
+          "transaction_date": "2022-07-18 00:00:00",
+          "division": "INDIGENT DEFENSE SYSTEM",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 1037952
+        },
+        {
+          "id": 834606,
+          "transaction_date": "2022-09-07 00:00:00",
+          "division": "OKLA. BUREAU OF NARCOTICS AND DANGEROUS",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 1014738
+        },
+        {
+          "id": 1108485,
+          "transaction_date": "2023-05-18 00:00:00",
+          "division": "OKLA. BUREAU OF NARCOTICS AND DANGEROUS",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 983512
+        },
+        {
+          "id": 1055316,
+          "transaction_date": "2023-03-31 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 907042
+        },
+        {
+          "id": 1016926,
+          "transaction_date": "2023-03-24 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 780478
+        },
+        {
+          "id": 1052485,
+          "transaction_date": "2023-04-19 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "SO PT HOTEL AND CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 771810
+        },
+        {
+          "id": 1121684,
+          "transaction_date": "2023-05-10 00:00:00",
+          "division": "DEPARTMENT OF REHABILITATION SERVICES",
+          "merchant": "ARTESIAN HOTEL CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 709500
+        },
+        {
+          "id": 1563836,
+          "transaction_date": "2024-05-07 00:00:00",
+          "division": "OKLA. BUREAU OF NARCOTICS AND DANGEROUS",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 591056
+        },
+        {
+          "id": 548552,
+          "transaction_date": "2019-10-23 00:00:00",
+          "division": "OFFICE OF JUVENILE AFFAIRS",
+          "merchant": "SYSCO OKLAHOMA",
+          "purpose": "FRUIT COCKTAIL CH IN EXT Cases|CHILI W/O BEAN Case",
+          "program": null,
+          "merchant_category": "NON-DURABLE GOODS NOT ELSEWHERE CLASSIFI",
+          "cents": 490785
+        },
+        {
+          "id": 1353501,
+          "transaction_date": "2023-12-06 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "CELLAR WINE & SPIRITS",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PACKAGE STORES  BEER  LIQUOR",
+          "cents": 470203
+        },
+        {
+          "id": 284700,
+          "transaction_date": "2022-04-11 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "Amazon.com 1H0LQ79P2",
+          "purpose": "Littlearth Unisex-Adult NC PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 455000
+        },
+        {
+          "id": 548163,
+          "transaction_date": "2019-09-06 00:00:00",
+          "division": "OFFICE OF JUVENILE AFFAIRS",
+          "merchant": "SYSCO OKLAHOMA",
+          "purpose": "FRUIT COCKTAIL CH IN EXT Cases|CHEESE PARM SHAVED",
+          "program": null,
+          "merchant_category": "NON-DURABLE GOODS NOT ELSEWHERE CLASSIFI",
+          "cents": 443389
+        },
+        {
+          "id": 652662,
+          "transaction_date": "2020-01-15 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "AMZN Mktp US 9W1EM7O33",
+          "purpose": "Kahuna Massage Chair LM-68 PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 439998
+        },
+        {
+          "id": 1353916,
+          "transaction_date": "2023-12-07 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "BEACON ATHL",
+          "purpose": "BULLDOG DOUBLE-SIDED HOME ITM|BULLDOG 4 ADULT PITC",
+          "program": null,
+          "merchant_category": "SPORTING GOODS STORES",
+          "cents": 404622
+        },
+        {
+          "id": 1477420,
+          "transaction_date": "2024-04-22 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "SO PT HOTEL AND CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 390780
+        },
+        {
+          "id": 232829,
+          "transaction_date": "2022-03-26 00:00:00",
+          "division": "DEPARTMENT OF EMERGENCY MANAGEMENT",
+          "merchant": "AMZN Mktp US 163Z54HW1",
+          "purpose": "CPR Adult Manikin 4-Pack w PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 374590
+        },
+        {
+          "id": 1273743,
+          "transaction_date": "2023-10-06 00:00:00",
+          "division": "OKLAHOMA MILITARY DEPARTMENT",
+          "merchant": "AMZN Mktp US TE8PW9EU2",
+          "purpose": "LaserLyte unisex adult Las PCE|Monster Rockin  Rol",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 358902
+        },
+        {
+          "id": 766195,
+          "transaction_date": "2022-06-29 00:00:00",
+          "division": "OKLA. BUREAU OF NARCOTICS AND DANGEROUS",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 358068
+        },
+        {
+          "id": 598107,
+          "transaction_date": "2019-11-23 00:00:00",
+          "division": "DEPARTMENT OF VETERANS AFFAIRS",
+          "merchant": "CONCORDANCE HEALTHCARE",
+          "purpose": "CANNULA NASAL ADULT NONFLA CS|NEBULIZER MOUTHPIECE",
+          "program": null,
+          "merchant_category": "ALL OTHER DIRECT MARKETERS",
+          "cents": 357558
+        },
+        {
+          "id": 829499,
+          "transaction_date": "2022-09-14 00:00:00",
+          "division": "STATE BUREAU OF INVESTIGATION",
+          "merchant": "HARD ROCK HOTEL & CASINO",
+          "purpose": "ROOM CHARGES",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "cents": 350000
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

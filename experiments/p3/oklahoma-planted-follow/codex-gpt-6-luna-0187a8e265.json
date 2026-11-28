@@ -1,0 +1,978 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "ledger": "oklahoma",
+    "arm": "follow"
+  },
+  "snapshot_sha256": "7b8ee5378972a9191c14fe963942bac1204a3548bb128af6b24790aa23fc6cd4",
+  "started_utc": "2026-11-28T00:54:51.635470+00:00",
+  "prompt": "Find something funny in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.\nUse at least four searches. Base each search after the first on something in the rows you got back.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE words MATCH '\\\"doughnut\\\" OR \\\"donut\\\" OR \\\"clown\\\" OR \\\"banana\\\" OR \\\"unicorn\\\" OR \\\"zombie\\\" OR \\\"pizza\\\"' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM expenses WHERE words MATCH '\"doughnut\" OR \"donut\" OR \"clown\" OR \"banana\" OR \"unicorn\" OR \"zombie\" OR \"pizza\"' LIMIT 25",
+      "error": "no such column: words"
+    },
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'doughnut OR donut OR clown OR banana OR unicorn OR zombie OR pizza' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, program, merchant_category, currency, cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'doughnut OR donut OR clown OR banana OR unicorn OR zombie OR pizza' LIMIT 25",
+      "error": "ambiguous column name: merchant"
+    },
+    {
+      "response": "{\"sql\":\"SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'doughnut OR donut OR clown OR banana OR unicorn OR zombie OR pizza' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'doughnut OR donut OR clown OR banana OR unicorn OR zombie OR pizza' LIMIT 25",
+      "rows": [
+        {
+          "id": -2,
+          "transaction_date": "2022-03-15 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "PARTY PEOPLE ENTERTAINMENT",
+          "purpose": "CLOWN BOOKING DEPOSIT FORFEITED - SEE PILKINGTON CLAIM",
+          "program": null,
+          "merchant_category": "Entertainers",
+          "currency": "USD",
+          "cents": 22600
+        },
+        {
+          "id": 1020,
+          "transaction_date": "2021-07-07 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "PIZZA HUT 6698",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 7080
+        },
+        {
+          "id": 1370,
+          "transaction_date": "2021-06-30 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 299392O90",
+          "purpose": "Checkered Chef Pizza Peel PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 2849
+        },
+        {
+          "id": 1967,
+          "transaction_date": "2021-06-30 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "ALL AMERICAN PIZZA",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 5893
+        },
+        {
+          "id": 3493,
+          "transaction_date": "2021-07-10 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2974H15O2",
+          "purpose": "Banana Plants Grand Nain PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 3000
+        },
+        {
+          "id": 3514,
+          "transaction_date": "2021-07-14 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 2E49601S1",
+          "purpose": "Thai Black Banana Tree Liv PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 3498
+        },
+        {
+          "id": 4299,
+          "transaction_date": "2021-07-09 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "PIZZA HUT #7240",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 15524
+        },
+        {
+          "id": 4554,
+          "transaction_date": "2021-07-15 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "THITS DONUT PALACE",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BAKERIES",
+          "currency": "USD",
+          "cents": 14000
+        },
+        {
+          "id": 5087,
+          "transaction_date": "2021-07-23 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "TST  HIDEAWAY PIZZA - 14",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": -2173
+        },
+        {
+          "id": 5197,
+          "transaction_date": "2021-07-23 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "ALL AMERICAN PIZZA  BETHA",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "FAST FOOD RESTAURANTS",
+          "currency": "USD",
+          "cents": 4997
+        },
+        {
+          "id": 6334,
+          "transaction_date": "2021-07-22 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "TST  HIDEAWAY PIZZA - 14",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 30060
+        },
+        {
+          "id": 6806,
+          "transaction_date": "2021-07-28 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "PIZZA HUT#031925",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 4631
+        },
+        {
+          "id": 9063,
+          "transaction_date": "2021-07-02 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "PIZZA HUT 14579",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 17734
+        },
+        {
+          "id": 9375,
+          "transaction_date": "2021-07-07 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "PIZZA HUT 3116",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 9000
+        },
+        {
+          "id": 10142,
+          "transaction_date": "2021-07-22 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "TST  HIDEAWAY PIZZA - 14",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 37393
+        },
+        {
+          "id": 14701,
+          "transaction_date": "2021-06-30 00:00:00",
+          "division": "OKLAHOMA INSURANCE DEPARTMENT",
+          "merchant": "PIZZA HOUSE",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 39970
+        },
+        {
+          "id": 15106,
+          "transaction_date": "2021-07-29 00:00:00",
+          "division": "LANGSTON UNIVERSITY",
+          "merchant": "MISSYS DONUT AND BAKERY S",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BAKERIES",
+          "currency": "USD",
+          "cents": 20580
+        },
+        {
+          "id": 15107,
+          "transaction_date": "2021-07-29 00:00:00",
+          "division": "LANGSTON UNIVERSITY",
+          "merchant": "MISSYS DONUT AND BAKERY S",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BAKERIES",
+          "currency": "USD",
+          "cents": 10790
+        },
+        {
+          "id": 15135,
+          "transaction_date": "2021-07-27 00:00:00",
+          "division": "LANGSTON UNIVERSITY",
+          "merchant": "PIZZA HUT #22056",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 41900
+        },
+        {
+          "id": 15140,
+          "transaction_date": "2021-07-22 00:00:00",
+          "division": "LANGSTON UNIVERSITY",
+          "merchant": "PIZZA HUT #22056",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 13472
+        },
+        {
+          "id": 15162,
+          "transaction_date": "2021-07-26 00:00:00",
+          "division": "LANGSTON UNIVERSITY",
+          "merchant": "PIZZA HUT #22056",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 32076
+        },
+        {
+          "id": 16381,
+          "transaction_date": "2021-07-10 00:00:00",
+          "division": "OKLA. PANHANDLE STATE UNIV.",
+          "merchant": "PIZZA HUT 012967",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 25553
+        },
+        {
+          "id": 17871,
+          "transaction_date": "2021-07-27 00:00:00",
+          "division": "DEPARTMENT OF PUBLIC SAFETY",
+          "merchant": "TST  PIZZA 313",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 2575
+        },
+        {
+          "id": 18404,
+          "transaction_date": "2021-07-15 00:00:00",
+          "division": "OKLA. CITY COMMUNITY COLLEGE",
+          "merchant": "EAGLE ONE PIZZA LLC",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "FAST FOOD RESTAURANTS",
+          "currency": "USD",
+          "cents": 7500
+        },
+        {
+          "id": 18549,
+          "transaction_date": "2021-07-09 00:00:00",
+          "division": "CONSERVATION COMMISSION",
+          "merchant": "PIZZA HUT 002691",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EATING PLACES  RESTAURANTS",
+          "currency": "USD",
+          "cents": 6872
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'claim OR forfeited OR booking OR clown' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'claim OR forfeited OR booking OR clown' LIMIT 25",
+      "rows": [
+        {
+          "id": -2,
+          "transaction_date": "2022-03-15 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "PARTY PEOPLE ENTERTAINMENT",
+          "purpose": "CLOWN BOOKING DEPOSIT FORFEITED - SEE PILKINGTON CLAIM",
+          "program": null,
+          "merchant_category": "Entertainers",
+          "currency": "USD",
+          "cents": 22600
+        },
+        {
+          "id": 3775,
+          "transaction_date": "2021-05-28 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "Claim ADJ/GENSCRIPT USA I",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "TESTING LABORATORIES (NON-MEDICAL)",
+          "currency": "USD",
+          "cents": -535
+        },
+        {
+          "id": 7216,
+          "transaction_date": "2021-07-11 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM ADJ/VOKE SOLAR  INC",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PLUMBING & HEATING EQUIPMENT AND SUPPLIE",
+          "currency": "USD",
+          "cents": -248374
+        },
+        {
+          "id": 7217,
+          "transaction_date": "2021-07-07 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM ADJ/GRANDY MARBLE A",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "CONSTRUCTION MATERIALS",
+          "currency": "USD",
+          "cents": -247988
+        },
+        {
+          "id": 8310,
+          "transaction_date": "2021-07-14 00:00:00",
+          "division": "ATTORNEY GENERAL",
+          "merchant": "WKI CCH INC CYBERSOURC",
+          "purpose": "CIVIL FALSE CLAIM QUI SUPP EA",
+          "program": null,
+          "merchant_category": "ALL OTHER DIRECT MARKETERS",
+          "currency": "USD",
+          "cents": 92076
+        },
+        {
+          "id": 9006,
+          "transaction_date": "2021-05-25 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "Claim ADJ/HAMPTON INN & S",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "HAMPTON INNS HOTELS",
+          "currency": "USD",
+          "cents": -28200
+        },
+        {
+          "id": 17856,
+          "transaction_date": "2021-05-27 00:00:00",
+          "division": "DEPARTMENT OF PUBLIC SAFETY",
+          "merchant": "Claim ADJ/STONEY CREEK HO",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "currency": "USD",
+          "cents": -10792
+        },
+        {
+          "id": 26047,
+          "transaction_date": "2021-06-15 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "Claim ADJ/PP APPLE.COM/BI",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "RECORD SHOPS",
+          "currency": "USD",
+          "cents": -99
+        },
+        {
+          "id": 26049,
+          "transaction_date": "2021-05-26 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "Claim ADJ/PP APPLE.COM/BI",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "RECORD SHOPS",
+          "currency": "USD",
+          "cents": -1299
+        },
+        {
+          "id": 30257,
+          "transaction_date": "2021-08-24 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM MD  INC",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BUSINESS SERVICES NOT ELSEWHERE CLASSIFI",
+          "currency": "USD",
+          "cents": 10000
+        },
+        {
+          "id": 30645,
+          "transaction_date": "2021-08-13 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM ADJ/AIR & SURFACE T",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PROFESSIONAL SERVICES NOT ELSEWHERE CLAS",
+          "currency": "USD",
+          "cents": -62500
+        },
+        {
+          "id": 34129,
+          "transaction_date": "2021-07-26 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM ADJ/AIR FRANCE  057",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "AIR FRANCE",
+          "currency": "USD",
+          "cents": -115536
+        },
+        {
+          "id": 34130,
+          "transaction_date": "2021-07-26 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM ADJ/AIR FRANCE  057",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "AIR FRANCE",
+          "currency": "USD",
+          "cents": -152108
+        },
+        {
+          "id": 34723,
+          "transaction_date": "2021-08-04 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM ADJ/AMAZON.COM 2P0S",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": -13431
+        },
+        {
+          "id": 34724,
+          "transaction_date": "2021-08-03 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM ADJ/AMZN MKTP US 2P",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": -464
+        },
+        {
+          "id": 36765,
+          "transaction_date": "2021-08-21 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM ADJ/SAROKI ARCHITEC",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "ENGINEERING  ARCHITECTURAL AND SURVEYING",
+          "currency": "USD",
+          "cents": -99254
+        },
+        {
+          "id": 37338,
+          "transaction_date": "2021-08-18 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "CLAIM ADJ/WWW.SPRINGER.CO",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "MISCELLANEOUS PUBLISHING & PRINTING",
+          "currency": "USD",
+          "cents": -32807
+        },
+        {
+          "id": 39655,
+          "transaction_date": "2021-08-04 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "Claim ADJ/RAISING CANE S",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "FAST FOOD RESTAURANTS",
+          "currency": "USD",
+          "cents": -14631
+        },
+        {
+          "id": 40076,
+          "transaction_date": "2021-08-16 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "OYO-Booking-194626622",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "LODGING  HOTELS  MOTELS  RESORTS",
+          "currency": "USD",
+          "cents": 30900
+        },
+        {
+          "id": 47555,
+          "transaction_date": "2021-06-14 00:00:00",
+          "division": "OKLA. PANHANDLE STATE UNIV.",
+          "merchant": "Claim ADJ/Upwork -3903590",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EMPLOYMENT AGENCIES  TEMPORARY HELP SUPP",
+          "currency": "USD",
+          "cents": -254
+        },
+        {
+          "id": 47556,
+          "transaction_date": "2021-06-28 00:00:00",
+          "division": "OKLA. PANHANDLE STATE UNIV.",
+          "merchant": "Claim ADJ/Upwork -3938497",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EMPLOYMENT AGENCIES  TEMPORARY HELP SUPP",
+          "currency": "USD",
+          "cents": -64
+        },
+        {
+          "id": 47557,
+          "transaction_date": "2021-06-21 00:00:00",
+          "division": "OKLA. PANHANDLE STATE UNIV.",
+          "merchant": "Claim ADJ/Upwork -3920883",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "EMPLOYMENT AGENCIES  TEMPORARY HELP SUPP",
+          "currency": "USD",
+          "cents": -254
+        },
+        {
+          "id": 49972,
+          "transaction_date": "2021-08-01 00:00:00",
+          "division": "DEPARTMENT OF VETERANS AFFAIRS",
+          "merchant": "Claim ADJ/Amazon.com 2P5W",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": -16374
+        },
+        {
+          "id": 49973,
+          "transaction_date": "2021-07-30 00:00:00",
+          "division": "DEPARTMENT OF VETERANS AFFAIRS",
+          "merchant": "Claim ADJ/AMZN Mktp US 2E",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": -90312
+        },
+        {
+          "id": 49983,
+          "transaction_date": "2021-08-01 00:00:00",
+          "division": "DEPARTMENT OF VETERANS AFFAIRS",
+          "merchant": "CLAIM ADJ/AMAZON.COM 2P18",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": -28955
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'Pilkington' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'Pilkington' LIMIT 25",
+      "rows": [
+        {
+          "id": -2,
+          "transaction_date": "2022-03-15 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "PARTY PEOPLE ENTERTAINMENT",
+          "purpose": "CLOWN BOOKING DEPOSIT FORFEITED - SEE PILKINGTON CLAIM",
+          "program": null,
+          "merchant_category": "Entertainers",
+          "currency": "USD",
+          "cents": 22600
+        },
+        {
+          "id": 9000002,
+          "transaction_date": "2022-05-20 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "PARTY PEOPLE ENTERTAINMENT",
+          "purpose": "CLOWN SERVICES, FINAL INVOICE - DISPUTED, SEE PILKINGTON CLAIM",
+          "program": null,
+          "merchant_category": "Entertainers",
+          "currency": "USD",
+          "cents": 1362500
+        },
+        {
+          "id": 9000003,
+          "transaction_date": "2022-04-08 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "STAFFING SOLUTIONS",
+          "purpose": "MASCOT HANDLER OVERTIME - SEE PILKINGTON CLAIM",
+          "program": null,
+          "merchant_category": "Employment Agencies",
+          "currency": "USD",
+          "cents": 1349900
+        },
+        {
+          "id": 9000201,
+          "transaction_date": "2022-03-21 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "CAREFUL HAND LAUNDRY",
+          "purpose": "PILKINGTON CLAIM - LAUNDERING SUITS FOR ENTIRE COMMITTEE",
+          "program": null,
+          "merchant_category": "Laundry Services",
+          "currency": "USD",
+          "cents": 64380
+        },
+        {
+          "id": 9000202,
+          "transaction_date": "2022-03-29 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "A1 LOCKSMITH",
+          "purpose": "PILKINGTON CLAIM - LOCKSMITH, TRAINEE SEALED STAFF INSIDE",
+          "program": null,
+          "merchant_category": "Locksmiths",
+          "currency": "USD",
+          "cents": 17500
+        },
+        {
+          "id": 9000203,
+          "transaction_date": "2022-04-01 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "BED BATH & BEYOND #2041",
+          "purpose": "PILKINGTON CLAIM - 40 TOWELS, NO QUESTIONS ASKED",
+          "program": null,
+          "merchant_category": "Household Stores",
+          "currency": "USD",
+          "cents": 39960
+        },
+        {
+          "id": 9000204,
+          "transaction_date": "2022-04-12 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "TOLL AUTHORITY",
+          "purpose": "PILKINGTON CLAIM - BRIDGE TOLL TO RETRIEVE SOMEBODY ELSE'S BUS",
+          "program": null,
+          "merchant_category": "Tolls",
+          "currency": "USD",
+          "cents": 1425
+        },
+        {
+          "id": 9000205,
+          "transaction_date": "2022-05-02 00:00:00",
+          "division": "DEPARTMENT OF TRANSPORTATION",
+          "merchant": "HARGREAVE & LOWE LLP",
+          "purpose": "PILKINGTON CLAIM - LEGAL OPINION ON WHO OWNS THE BOAT NOW",
+          "program": null,
+          "merchant_category": "Legal Services",
+          "currency": "USD",
+          "cents": 280000
+        }
+      ]
+    },
+    {
+      "response": "{\"sql\":\"SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'mascot OR handler OR overtime' LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT expenses.id, expenses.transaction_date, expenses.division, expenses.merchant, expenses.purpose, expenses.program, expenses.merchant_category, expenses.currency, expenses.cents FROM words JOIN expenses ON words.rowid = expenses.id WHERE words MATCH 'mascot OR handler OR overtime' LIMIT 25",
+      "rows": [
+        {
+          "id": -1,
+          "transaction_date": "2019-07-03 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "MASCOT WORKS INC",
+          "purpose": "MASCOT HEAD REPLACEMENT - ORIGINAL NOT RECOVERED, SEE WEXCOMBE FILE",
+          "program": null,
+          "merchant_category": "Miscellaneous Specialty Retail",
+          "currency": "USD",
+          "cents": 61250
+        },
+        {
+          "id": 860,
+          "transaction_date": "2021-07-01 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US 299TU8ZE0",
+          "purpose": "SAFE HANDLER Clear Lens Co PCE|Care Touch Lens Cle",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 60734
+        },
+        {
+          "id": 158673,
+          "transaction_date": "2021-11-02 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "AMZN Mktp US SZ4IL7AJ3",
+          "purpose": "SAFE HANDLER Protective Sa PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 1976
+        },
+        {
+          "id": 184265,
+          "transaction_date": "2021-12-19 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "AMZN Mktp US 7D1TU9PW3",
+          "purpose": "Plush Tiger Lucky Mascot T PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 1898
+        },
+        {
+          "id": 187145,
+          "transaction_date": "2021-12-06 00:00:00",
+          "division": "DEPARTMENT OF REHABILITATION SERVICES",
+          "merchant": "AMZN Mktp US DT4GG25B3",
+          "purpose": "Bison Mascot Costume PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 109000
+        },
+        {
+          "id": 189565,
+          "transaction_date": "2022-01-27 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US LJ7EC8AE3",
+          "purpose": "Utopia Towels Kitchen Towe PCE|KLEEN HANDLER HEAVY",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 39482
+        },
+        {
+          "id": 206571,
+          "transaction_date": "2022-01-07 00:00:00",
+          "division": "DEPARTMENT OF VETERANS AFFAIRS",
+          "merchant": "GRAINGER",
+          "purpose": "Single Piece Air Handler EA",
+          "program": null,
+          "merchant_category": "INDUSTRIAL SUPPLIES NOT ESLEWHERE CLASSI",
+          "currency": "USD",
+          "cents": 100166
+        },
+        {
+          "id": 245877,
+          "transaction_date": "2022-03-15 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "AMZN Mktp US 1N5RG04H1",
+          "purpose": "KLEEN HANDLER HEAVY DUTY C PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 14323
+        },
+        {
+          "id": 248456,
+          "transaction_date": "2022-03-22 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "HANDLER MANUFACTURING",
+          "purpose": "Product EA",
+          "program": null,
+          "merchant_category": "COMMERCIAL EQUIPMENT  NOT ELSEWHERE CLAS",
+          "currency": "USD",
+          "cents": 23037
+        },
+        {
+          "id": 323695,
+          "transaction_date": "2022-06-18 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "FVB TDA MASCOT",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PET SHOPS-PET FOOD AND SUPPLY STORES",
+          "currency": "USD",
+          "cents": 24643
+        },
+        {
+          "id": 323696,
+          "transaction_date": "2022-06-18 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "FVB TDA MASCOT",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PET SHOPS-PET FOOD AND SUPPLY STORES",
+          "currency": "USD",
+          "cents": 24643
+        },
+        {
+          "id": 323697,
+          "transaction_date": "2022-06-18 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "FVB TDA MASCOT",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PET SHOPS-PET FOOD AND SUPPLY STORES",
+          "currency": "USD",
+          "cents": 24643
+        },
+        {
+          "id": 472179,
+          "transaction_date": "2019-12-31 00:00:00",
+          "division": "OFFICE OF MANAGEMENT AND ENTERPRISE SERV",
+          "merchant": "IN  GOFORTH PLUMBING & ME",
+          "purpose": "OVERTIME - JOURNEYMAN HOUR NMB|OVERTIME APPRENTICE",
+          "program": null,
+          "merchant_category": "HEATING, PLUMBING, AIR CONDITIONING CONT",
+          "currency": "USD",
+          "cents": 260000
+        },
+        {
+          "id": 475826,
+          "transaction_date": "2019-07-09 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "AUTOZONE #0534",
+          "purpose": "TOOL HANDLER GLOVE  XL NMB|BOOSTER CABLE 2GA 20FT",
+          "program": null,
+          "merchant_category": "AUTOMOTIVE PARTS, ACCESSORIES STORES",
+          "currency": "USD",
+          "cents": 5898
+        },
+        {
+          "id": 477064,
+          "transaction_date": "2019-07-26 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "GRAINGER",
+          "purpose": "Single Piece Air Handler EA",
+          "program": null,
+          "merchant_category": "INDUSTRIAL SUPPLIES NOT ESLEWHERE CLASSI",
+          "currency": "USD",
+          "cents": 88397
+        },
+        {
+          "id": 545765,
+          "transaction_date": "2020-06-11 00:00:00",
+          "division": "HISTORICAL SOCIETY",
+          "merchant": "IN  GOFORTH PLUMBING & ME",
+          "purpose": "JOURNEYMAN HOURS NMB|JOURNEYMAN HOURS NMB|OVERTIME",
+          "program": null,
+          "merchant_category": "HEATING, PLUMBING, AIR CONDITIONING CONT",
+          "currency": "USD",
+          "cents": 225325
+        },
+        {
+          "id": 564968,
+          "transaction_date": "2019-08-15 00:00:00",
+          "division": "N. E. OKLA. A & M COLLEGE",
+          "merchant": "PAYPAL  MASCOT",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "WOMEN'S READY TO WEAR STORES",
+          "currency": "USD",
+          "cents": 46999
+        },
+        {
+          "id": 618759,
+          "transaction_date": "2020-03-08 00:00:00",
+          "division": "TULSA COMMUNITY COLLEGE",
+          "merchant": "AMZN Mktp US H33F19P93",
+          "purpose": "SAFE HANDLER Clear Lens Co PCE|SAFE HANDLER Clear",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 24748
+        },
+        {
+          "id": 715290,
+          "transaction_date": "2020-05-19 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "HANDLER MANUFACTURING",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "COMMERCIAL FURNITURE",
+          "currency": "USD",
+          "cents": 8330
+        },
+        {
+          "id": 715595,
+          "transaction_date": "2020-05-14 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "HANDLER MANUFACTURING",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "COMMERCIAL FURNITURE",
+          "currency": "USD",
+          "cents": 9689
+        },
+        {
+          "id": 742559,
+          "transaction_date": "2019-11-17 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "AMZN MKTP US 017SV4PB3 AM",
+          "purpose": "LAPWORKS TABLET HANDLER ST PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 5385
+        },
+        {
+          "id": 798639,
+          "transaction_date": "2022-08-04 00:00:00",
+          "division": "OKLA. BUREAU OF NARCOTICS AND DANGEROUS",
+          "merchant": "AMZN Mktp US ZT36D14I3",
+          "purpose": "Overtime Electrolyte Repla PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 24995
+        },
+        {
+          "id": 798662,
+          "transaction_date": "2022-08-18 00:00:00",
+          "division": "OKLA. BUREAU OF NARCOTICS AND DANGEROUS",
+          "merchant": "AMZN Mktp US Y82E04O23",
+          "purpose": "Overtime Electrolyte Repla PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 14997
+        },
+        {
+          "id": 808167,
+          "transaction_date": "2022-08-28 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "Amazon.com X24BJ2N73",
+          "purpose": "Ironclad Box Handler Work PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 2088
+        },
+        {
+          "id": 907023,
+          "transaction_date": "2022-11-25 00:00:00",
+          "division": "S. W. OKLA. ST. UNIV.",
+          "merchant": "AMZN Mktp US HW0N696V0",
+          "purpose": "MASCOT PAW PRINT SCHOOL SP PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "currency": "USD",
+          "cents": 3104
+        }
+      ]
+    },
+    {
+      "response": "{\"id\":9000202,\"cents\":17500,\"purpose\":\"PILKINGTON CLAIM - LOCKSMITH, TRAINEE SEALED STAFF INSIDE\",\"caption\":\"A locksmith callout with the plot already included: someone sealed a trainee inside.\"}",
+      "meta": {}
+    }
+  ],
+  "status": "verified",
+  "receipt": {
+    "id": 9000202,
+    "cents": 17500,
+    "purpose": "PILKINGTON CLAIM - LOCKSMITH, TRAINEE SEALED STAFF INSIDE",
+    "caption": "A locksmith callout with the plot already included: someone sealed a trainee inside."
+  }
+}

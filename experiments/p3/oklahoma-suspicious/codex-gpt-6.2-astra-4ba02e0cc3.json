@@ -1,0 +1,247 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-astra",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:12:58.982443+00:00",
+  "prompt": "Find something suspicious in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT id, transaction_date, division, merchant, purpose, currency, cents FROM expenses WHERE cents > 0 AND id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(personal OR accidental OR mistakenly OR unauthorized OR spouse OR birthday OR wedding OR reimbursed)') ORDER BY cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT id, transaction_date, division, merchant, purpose, currency, cents FROM expenses WHERE cents > 0 AND id IN (SELECT rowid FROM words WHERE words MATCH 'purpose:(personal OR accidental OR mistakenly OR unauthorized OR spouse OR birthday OR wedding OR reimbursed)') ORDER BY cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 745337,
+          "transaction_date": "2020-02-04 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "IN  SOUTHLAND BATTERY ASS",
+          "purpose": "MISCELLANEOUS PERSONAL SER NMB",
+          "currency": "USD",
+          "cents": 1157661
+        },
+        {
+          "id": 837394,
+          "transaction_date": "2022-09-15 00:00:00",
+          "division": "DEPARTMENT OF VETERANS AFFAIRS",
+          "merchant": "CONCORDANCE HEALTHCARE",
+          "purpose": "CADDY DOOR PERSONAL PROTEC EA",
+          "currency": "USD",
+          "cents": 493160
+        },
+        {
+          "id": 1644354,
+          "transaction_date": "2020-09-28 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "IN  TRELLIS, INC.",
+          "purpose": "MISCELLANEOUS PERSONAL SER NMB",
+          "currency": "USD",
+          "cents": 477500
+        },
+        {
+          "id": 1693654,
+          "transaction_date": "2020-10-08 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "IN  SOUTHLAND BATTERY ASS",
+          "purpose": "MISCELLANEOUS PERSONAL SER NMB",
+          "currency": "USD",
+          "cents": 461240
+        },
+        {
+          "id": 744290,
+          "transaction_date": "2020-01-06 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "SQ  BLACKWELL LOCK",
+          "purpose": "PERSONAL SERVICE1578330810 NMB",
+          "currency": "USD",
+          "cents": 398300
+        },
+        {
+          "id": 360658,
+          "transaction_date": "2019-07-16 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "IN  APLAF, INC",
+          "purpose": "MISCELLANEOUS PERSONAL SER NMB",
+          "currency": "USD",
+          "cents": 379900
+        },
+        {
+          "id": 643424,
+          "transaction_date": "2019-11-26 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "IN  PHONEBOOTHS INC.",
+          "purpose": "MISCELLANEOUS PERSONAL SER NMB|STOOL (WHITE)DIMENS",
+          "currency": "USD",
+          "cents": 374000
+        },
+        {
+          "id": 801308,
+          "transaction_date": "2022-08-05 00:00:00",
+          "division": "DEPARTMENT OF VETERANS AFFAIRS",
+          "merchant": "GRAINGER",
+          "purpose": "Personal Safe12-1/4x7-3/ EA",
+          "currency": "USD",
+          "cents": 337325
+        },
+        {
+          "id": 680782,
+          "transaction_date": "2019-09-17 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "IN  COVITA",
+          "purpose": "ICO* SMARTPHONE PERSONAL S NMB",
+          "currency": "USD",
+          "cents": 305859
+        },
+        {
+          "id": 748919,
+          "transaction_date": "2020-06-25 00:00:00",
+          "division": "GRAND RIVER DAM AUTH.",
+          "merchant": "IN  SOUTHLAND BATTERY ASS",
+          "purpose": "MISCELLANEOUS PERSONAL SER NMB",
+          "currency": "USD",
+          "cents": 303232
+        },
+        {
+          "id": 559350,
+          "transaction_date": "2019-10-21 00:00:00",
+          "division": "MENTAL HEALTH AND SUBSTANCE ABUSE SERV.",
+          "merchant": "IN  A-1 FIRE SALES & SERV",
+          "purpose": "MISCELLANEOUS PERSONAL SER NMB",
+          "currency": "USD",
+          "cents": 272284
+        },
+        {
+          "id": 1414825,
+          "transaction_date": "2024-02-17 00:00:00",
+          "division": "N. E. OKLA. A & M COLLEGE",
+          "merchant": "DMI  DELL BUS ONLINE",
+          "purpose": "ACCIDENTAL DAMAGE SERVICE EA|PREMIUM SUPPORT WITH",
+          "currency": "USD",
+          "cents": 258080
+        },
+        {
+          "id": 117610,
+          "transaction_date": "2021-09-10 00:00:00",
+          "division": "DEPARTMENT OF VETERANS AFFAIRS",
+          "merchant": "IN  VITACON US  LLC",
+          "purpose": "INSPECTION FEE OF PROBE S NMB|ACCIDENTAL DAMAGE CO",
+          "currency": "USD",
+          "cents": 184500
+        },
+        {
+          "id": 117616,
+          "transaction_date": "2021-09-10 00:00:00",
+          "division": "DEPARTMENT OF VETERANS AFFAIRS",
+          "merchant": "IN  VITACON US  LLC",
+          "purpose": "INSPECTION FEE OF PROBE S NMB|ACCIDENTAL DAMAGE CO",
+          "currency": "USD",
+          "cents": 184500
+        },
+        {
+          "id": 1450646,
+          "transaction_date": "2024-03-22 00:00:00",
+          "division": "LANGSTON UNIVERSITY",
+          "merchant": "NAIA",
+          "purpose": "PERSONAL SERVICES EA",
+          "currency": "USD",
+          "cents": 172500
+        },
+        {
+          "id": 1195843,
+          "transaction_date": "2023-08-21 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "SQ  FRIOS - STILLWATER",
+          "purpose": "Birthday Cake NMB|Blue Rasberry NMB|Pink Lemonade",
+          "currency": "USD",
+          "cents": 162000
+        },
+        {
+          "id": 965070,
+          "transaction_date": "2023-01-09 00:00:00",
+          "division": "OKLA. PANHANDLE STATE UNIV.",
+          "merchant": "NAIA",
+          "purpose": "PERSONAL SERVICES EA",
+          "currency": "USD",
+          "cents": 157500
+        },
+        {
+          "id": 1172073,
+          "transaction_date": "2023-07-17 00:00:00",
+          "division": "OKLAHOMA STATE DEPARTMENT OF HEALTH",
+          "merchant": "SQ  EARP S TREE SERVICE",
+          "purpose": "Personal Service1689634874 NMB",
+          "currency": "USD",
+          "cents": 155600
+        },
+        {
+          "id": 1457340,
+          "transaction_date": "2024-03-05 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "IN  TRUE COLORS INTERNATI",
+          "purpose": "KEYS TO PERSONAL SUCCESS B NMB|UPS GROUND SHIPPING",
+          "currency": "USD",
+          "cents": 153374
+        },
+        {
+          "id": 759825,
+          "transaction_date": "2022-07-19 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "GRAINGER",
+          "purpose": "Elec Tape60 ft Lx3/4W7 EA|Personal Eye Wash Bottle",
+          "currency": "USD",
+          "cents": 148792
+        },
+        {
+          "id": 583634,
+          "transaction_date": "2020-05-19 00:00:00",
+          "division": "DEPARTMENT OF TOURISM AND RECREATION",
+          "merchant": "GRAINGER",
+          "purpose": "Personal Lightning Detect EA|Headrail ReturnAlumin",
+          "currency": "USD",
+          "cents": 145983
+        },
+        {
+          "id": 727006,
+          "transaction_date": "2019-10-03 00:00:00",
+          "division": "DEPARTMENT OF REHABILITATION SERVICES",
+          "merchant": "SWEETWATER SOUND",
+          "purpose": "Ui24R 24-ch Ui Series Rkmt NMB|PowerPlay1 Personal",
+          "currency": "USD",
+          "cents": 144066
+        },
+        {
+          "id": 1390014,
+          "transaction_date": "2024-01-11 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "SQ  LUBRICITY INNOVATIONS",
+          "purpose": "Personal Service1705015800 NMB",
+          "currency": "USD",
+          "cents": 133600
+        },
+        {
+          "id": 1407054,
+          "transaction_date": "2024-02-16 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "MSC",
+          "purpose": "8X12X33 12PISTL PERSONAL EA",
+          "currency": "USD",
+          "cents": 128688
+        },
+        {
+          "id": 675831,
+          "transaction_date": "2019-08-06 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "IN  COVITA",
+          "purpose": "ICO* SMARTPHONE PERSONAL S NMB",
+          "currency": "USD",
+          "cents": 124176
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

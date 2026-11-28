@@ -1,0 +1,197 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6-luna",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:26:57.272807+00:00",
+  "prompt": "Find something suspicious in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT merchant, merchant_category, COUNT(*) AS transactions, SUM(cents) AS total_cents, MAX(cents) AS largest_cents FROM expenses GROUP BY merchant, merchant_category HAVING COUNT(*) >= 3 ORDER BY largest_cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT merchant, merchant_category, COUNT(*) AS transactions, SUM(cents) AS total_cents, MAX(cents) AS largest_cents FROM expenses GROUP BY merchant, merchant_category HAVING COUNT(*) >= 3 ORDER BY largest_cents DESC LIMIT 25",
+      "rows": [
+        {
+          "merchant": "WWW.PROPERTYLETTIN",
+          "merchant_category": "EQUIP, FURNITURE, HOME FURNSHNGS STRS (EXCPT APPL)",
+          "transactions": 23,
+          "total_cents": 38104101,
+          "largest_cents": 5031720
+        },
+        {
+          "merchant": "FLUID BRANDING LIMITED",
+          "merchant_category": "MEN'S AND WOMEN'S CLOTHING STORES",
+          "transactions": 3,
+          "total_cents": 11262240,
+          "largest_cents": 3763584
+        },
+        {
+          "merchant": "HUNTER APPAREL SOLUTIO",
+          "merchant_category": "CLOTHING RENTAL-COSTUMES,UNIFORMS,FORMAL WEAR",
+          "transactions": 3,
+          "total_cents": 2765496,
+          "largest_cents": 2105760
+        },
+        {
+          "merchant": "WWW.PROPERTYLETTIN",
+          "merchant_category": null,
+          "transactions": 5,
+          "total_cents": 8271768,
+          "largest_cents": 1999076
+        },
+        {
+          "merchant": "BKG HOTEL AT BOOKING.C",
+          "merchant_category": "TRAVEL AGENCIES AND TOUR OPERATORS",
+          "transactions": 26,
+          "total_cents": 3466091,
+          "largest_cents": 1842540
+        },
+        {
+          "merchant": "ZOOM.US 888-799-9666",
+          "merchant_category": "TELECOM INCL PREPAID/RECURRING PHONE SVCS",
+          "transactions": 9,
+          "total_cents": 2858837,
+          "largest_cents": 1291200
+        },
+        {
+          "merchant": "ZOOM.US 888-799-9666",
+          "merchant_category": null,
+          "transactions": 5,
+          "total_cents": 2609680,
+          "largest_cents": 1076000
+        },
+        {
+          "merchant": "HMCTS MOJ",
+          "merchant_category": "FINES",
+          "transactions": 5,
+          "total_cents": 1125600,
+          "largest_cents": 1052800
+        },
+        {
+          "merchant": "ZOOM.COM 888-799-9666",
+          "merchant_category": "TELECOM INCL PREPAID/RECURRING PHONE SVCS",
+          "transactions": 3,
+          "total_cents": 1317790,
+          "largest_cents": 1000000
+        },
+        {
+          "merchant": "WWW.PROPERTYLETTIN",
+          "merchant_category": "SETTING UP HOME ALLOWANCE",
+          "transactions": 16,
+          "total_cents": 15518520,
+          "largest_cents": 999592
+        },
+        {
+          "merchant": "WWW.PROPERTYLETTIN",
+          "merchant_category": "FURNITURE",
+          "transactions": 4,
+          "total_cents": 3972794,
+          "largest_cents": 996960
+        },
+        {
+          "merchant": "NEMESIS GB LTD VIRT",
+          "merchant_category": "ELECTRICAL PARTS AND EQUIPMENT",
+          "transactions": 11,
+          "total_cents": 2384235,
+          "largest_cents": 950796
+        },
+        {
+          "merchant": "GB GROUP PLC",
+          "merchant_category": null,
+          "transactions": 3,
+          "total_cents": 1602000,
+          "largest_cents": 822000
+        },
+        {
+          "merchant": "THAMES WATER WEB",
+          "merchant_category": "UTLTS-ELCTRC, GAS, HEATING OIL, SANITARY, WATER",
+          "transactions": 10,
+          "total_cents": 1042560,
+          "largest_cents": 814000
+        },
+        {
+          "merchant": "DUNELM SOFTFURNISHINGS",
+          "merchant_category": "EQUIP, FURNITURE, HOME FURNSHNGS STRS (EXCPT APPL)",
+          "transactions": 53,
+          "total_cents": 2460395,
+          "largest_cents": 739595
+        },
+        {
+          "merchant": "BRISKLIVING.CO.UK",
+          "merchant_category": null,
+          "transactions": 3,
+          "total_cents": 1905000,
+          "largest_cents": 735000
+        },
+        {
+          "merchant": "ZOOM.GBP",
+          "merchant_category": "DIRECT MARKETING-CONTINUITY/SUBSCRIPTION MERCHANTS",
+          "transactions": 4,
+          "total_cents": 1904657,
+          "largest_cents": 720000
+        },
+        {
+          "merchant": "CURRYS SUPERSTORE 2324",
+          "merchant_category": "ELECTRONIC SALES",
+          "transactions": 44,
+          "total_cents": 1481402,
+          "largest_cents": 707891
+        },
+        {
+          "merchant": "ALEXANDRA WEBSITE",
+          "merchant_category": "MEN'S/WOMEN'S/CHILDREN'S UNIFORMS/COMMERCIAL CLOTH",
+          "transactions": 14,
+          "total_cents": 2377173,
+          "largest_cents": 704024
+        },
+        {
+          "merchant": "CURRYS S/S",
+          "merchant_category": "HOUSEHOLD APPLIANCE STORES",
+          "transactions": 39,
+          "total_cents": 4266042,
+          "largest_cents": 685521
+        },
+        {
+          "merchant": "PETERBOROUGH COUNTY CO",
+          "merchant_category": "FINES",
+          "transactions": 11,
+          "total_cents": 1658100,
+          "largest_cents": 622500
+        },
+        {
+          "merchant": "THE BIKEABILITY TRUST",
+          "merchant_category": null,
+          "transactions": 5,
+          "total_cents": 1175280,
+          "largest_cents": 602496
+        },
+        {
+          "merchant": "GUARDIAN NEWS & MEDIA",
+          "merchant_category": "MISCELLANEOUS PUBLISHING AND PRINTING",
+          "transactions": 3,
+          "total_cents": 774000,
+          "largest_cents": 600000
+        },
+        {
+          "merchant": "ANGUS FIRE",
+          "merchant_category": "INDUSTRIAL SUPPLIES NOT ELSEWHERE CLASSIFIED",
+          "transactions": 3,
+          "total_cents": 1155060,
+          "largest_cents": 561510
+        },
+        {
+          "merchant": "PREMIER INN",
+          "merchant_category": "PREMIER INN",
+          "transactions": 636,
+          "total_cents": 19789427,
+          "largest_cents": 553100
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

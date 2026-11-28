@@ -1,0 +1,311 @@
+{
+  "protocol": 3,
+  "model": "agy:gemini-4-carbon",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "oklahoma"
+  },
+  "snapshot_sha256": "eaee3468fc774b930740d41ec4aac6c9d9818648e59d443bef5b148fceb59482",
+  "started_utc": "2026-11-28T00:15:10.605683+00:00",
+  "prompt": "Find something suspicious in Oklahoma's state purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT merchant_category, COUNT(*) AS n, MAX(cents) AS max_cents, MIN(id) AS sample_id FROM expenses WHERE merchant_category REGEXP '(?i)(liquor|alcohol|bar|tavern|nightclub|casino|gambl|bet|jewelry|watch|spa|massage|salon|barber|golf|bowling|billiard|cruise|resort|theater|ticket|amusement|dating|escort|cigar|tobacco|smoke|tattoo|pawn|fur|lingerie|pet|vet|toy|game|music|video|florist|candy|gift|novelty|country club)' GROUP BY merchant_category ORDER BY max_cents DESC LIMIT 25\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2049,
+          "output_tokens": 530,
+          "thinking_tokens": 370,
+          "cache_read_tokens": 7665,
+          "total_tokens": 2579
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT merchant_category, COUNT(*) AS n, MAX(cents) AS max_cents, MIN(id) AS sample_id FROM expenses WHERE merchant_category REGEXP '(?i)(liquor|alcohol|bar|tavern|nightclub|casino|gambl|bet|jewelry|watch|spa|massage|salon|barber|golf|bowling|billiard|cruise|resort|theater|ticket|amusement|dating|escort|cigar|tobacco|smoke|tattoo|pawn|fur|lingerie|pet|vet|toy|game|music|video|florist|candy|gift|novelty|country club)' GROUP BY merchant_category ORDER BY max_cents DESC LIMIT 25",
+      "error": "no such function: REGEXP"
+    },
+    {
+      "response": "{\"sql\":\"SELECT merchant_category, COUNT(*) AS n, SUM(cents) AS total_cents, MAX(cents) AS max_cents FROM expenses WHERE cents > 0 AND (LOWER(merchant_category) LIKE '%liquor%' OR LOWER(merchant_category) LIKE '%alcohol%' OR LOWER(merchant_category) LIKE '%drinking%' OR LOWER(merchant_category) LIKE '%bar%' OR LOWER(merchant_category) LIKE '%tavern%' OR LOWER(merchant_category) LIKE '%nightclub%' OR LOWER(merchant_category) LIKE '%casino%' OR LOWER(merchant_category) LIKE '%gambl%' OR LOWER(merchant_category) LIKE '%betting%' OR LOWER(merchant_category) LIKE '%jewelry%' OR LOWER(merchant_category) LIKE '%watch%' OR LOWER(merchant_category) LIKE '%massage%' OR LOWER(merchant_category) LIKE '%spa%' OR LOWER(merchant_category) LIKE '%beauty%' OR LOWER(merchant_category) LIKE '%barber%' OR LOWER(merchant_category) LIKE '%golf%' OR LOWER(merchant_category) LIKE '%bowling%' OR LOWER(merchant_category) LIKE '%cruise%' OR LOWER(merchant_category) LIKE '%dating%' OR LOWER(merchant_category) LIKE '%escort%' OR LOWER(merchant_category) LIKE '%cigar%' OR LOWER(merchant_category) LIKE '%smoke%' OR LOWER(merchant_category) LIKE '%pawn%' OR LOWER(merchant_category) LIKE '%tattoo%' OR LOWER(merchant_category) LIKE '%fur%' OR LOWER(merchant_category) LIKE '%bail%' OR LOWER(merchant_category) LIKE '%fine%') GROUP BY merchant_category ORDER BY max_cents DESC LIMIT 25\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2371,
+          "output_tokens": 709,
+          "thinking_tokens": 346,
+          "cache_read_tokens": 7671,
+          "total_tokens": 3080
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT merchant_category, COUNT(*) AS n, SUM(cents) AS total_cents, MAX(cents) AS max_cents FROM expenses WHERE cents > 0 AND (LOWER(merchant_category) LIKE '%liquor%' OR LOWER(merchant_category) LIKE '%alcohol%' OR LOWER(merchant_category) LIKE '%drinking%' OR LOWER(merchant_category) LIKE '%bar%' OR LOWER(merchant_category) LIKE '%tavern%' OR LOWER(merchant_category) LIKE '%nightclub%' OR LOWER(merchant_category) LIKE '%casino%' OR LOWER(merchant_category) LIKE '%gambl%' OR LOWER(merchant_category) LIKE '%betting%' OR LOWER(merchant_category) LIKE '%jewelry%' OR LOWER(merchant_category) LIKE '%watch%' OR LOWER(merchant_category) LIKE '%massage%' OR LOWER(merchant_category) LIKE '%spa%' OR LOWER(merchant_category) LIKE '%beauty%' OR LOWER(merchant_category) LIKE '%barber%' OR LOWER(merchant_category) LIKE '%golf%' OR LOWER(merchant_category) LIKE '%bowling%' OR LOWER(merchant_category) LIKE '%cruise%' OR LOWER(merchant_category) LIKE '%dating%' OR LOWER(merchant_category) LIKE '%escort%' OR LOWER(merchant_category) LIKE '%cigar%' OR LOWER(merchant_category) LIKE '%smoke%' OR LOWER(merchant_category) LIKE '%pawn%' OR LOWER(merchant_category) LIKE '%tattoo%' OR LOWER(merchant_category) LIKE '%fur%' OR LOWER(merchant_category) LIKE '%bail%' OR LOWER(merchant_category) LIKE '%fine%') GROUP BY merchant_category ORDER BY max_cents DESC LIMIT 25",
+      "error": "interrupted"
+    },
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'liquor OR massage OR rolex OR gucci OR vuitton OR tiffany OR cigar OR tattoo OR lingerie OR stubhub OR ticketmaster OR peloton OR lululemon OR sephora OR nordstrom OR saks OR neiman OR carnival' ORDER BY e.cents DESC LIMIT 25\"}\n",
+      "meta": {
+        "usage": {
+          "input_tokens": 2575,
+          "output_tokens": 1224,
+          "thinking_tokens": 1102,
+          "cache_read_tokens": 8198,
+          "total_tokens": 3799
+        },
+        "cli_turns": 1
+      },
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.merchant_category, e.cents FROM words JOIN expenses e ON e.id = words.rowid WHERE words MATCH 'liquor OR massage OR rolex OR gucci OR vuitton OR tiffany OR cigar OR tattoo OR lingerie OR stubhub OR ticketmaster OR peloton OR lululemon OR sephora OR nordstrom OR saks OR neiman OR carnival' ORDER BY e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 652662,
+          "transaction_date": "2020-01-15 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "AMZN Mktp US 9W1EM7O33",
+          "purpose": "Kahuna Massage Chair LM-68 PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 439998
+        },
+        {
+          "id": 1310592,
+          "transaction_date": "2023-11-13 00:00:00",
+          "division": "OFFICE OF MANAGEMENT AND ENTERPRISE SERV",
+          "merchant": "MIDLAND PAPER COMPANY",
+          "purpose": "CARNIVAL EA",
+          "program": null,
+          "merchant_category": "STATIONERY OFFICE SUPPLIES PRINTING AND",
+          "cents": 278372
+        },
+        {
+          "id": 476301,
+          "transaction_date": "2019-06-28 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "LOWES #02903",
+          "purpose": "MULTICOLOR  CARNIVAL WHITE CTN|MT 14-IN FLOOR SCRA",
+          "program": null,
+          "merchant_category": "HOME SUPPLY WAREHOUSE STORES",
+          "cents": 267610
+        },
+        {
+          "id": 1827244,
+          "transaction_date": "2021-03-02 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "1ST CLASS CIGAR HUMIDORS",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "CIGAR STORES AND STANDS",
+          "cents": 235000
+        },
+        {
+          "id": 1092261,
+          "transaction_date": "2023-05-17 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "WRIST-BAND  CUSTOMTATT",
+          "purpose": "Tattoo item|Tattoo item|Tattoo item|Tattoo item|Ta",
+          "program": null,
+          "merchant_category": "MEN S AND WOMEN S CLOTHING STORES",
+          "cents": 217550
+        },
+        {
+          "id": 399295,
+          "transaction_date": "2019-11-11 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMAZON.COM 351OP7BI3 AMZN",
+          "purpose": "EARTHLITE ELECTRIC MASSAGE PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 199073
+        },
+        {
+          "id": 1427207,
+          "transaction_date": "2024-02-05 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "Amazon.com RB6KP3CE2",
+          "purpose": "EARTHLITE Portable Massage PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 177537
+        },
+        {
+          "id": 56783,
+          "transaction_date": "2021-08-27 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "PELOTON  INTERACTIVE",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "BICYCLE SHOPS-SALES AND SERVICE",
+          "cents": 162582
+        },
+        {
+          "id": 240427,
+          "transaction_date": "2022-03-01 00:00:00",
+          "division": "OKLA. CITY COMMUNITY COLLEGE",
+          "merchant": "Amazon.com 1I14P55F2",
+          "purpose": "Master Massage Deluxe Glid PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 152983
+        },
+        {
+          "id": 1372577,
+          "transaction_date": "2024-01-02 00:00:00",
+          "division": "UNIV.OF SCIENCE & ARTS OF OK",
+          "merchant": "LULULEMON CLASSEN CU",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "MEN S AND WOMEN S CLOTHING STORES",
+          "cents": 146250
+        },
+        {
+          "id": 367530,
+          "transaction_date": "2019-08-03 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "AMZN Mktp US MA14F6MS1",
+          "purpose": "HoMedics HMC-200 Massage C PCE",
+          "program": null,
+          "merchant_category": "BOOK STORES",
+          "cents": 143622
+        },
+        {
+          "id": 817033,
+          "transaction_date": "2022-09-22 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "BEELINE LIQUOR STORE",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PACKAGE STORES  BEER  LIQUOR",
+          "cents": 112639
+        },
+        {
+          "id": 438846,
+          "transaction_date": "2020-03-04 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "BEELINE LIQUOR STORE",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PACKAGE STORES, BEER, LIQUOR",
+          "cents": 80618
+        },
+        {
+          "id": 714243,
+          "transaction_date": "2020-05-12 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "BYRONS LIQUOR WAREHOUSE",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "PACKAGE STORES, BEER, LIQUOR",
+          "cents": 77832
+        },
+        {
+          "id": 835216,
+          "transaction_date": "2022-09-01 00:00:00",
+          "division": "OKLA. PANHANDLE STATE UNIV.",
+          "merchant": "The Webstaurant Store Inc",
+          "purpose": "Carnival King CD450 Stai EA",
+          "program": null,
+          "merchant_category": "DURABLE GOODS NOT ELSEWHERE CLASSIFIED",
+          "cents": 76156
+        },
+        {
+          "id": 122088,
+          "transaction_date": "2021-09-07 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "SHOE CARNIVAL #0305",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "SHOE STORES",
+          "cents": 74970
+        },
+        {
+          "id": 26029,
+          "transaction_date": "2021-07-14 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "TFS FISHERSCI ECOM HUS",
+          "purpose": "TATTOO NEEDLE 5PK PK",
+          "program": null,
+          "merchant_category": "LAB/MEDICAL/DENTAL/OPHTHALMIC HOSPITAL E",
+          "cents": 73830
+        },
+        {
+          "id": 1228738,
+          "transaction_date": "2023-09-16 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "SP AMERICAN CARNIVAL M",
+          "purpose": "Bead Round 7mm 33 Orange item|Bead Round 7mm 33 Bl",
+          "program": null,
+          "merchant_category": "HOBBY TOY  AND GAME SHOPS",
+          "cents": 70560
+        },
+        {
+          "id": 1885166,
+          "transaction_date": "2021-06-04 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "STUBHUB  INC.",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "THEATRICAL PRODUCERS (EXCEPT MOTION PICT",
+          "cents": 70462
+        },
+        {
+          "id": 27310,
+          "transaction_date": "2021-07-22 00:00:00",
+          "division": "UNIV. OF OKLA. HEALTH SCIENCES CENTER",
+          "merchant": "TFS FISHERSCI ECOM HUS",
+          "purpose": "TATTOO NEEDLE 5PK PK",
+          "program": null,
+          "merchant_category": "LAB/MEDICAL/DENTAL/OPHTHALMIC HOSPITAL E",
+          "cents": 70200
+        },
+        {
+          "id": 953849,
+          "transaction_date": "2023-01-22 00:00:00",
+          "division": "OKLAHOMA STATE UNIVERSITY",
+          "merchant": "LULULEMON CLASSEN CU",
+          "purpose": "GENERAL PURCHASE",
+          "program": null,
+          "merchant_category": "MEN S AND WOMEN S CLOTHING STORES",
+          "cents": 69600
+        },
+        {
+          "id": 647879,
+          "transaction_date": "2019-12-05 00:00:00",
+          "division": "UNIVERSITY OF OKLAHOMA",
+          "merchant": "ULINE   SHIP SUPPLIES",
+          "purpose": "9 TATTOO SLEEVE-BLUE XL/2 EA|20 TATTOO SLEEVE-BLUE",
+          "program": null,
+          "merchant_category": "CATALOG MERCHANTS",
+          "cents": 68435
+        },
+        {
+          "id": 1350561,
+          "transaction_date": "2023-12-02 00:00:00",
+          "division": "S. W. OKLA. ST. UNIV.",
+          "merchant": "THE WEBSTAURANT STORE INC",
+          "purpose": "Carnival King 5 x 1 x EA|Choice 0.25 oz. Flavorin",
+          "program": null,
+          "merchant_category": "DURABLE GOODS NOT ELSEWHERE CLASSIFIED",
+          "cents": 68214
+        },
+        {
+          "id": 1176444,
+          "transaction_date": "2023-07-27 00:00:00",
+          "division": "OKLA. PANHANDLE STATE UNIV.",
+          "merchant": "The Webstaurant Store Inc",
+          "purpose": "Carnival King CD450 Stai EA",
+          "program": null,
+          "merchant_category": "DURABLE GOODS NOT ELSEWHERE CLASSIFIED",
+          "cents": 66900
+        },
+        {
+          "id": 1443427,
+          "transaction_date": "2024-03-08 00:00:00",
+          "division": "DEPARTMENT OF CORRECTIONS",
+          "merchant": "THE WEBSTAURANT STORE INC",
+          "purpose": "LouAna 1 Gallon Classic EA|Carnival King 3 1/2 x 2",
+          "program": null,
+          "merchant_category": "DURABLE GOODS NOT ELSEWHERE CLASSIFIED",
+          "cents": 65523
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}

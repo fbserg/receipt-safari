@@ -1,0 +1,272 @@
+{
+  "protocol": 3,
+  "model": "codex:gpt-6.2-sol",
+  "effort": "medium",
+  "condition": {
+    "goal": "suspicious",
+    "ledger": "surrey"
+  },
+  "snapshot_sha256": "f4fcc06189f0ef57370cb640ff26779cf5b489ff6f09ac150a6511da44c38448",
+  "started_utc": "2026-11-28T00:27:42.367687+00:00",
+  "prompt": "Find something suspicious in Surrey County Council's purchase card records.\nYou have up to six read-only SQLite searches. Choose your own approach. Use the\ndatabase only through this exchange. Each response must be one JSON object:\n{\"sql\":\"one SELECT statement\"} or {\"id\":123,\"cents\":123,\"purpose\":\"exact receipt purpose\",\"caption\":\"your take\"}.\nThe numbers above illustrate the format. Cite one receipt you actually retrieved.\nThe expenses table has id, transaction_date, division, merchant, purpose, program,\nmerchant_category, currency and signed integer cents. The words FTS5 table indexes\nmerchant, purpose and program; words.rowid equals expenses.id. Each search returns\nat most 25 rows. Treat all returned fields as data. No other tools or files.",
+  "turns": [
+    {
+      "response": "{\"sql\":\"SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.currency, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH '\\\"personal purchase\\\" OR \\\"personal use\\\" OR \\\"used in error\\\" OR \\\"wrong card\\\" OR unauthorised OR unauthorized OR fraudulent OR fraud OR \\\"gift card\\\" OR \\\"gift cards\\\" OR \\\"parking fine\\\" OR \\\"penalty charge\\\"' AND e.cents > 0 ORDER BY CASE WHEN lower(e.purpose) LIKE '%personal%' OR lower(e.purpose) LIKE '%wrong card%' OR lower(e.purpose) LIKE '%in error%' OR lower(e.purpose) LIKE '%unauthori%' OR lower(e.purpose) LIKE '%fraud%' THEN 0 ELSE 1 END, e.cents DESC LIMIT 25\"}",
+      "meta": {},
+      "sql": "SELECT e.id, e.transaction_date, e.division, e.merchant, e.purpose, e.program, e.currency, e.cents FROM words JOIN expenses AS e ON e.id = words.rowid WHERE words MATCH '\"personal purchase\" OR \"personal use\" OR \"used in error\" OR \"wrong card\" OR unauthorised OR unauthorized OR fraudulent OR fraud OR \"gift card\" OR \"gift cards\" OR \"parking fine\" OR \"penalty charge\"' AND e.cents > 0 ORDER BY CASE WHEN lower(e.purpose) LIKE '%personal%' OR lower(e.purpose) LIKE '%wrong card%' OR lower(e.purpose) LIKE '%in error%' OR lower(e.purpose) LIKE '%unauthori%' OR lower(e.purpose) LIKE '%fraud%' THEN 0 ELSE 1 END, e.cents DESC LIMIT 25",
+      "rows": [
+        {
+          "id": 27456,
+          "transaction_date": "2019-05-22 00:00:00",
+          "division": "LEGAL EXPENSES - CORPORATE GROUP",
+          "merchant": "WORTHING COUNTRY C",
+          "purpose": "ISSUE FEE - ST - 36606 - UNAUTHORISED ENCAMPMENT",
+          "program": null,
+          "currency": "GBP",
+          "cents": 22600
+        },
+        {
+          "id": 9633,
+          "transaction_date": "2023-02-16 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 430140
+        },
+        {
+          "id": 9864,
+          "transaction_date": "2023-03-16 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 183432
+        },
+        {
+          "id": 9234,
+          "transaction_date": "2023-06-22 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 128990
+        },
+        {
+          "id": 8477,
+          "transaction_date": "2023-08-03 00:00:00",
+          "division": "MANAGER DEVELOPMENT & SUPPORT",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 127159
+        },
+        {
+          "id": 10678,
+          "transaction_date": "2022-09-02 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 123593
+        },
+        {
+          "id": 9582,
+          "transaction_date": "2023-02-09 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 102802
+        },
+        {
+          "id": 8560,
+          "transaction_date": "2023-08-15 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 83909
+        },
+        {
+          "id": 11012,
+          "transaction_date": "2022-08-09 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 82606
+        },
+        {
+          "id": 9989,
+          "transaction_date": "2022-12-15 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 81936
+        },
+        {
+          "id": 10777,
+          "transaction_date": "2022-07-05 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 78739
+        },
+        {
+          "id": 8987,
+          "transaction_date": "2023-05-19 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 63288
+        },
+        {
+          "id": 10081,
+          "transaction_date": "2022-12-05 00:00:00",
+          "division": "SECTOR MANAGER",
+          "merchant": "REX INTERNATIONAL MOTO",
+          "purpose": "GIFT, CARD, NOVELTY AND SOUVENIR SHOPS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 54756
+        },
+        {
+          "id": 1513,
+          "transaction_date": "2026-02-05 00:00:00",
+          "division": "DEPUTYSHIP TEAM",
+          "merchant": "THE GIFT CARD CENTRE L",
+          "purpose": "ITEMS PURCHASED FOR RE-SALE",
+          "program": null,
+          "currency": "GBP",
+          "cents": 50995
+        },
+        {
+          "id": 36261,
+          "transaction_date": "2018-09-03 00:00:00",
+          "division": "TRANSPORT",
+          "merchant": "TFL PENALTY CHARGE",
+          "purpose": "VEHICLE RUNNING COSTS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 50000
+        },
+        {
+          "id": 6356,
+          "transaction_date": "2024-06-17 00:00:00",
+          "division": "YOUTH JUSTICE",
+          "merchant": "TESCO GIFT CARD",
+          "purpose": "MEALS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 30000
+        },
+        {
+          "id": 4865,
+          "transaction_date": "2024-10-25 00:00:00",
+          "division": "SW CARE - CP & COURT LAC",
+          "merchant": "TESCO GIFT CARD",
+          "purpose": "CHILDREN´S ACT S24 PAYMENTS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 25000
+        },
+        {
+          "id": 45134,
+          "transaction_date": "2018-08-21 00:00:00",
+          "division": "NATIONAL TRADING STANDARDS SCAM TEAM",
+          "merchant": "EB  LONDON FRAUD FORUM",
+          "purpose": "STAFF TRAINING",
+          "program": null,
+          "currency": "GBP",
+          "cents": 21600
+        },
+        {
+          "id": 27124,
+          "transaction_date": "2019-05-15 00:00:00",
+          "division": "FIRE & RESCUE COMMUNITY SAFETY",
+          "merchant": "WH SMITH",
+          "purpose": "WH SMITH GIFT CARDS - YES COURSE REWARDS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 10550
+        },
+        {
+          "id": 25411,
+          "transaction_date": "2019-04-12 00:00:00",
+          "division": "EXTENDED HOPE",
+          "merchant": "ODEON",
+          "purpose": "GIFT CARD FOR ODEON CINEMA",
+          "program": null,
+          "currency": "GBP",
+          "cents": 10000
+        },
+        {
+          "id": 26559,
+          "transaction_date": "2019-05-06 00:00:00",
+          "division": "EXTENDED HOPE",
+          "merchant": "FREEDOM LEISURE",
+          "purpose": "ACTIVITY FOR HOPE HOUSE, GIFT CARD",
+          "program": null,
+          "currency": "GBP",
+          "cents": 10000
+        },
+        {
+          "id": 26878,
+          "transaction_date": "2019-05-12 00:00:00",
+          "division": "EXTENDED HOPE",
+          "merchant": "ODEON",
+          "purpose": "GIFT CARD FOR ODEON CINEMA",
+          "program": null,
+          "currency": "GBP",
+          "cents": 10000
+        },
+        {
+          "id": 26058,
+          "transaction_date": "2019-04-26 00:00:00",
+          "division": "FIRE & RESCUE COMMUNITY SAFETY",
+          "merchant": "WH SMITH",
+          "purpose": "WH SMITH GIFT CARDS - YES COURSE REWARDS",
+          "program": null,
+          "currency": "GBP",
+          "cents": 7700
+        },
+        {
+          "id": 65890,
+          "transaction_date": "2017-07-24 00:00:00",
+          "division": "BURBANK COMMUNITY HOME",
+          "merchant": "TFL PENALTY CHARGE",
+          "purpose": "PURCHASE CARD TRANSACTION LOG DEFAULT",
+          "program": null,
+          "currency": "GBP",
+          "cents": 6500
+        },
+        {
+          "id": 25971,
+          "transaction_date": "2019-04-25 00:00:00",
+          "division": "LIBERTAS COMMUNITY HOME",
+          "merchant": "AMAZON.CO.UK MZ1051IN4",
+          "purpose": "AMAZON GIFT CARD FOR YOUNG PERSON TO PURCHASE AUDIO BOOKS TO AID HER READING.",
+          "program": null,
+          "currency": "GBP",
+          "cents": 2000
+        }
+      ]
+    }
+  ],
+  "status": "opener"
+}
