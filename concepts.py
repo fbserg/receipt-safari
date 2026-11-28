@@ -19,11 +19,14 @@ def terms(sql: str) -> set[str]:
         loose = re.sub(r'"[^"]+"', " ", literal)
         words = [w for w in re.findall(r"[a-z0-9']+", loose.lower()) if w not in OPERATORS]
         for term in [p.lower().strip() for p in phrases] + words:
-            if len(term) > 3 and term.endswith("s") and not term.endswith("ss"):
-                term = term[:-1]
+            term = singular(term)
             if len(term) > 1:
                 found.add(term)
     return found
+
+
+def singular(word: str) -> str:
+    return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
 
 
 def strategy(sql: str) -> str:
@@ -42,7 +45,8 @@ def jaccard(a: set, b: set) -> float:
 
 def row_words(rows: list[dict]) -> set[str]:
     text = " ".join(str(v) for row in rows for v in row.values() if isinstance(v, str))
-    return set(re.findall(r"[a-z0-9']+", text.lower()))
+    # Keywords have their plurals merged, so row words get the same rule before the two are compared.
+    return {singular(w) for w in re.findall(r"[a-z0-9']+", text.lower())}
 
 
 def load(folder: Path) -> dict[str, list[dict]]:

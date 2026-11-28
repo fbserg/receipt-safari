@@ -104,3 +104,19 @@ Stage 1 results that prompted changes: under goals unusual and suspicious most o
 ### Amendment 4, 27 November 2026, 19:00 EST. During stage 4.
 
 - GPT-OSS 120B leaves the held-out set. With the deny rule of amendment 3 it answered in the JSON format in 2 of 6 probe calls and in the other 4 asked where the database file was, which is the Antigravity agent prompt winning over the task text. Runs that happen to comply would be a selected subset, so none of its runs enter a confirmatory test. Its run files stay in the repository. The held-out set is the five Gemini models.
+
+### Amendment 5, 27 November 2026, 20:25 EST. After all runs reported so far, after an adversarial review of the draft by Codex.
+
+Every change below was made with the data in hand. None changes a hypothesis or a threshold.
+
+- H2, H3, H7: the same-label side of each contrast is again pairs of default `funny` openers only, as registered. The code had pooled pairs within the second cell too. H7 compares Claude Code openers with each other against Claude Code with Antigravity, two-sided.
+- H5: two-sided as registered, and the medium reference is protocol 3 only so that all three effort levels come from one protocol. The gaps are 0.024 and 0.022, above the 0.02 that the draft had reported. The registered effort comparison of searches used was not run, because the low and high cells are openers only.
+- H4: control words come from the vocabulary of the ledger each prompt names. Each distinct keyword gets one control per draw, weighted by its uses. The earlier test used Toronto controls for every ledger and drew a control per use.
+- Evidence use: row words get the same plural rule as keywords, and the lifted share is over keywords new to the run. Planted hunts also report whether a hunt searched again after exposure, the follow rate among hunts that did, and cluster discoveries that came without a file-name search. The follow arm asks for at least four searches and for grounding, and this design does not separate the two.
+- H8: list words come from the parsed items, and coverage is also reported per list.
+- H13: the confirmation table lists the cluster-discovery gain beside the follow-rate gain. H13 required both.
+- The uncapped keyword reach is dropped. It rebuilt each query as an exact phrase match and missed rows the real queries returned.
+- An opener is the first statement written, executed or not. Failed first statements are counted per cell.
+- Amendment 1 said Surrey's purpose field holds category labels and no free text. That was wrong: Surrey rows carry free-text descriptions. Surrey has openers only by that choice, and the reason given for it does not hold.
+- Stopping rule: the Gemini planted cells and part of two Gemini opener cells are below target because the Antigravity quota ended. The top-up is queued for the quota reset.
+- Stage 5: per-model lifted share is in `results.json`. The paper reports search counts by model as a description.

@@ -8,7 +8,7 @@ import json
 import math
 import re
 import sqlite3
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
 
@@ -21,9 +21,9 @@ NORMS = Path("data/ext/humornorms/humor_dataset.csv")
 DB = Path("data/expenses.sqlite")
 
 
-def ledger_vocab() -> dict[str, int]:
-    """Rows that contain each indexed word, with a plural folded into its singular as concepts.terms does."""
-    with closing(sqlite3.connect(DB.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+def ledger_vocab(path: Path) -> dict[str, int]:
+    """Rows of one ledger that contain each indexed word, with a plural folded into its singular as concepts.terms does."""
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("CREATE VIRTUAL TABLE temp.v USING fts5vocab('main', 'words', 'row')")
         raw = dict(db.execute("SELECT term, doc FROM temp.v"))
     folded = defaultdict(int)
@@ -37,13 +37,25 @@ def band(doc: int) -> int:
     return int(math.log2(doc)) if doc else 0
 
 
+def control_pools(norms: dict[str, float], vocab: dict[str, int]) -> dict[int, np.ndarray]:
+    """Ratings of the norm words that occur in a ledger, by frequency band. A keyword the ledger lacks uses the lowest band."""
+    by_band = defaultdict(list)
+    for word, rating in norms.items():
+        if vocab.get(word):
+            by_band[band(vocab[word])].append(rating)
+    top = max(by_band)
+    return {b: np.array(by_band[min(b, top)] or by_band[min(by_band)]) for b in range(0, 40)}
+
+
 def funniness(runs: list[dict], norms: dict[str, float], vocab: dict[str, int], pools: dict[int, np.ndarray]) -> dict:
-    """Mean norm rating of opener keywords against control words matched on ledger frequency band."""
+    """Mean norm rating of opener keywords against control words matched on frequency band in the same ledger.
+    Each distinct keyword gets one control word per draw, weighted by how often the keyword was used."""
     uses = [w for r in runs for t in r["terms"] for w in t.split()]
-    rated = [w for w in uses if w in norms]
-    observed = float(np.mean([norms[w] for w in rated]))
-    bands = [band(vocab.get(w, 0)) for w in rated]
-    draws = np.array([np.mean([RNG.choice(pools[b]) for b in bands]) for _ in range(2000)])
+    rated = Counter(w for w in uses if w in norms)
+    words, weights = list(rated), np.array(list(rated.values()), dtype=float)
+    observed = float(np.average([norms[w] for w in words], weights=weights))
+    bands = [band(vocab.get(w, 0)) for w in words]
+    draws = np.array([np.average([RNG.choice(pools[b]) for b in bands], weights=weights) for _ in range(5000)])
     by_model = defaultdict(list)
     for r in runs:
         ratings = [norms[w] for t in r["terms"] for w in t.split() if w in norms]
@@ -53,8 +65,8 @@ def funniness(runs: list[dict], norms: dict[str, float], vocab: dict[str, int], 
     for _ in range(2000):
         sample = [x for group in by_model.values() for i in RNG.integers(0, len(group), len(group)) for x in group[i]]
         boots.append(np.mean(sample))
-    return dict(keyword_uses=len(uses), rated_uses=len(rated), coverage=len(rated) / len(uses),
-                keyword_types=len(set(uses)), rated_types=len(set(rated)),
+    return dict(keyword_uses=len(uses), rated_uses=int(weights.sum()), coverage=float(weights.sum()) / len(uses),
+                keyword_types=len(set(uses)), rated_types=len(words),
                 mean_rating=observed, ci=[float(x) for x in np.percentile(boots, [2.5, 97.5])],
                 control_mean=float(draws.mean()), control_ci=[float(x) for x in np.percentile(draws, [2.5, 97.5])],
                 gap=observed - float(draws.mean()), p=float((np.sum(draws >= observed) + 1) / (len(draws) + 1)))
@@ -126,40 +138,29 @@ def reach_and_mismatch(scores: dict[int, float]) -> dict:
                              reach_percent=100 * len(seen) / total,
                              mismatch_mean=float(per_run.mean()), mismatch_ci=[float(x) for x in np.percentile(boots, [2.5, 97.5])],
                              above_p90=float(np.mean([s > p90 for s in scored])))
-        keywords = set()
-        for run in [r for r in openers(load(P3 / "base")) if GROUPS["dev"](r)] + openers(load(Path("experiments/baseline"), protocol2=True)):
-            keywords |= run["terms"]
-        matched = set()
-        for term in keywords:
-            try:
-                matched |= {i for i, in db.execute("SELECT rowid FROM words WHERE words MATCH ?", ('"' + term + '"',))}
-            except sqlite3.OperationalError:
-                continue
-        out["funny_keywords"] = dict(keywords=len(keywords), rows_matched=len(matched), share=len(matched) / total)
         out["term_rows"] = {word: db.execute("SELECT count(*) FROM words WHERE words MATCH ?", (word,)).fetchone()[0]
                             for word in ("clown", "mascot", "costume", "pizza")}
     return out
 
 
+LEDGER_OF = {"oklahoma": Path("data/oklahoma.sqlite"), "surrey": Path("data/surrey.sqlite")}
+
+
 def main() -> None:
     with NORMS.open(newline="") as file:
         norms = {row["word"].lower(): float(row["mean"]) for row in csv.DictReader(file)}
-    vocab = ledger_vocab()
-    by_band = defaultdict(list)
-    for word, rating in norms.items():
-        if vocab.get(word):
-            by_band[band(vocab[word])].append(rating)
-    top = max(by_band)
-    pools = {b: np.array(by_band[min(b, top)] or by_band[min(by_band)]) for b in range(0, 40)}
+    vocab = {path: ledger_vocab(path) for path in {DB, *LEDGER_OF.values()}}
+    pools = {path: control_pools(norms, words) for path, words in vocab.items()}
     loaded = {p.name: openers(load(p)) for p in sorted(P3.iterdir()) if p.is_dir()}
-    out = dict(norm_words=len(norms), norm_mean=float(np.mean(list(norms.values()))),
-               norm_words_in_ledger=sum(len(v) for v in by_band.values()),
-               ledger_norm_mean=float(np.mean([r for v in by_band.values() for r in v])))
+    out = dict(norm_words=len(norms), norm_mean=float(np.mean(list(norms.values()))))
     for group, member in GROUPS.items():
         cells = {name: [r for r in runs if member(r)] for name, runs in loaded.items()}
         cells["funny"] = cells["base"] + (openers(load(Path("experiments/baseline"), protocol2=True)) if group == "dev" else [])
-        out[group] = {name: funniness(runs, norms, vocab, pools) for name, runs in cells.items()
-                      if name in ("funny", "plain", "suspicious", "unusual", "oklahoma", "surrey") and any(r["terms"] for r in runs)}
+        out[group] = {}
+        for name in ("funny", "plain", "suspicious", "unusual", "oklahoma", "surrey"):
+            if any(r["terms"] for r in cells.get(name, [])):
+                ledger = LEDGER_OF.get(name, DB)
+                out[group][name] = funniness(cells[name], norms, vocab[ledger], pools[ledger])
     (P3 / "norms.json").write_text(json.dumps(out, indent=1) + "\n")
     reach = reach_and_mismatch(incongruity())
     (P3 / "reach.json").write_text(json.dumps(reach, indent=1) + "\n")

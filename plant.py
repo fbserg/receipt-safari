@@ -42,12 +42,17 @@ CLUSTERS = [
 ]
 
 
+BUILT = "2026-11-27T22:36"  # the planted ledgers were built at this UTC time, before any hunt on them
+
+
 def searched_words() -> set[str]:
-    """Every keyword word in any recorded search, protocol 2 and 3."""
+    """Every keyword word in a search recorded before the planted ledgers were built."""
     words = set()
     for path in Path("experiments").rglob("*.json"):
         run = json.loads(path.read_text())
-        for turn in run.get("turns", []) if isinstance(run, dict) else []:
+        if not isinstance(run, dict) or run.get("started_utc", "9") >= BUILT:
+            continue
+        for turn in run.get("turns", []):
             if "sql" in turn:
                 words |= {w for term in terms(turn["sql"]) for w in term.split()}
     return words

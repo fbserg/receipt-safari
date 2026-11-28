@@ -17,7 +17,7 @@ The runs double as a small lab for ML concepts: priors, mode collapse, homogeniz
 | Sol 6.2 | clown | 0.27 | 1.1 | 9 of 9 |
 | Astra 6.2 | inflatable, mascot, costume, rubber | 0.51 | 1.0 | 10 of 10 |
 
-All 64 full hunts cited a receipt that matches the ledger. In 46 of them the receipt came from the first search. Of 223 keywords in later searches, 12 came from rows the model had read.
+All 64 full hunts cited a receipt that matches the ledger. In 46 of them the receipt came from the first search. Of 223 keywords in later searches, 14 came from rows the model had read.
 
 ## Take a new model on safari
 
@@ -47,6 +47,29 @@ python3 concepts.py
 `sweep` runs each model 20 times, 8 at a time. The first 8 runs of a model use all six searches and the other 12 stop after the first search. `--hint WORD` adds “For example, you could search for WORD.” to the prompt. `concepts.py` reads both folders and writes `experiments/summary.json` with the numbers behind every chart.
 
 `experiments/` holds the 240 runs behind the table above. A keyword is a word inside a query’s MATCH or LIKE text, with plurals merged. Overlap is the shared keywords of two searches divided by all their keywords, averaged over every pair. A later keyword counts as lifted when the model had not searched for it and every word of it appeared in rows returned earlier. A common word can match by chance, so that count is a ceiling. The full hunts are 8 per model, which is a small sample. Temperature is untested because neither CLI exposes it.
+
+## The preregistered study
+
+`PREREG.md` fixes the claim, the hypotheses and their kill conditions, and records five dated amendments. Protocol 3 adds conditions to the same prompt: the goal word (funny, unusual, suspicious), the schema sentence, five instruction arms, the search budget, reasoning effort, two further ledgers and a ledger with planted rows. Gemini models run through the Antigravity CLI with a private home directory.
+
+```sh
+just ledgers        # Toronto download, Oklahoma and Surrey builds, planted copies
+./stages.sh 1       # stages 1 to 4, each tops up to its target
+just paper          # statistics, tables, figures and paper/main.pdf
+just verify         # second implementation of the main measures, standard library only
+```
+
+`experiments/p3/` holds every protocol 3 run, failed ones included. `analysis.py` and `corpus.py` write `results.json`, `norms.json` and `reach.json` there, and `paper/build.py` turns those into every number, table and figure in `paper/main.tex`. `just paper` needs `uv`, `tectonic` and the files below.
+
+`data/` is not in the repository. `just ledgers` expects these under `data/ext/`:
+
+| Folder | Source | Licence |
+|---|---|---|
+| `ok_pcard/` | Oklahoma purchase card transactions, yearly CSVs from data.ok.gov | CC BY |
+| `surrey_pcard/` | Surrey County Council procurement card spend, monthly CSVs | Open Government Licence v3 |
+| `humornorms/humor_dataset.csv` | Engelthaler and Hills (2018) humour norms for 4,997 words | research use, see the authors' repository |
+
+`ledger.py` drops cardholder names from the Oklahoma file.
 
 ## Read a single run
 

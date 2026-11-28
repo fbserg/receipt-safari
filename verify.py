@@ -1,5 +1,5 @@
 import json,glob,re,itertools,collections,os
-R='/home/ubuntu/projects/receipt-safari-paper/experiments/'
+R='experiments/'
 LIT=re.compile(r"(?:\b(?:match|like|glob)\s*|\binstr\s*\((?:[^,()]|\([^()]*\))*,\s*)'((?:[^']|'')*)'",re.I)
 STOP={'and','or','not','near','merchant','purpose','program'}
 def kws(sql):

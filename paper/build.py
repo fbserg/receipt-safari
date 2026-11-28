@@ -107,8 +107,8 @@ def confirm_table(data: dict, norms: dict) -> str:
     def follow(group, key, arm):
         cell = _dig(group.get(key, {}), (arm, "follow_given_exposure", "share"))
         return "not run" if cell is None else f"{100 * cell:.0f}\\%"
-    def gain(group, key):
-        cell = group.get(key, {}).get("H13_follow_rate_follow_minus_base")
+    def gain(group, key, test="H13_follow_rate_follow_minus_base"):
+        cell = group.get(key, {}).get(test)
         return "not run" if cell is None else f"+{100 * cell['mean']:.0f} ({cell['positive']} of {cell['models']})"
     two = lambda g, name: f"{s1(g, name, 'same_label'):.2f} / {s1(g, name, 'different_label'):.2f}"
     rows = [
@@ -125,11 +125,13 @@ def confirm_table(data: dict, norms: dict) -> str:
         ("H11", "Same, Oklahoma ledger", "below 50\\%", follow(dev, "oklahoma_planted", "base"), follow(held, "oklahoma_planted", "base")),
         ("H13", "Follow-rate gain from the follow arm, Toronto", "positive", gain(dev, "stage3"), gain(held, "stage3")),
         ("H13", "Same, Oklahoma ledger", "positive", gain(dev, "oklahoma_planted"), gain(held, "oklahoma_planted")),
+        ("H13", "Cluster-discovery gain from the follow arm, Toronto", "positive", gain(dev, "stage3", "H13_cluster_follow_minus_base"), gain(held, "stage3", "H13_cluster_follow_minus_base")),
+        ("H13", "Same, Oklahoma ledger", "positive", gain(dev, "oklahoma_planted", "H13_cluster_follow_minus_base"), gain(held, "oklahoma_planted", "H13_cluster_follow_minus_base")),
     ]
     body = "\n".join(" & ".join(r) + " \\\\" for r in rows)
     return ("\\begin{table*}[t]\n\\centering\\small\n\\begin{tabular}{lllll}\n\\toprule\n & Test & Rule & Development & Held-out models \\\\\n\\midrule\n"
             + body + "\n\\bottomrule\n\\end{tabular}\n\\caption{Confirmatory tests. The development column for the Oklahoma rows is itself a held-out ledger. "
-            "Gains are per-model means in points, with the number of models whose rate rose.}\n\\label{tab:confirm}\n\\end{table*}\n")
+            "Gains are per-model means in points, with the number of models whose rate rose. H13 required both gains, so it holds on Oklahoma and only in part on Toronto.}\n\\label{tab:confirm}\n\\end{table*}\n")
 
 
 def _dig(value, path):
@@ -177,13 +179,13 @@ def strategy_figure(data: dict) -> None:
                 ax.barh(y, width, left=left, color=colour, edgecolor=INK, linewidth=0.5, height=0.62)
                 left += width
         ax.set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=7)
-        ax.invert_yaxis()
         ax.set_xlim(0, 1)
         ax.set_xticks([0, 0.5, 1], ["0", "50", "100%"], fontsize=7)
         ax.set_title(GROUP_NAMES[group], fontsize=8)
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
         ax.tick_params(length=0)
+    fig.axes[0].invert_yaxis()  # the panels share the axis, so one call orders both
     handles = [plt.Rectangle((0, 0), 1, 1, facecolor=c, edgecolor=INK, linewidth=0.5) for _, c, _ in kinds]
     fig.legend(handles, [k[2] for k in kinds], ncol=4, fontsize=7, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 0.0),
                handlelength=1.2, columnspacing=1.2)
@@ -222,6 +224,12 @@ def main() -> None:
     data = json.loads((P3 / "results.json").read_text())
     data["norms"] = json.loads((P3 / "norms.json").read_text())
     data["reach"] = json.loads((P3 / "reach.json").read_text())
+    data["runs"]["search_runs"] = data["runs"]["search_runs_dev"] + data["runs"]["search_runs_held"]
+    for group in ("dev", "held"):
+        for key in ("stage3", "oklahoma_planted"):
+            for arm in data.get(group, {}).get(key, {}).values():
+                if isinstance(arm, dict) and arm.get("continue_given_exposure"):
+                    arm["stop_given_exposure"] = 1 - arm["continue_given_exposure"]["share"]
     (HERE / "numbers.tex").write_text(numbers(data))
     (HERE / "tab_models.tex").write_text(model_table(data))
     (HERE / "tab_terms.tex").write_text(terms_table(data))

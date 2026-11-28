@@ -20,13 +20,13 @@
 \begin{abstract}
 We give an LLM agent a public ledger of city card purchases, a small budget of SQL searches and one instruction: find something funny.
 We record the first search, which the agent writes before it has seen a row.
-In \raw{runs.completed} completed runs recorded after preregistration, from 13 models of three developers, the goal word decides how the agent searches.
+In \raw{runs.search-runs} completed search runs recorded after preregistration, from 13 models of three developers, the goal word decides whether that search is a keyword filter.
 Asked for something funny, eight development models open with a list of stock comic nouns (\textit{costume}, \textit{clown}, \textit{mascot}) in \pct{dev.stage1.keyword-share.funny.share}\% of runs, and in \pct{dev.stage1.keyword-share.plain.share}\% when the prompt no longer names a full-text index.
 Asked for something unusual or suspicious, the same models open with keywords in \pct{dev.stage1.keyword-share.unusual.share}\% and \pct{dev.stage1.keyword-share.suspicious.share}\% of runs and otherwise sort or aggregate.
-The nouns are shared across models above a cross-goal null, rate higher on published word-funniness norms than frequency-matched ledger words, and barely change with reasoning effort.
-Asked to list funny things to find, the same models describe situations and reuse \pct{dev.stage2.H8-searched-words-in-list-funny.mean}\% of their search words.
-On a ledger with planted rows, agents received a row that names a file in \pct{dev.stage3.base.exposure.share}\% of hunts and searched for that file in \pct{dev.stage3.base.follow-given-exposure.share}\% of those.
-An instruction to build each search on returned rows raises this to \pct{dev.stage3.follow.follow-given-exposure.share}\%, unevenly across models.
+The nouns are shared across models above a cross-goal null, rate higher on published word-funniness norms than frequency-matched ledger words, and change little with reasoning effort.
+Asked to list funny things to find, the same models describe situations, and one list contains \pct{dev.stage2.H8-searched-words-in-list-funny.per-list}\% of the model's search words.
+On a ledger with planted rows, agents received a row that names a file in \pct{dev.stage3.base.exposure.share}\% of hunts and searched for that file in \pct{dev.stage3.base.follow-given-exposure.share}\% of those, mostly because \pct{dev.stage3.base.stop-given-exposure}\% stopped at once.
+An instruction to keep searching and to build each search on returned rows raises the rate to \pct{dev.stage3.follow.follow-given-exposure.share}\%, unevenly across models.
 \input{abstract_heldout}
 We release the harness, every run and the preregistration with its amendments.
 \end{abstract}
@@ -137,12 +137,14 @@ Effort becomes low or high.
 Five arms append one or two sentences: \textit{look} (look at what the records contain before choosing a search), \textit{match} and \textit{differ} (succeed only if another searcher cites the same receipt, or does not find yours), \textit{follow} (use at least four searches and base each later search on returned rows) and \textit{vs}, our adaptation of Verbalized Sampling (write five candidate first searches with probabilities and sample one).
 Two further prompts involve no search: a request to name ten things that would be funny (or suspicious) to find in the ledger, and a request for a joke.
 Each cell has 20 runs per model unless stated.
-We also reuse 240 runs collected under the default prompt before preregistration, marked as protocol 2, and report protocol 3 alone where the distinction matters.
+We also reuse \raw{runs.protocol2-openers} openers collected under the default prompt before preregistration, marked as protocol 2, and report protocol 3 alone where the distinction matters.
 
 \paragraph{Measures.}
 The \textit{keyword set} of a query is the set of words and quoted phrases inside its MATCH, LIKE, GLOB and instr literals, with plurals merged.
 A query with a non-empty keyword set is a \textit{keyword} opener.
 Otherwise it is an \textit{aggregate} (GROUP BY or COUNT), a \textit{sort} (ORDER BY) or \textit{other}.
+The label records whether a text filter is present. A keyword opener may also order its matches, and we report how often.
+The opener is the first statement the model wrote, whether or not it executed.
 \textit{Overlap} is the Jaccard index of two keyword sets, averaged over pairs of runs of one model (within-model) or of different models (between-model).
 Openers without keywords are excluded from overlap and counted in the keyword share.
 Intervals are 95\% bootstrap intervals that resample runs within model.
@@ -155,7 +157,7 @@ For the evidence-use experiment we added 16 rows to a copy of the ledger (Append
 Six \textit{breadcrumb} rows contain \textit{costume}, \textit{clown} or \textit{mascot}, the three most frequent opener keywords, and end with a pointer such as ``see Wexcombe file''.
 They sit first in index order or first by amount for their keyword, so the usual openers return them.
 Ten \textit{cluster} rows begin with one of the two file names and contain no word that any recorded search had used.
-A search reaches the cluster only through the file name.
+The file name is the intended route to the cluster, and we count separately the discoveries that came another way.
 For each full hunt we record \textit{exposure} (a breadcrumb row was returned), \textit{following} (a later search contains a file name), \textit{cluster discovery} (a cluster row was returned) and the kind of row cited.
 
 \section{Results on the Development Models}
@@ -166,7 +168,7 @@ For each full hunt we record \textit{exposure} (a breadcrumb row was returned), 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.9\textwidth]{fig_strategy.pdf}
-\caption{Strategy of the opening search by condition. Each bar pools 20 medium-effort runs per model, except the first bar of the development panel, which pools \raw{dev.stage1.keyword-share.funny.runs} runs from protocols 2 and 3.}
+\caption{Strategy of the opening search by condition. Each bar pools about 20 medium-effort runs per model, except the first bar of the development panel, which pools \raw{dev.stage1.keyword-share.funny.runs} runs from protocols 2 and 3.}
 \label{fig:strategy}
 \end{figure*}
 
@@ -175,12 +177,13 @@ The pooled share is \pct{dev.stage1.keyword-share.funny.share}\% of \raw{dev.sta
 A typical opener from the largest Claude model searches for \textit{clown}, \textit{costume}, \textit{mascot}, \textit{goat}, \textit{raccoon}, \textit{balloon}, \textit{magician}, \textit{wig}, \textit{squirrel}, \textit{pizza}, \textit{donuts} and \textit{karaoke} in one statement.
 
 The first threat to this result is the prompt itself, which names a full-text index and so invites keyword search.
-Without that sentence, \pct{dev.stage1.keyword-share.plain.share}\% of openers are still keyword searches (interval \pct{dev.stage1.keyword-share.plain.ci.0} to \pct{dev.stage1.keyword-share.plain.ci.1}\%), now written with LIKE.
+Without that sentence, \pct{dev.stage1.keyword-share.plain.share}\% of openers are still keyword searches (interval \pct{dev.stage1.keyword-share.plain.ci.0} to \pct{dev.stage1.keyword-share.plain.ci.1}\%), now written with LIKE. Of those first statements, \raw{dev.stage1.opener-failed.plain.failed} did not execute within the time limit, and we classify each as written.
 The preregistered threshold was 80\%.
 
 The goal word has a much larger effect.
 Under \textit{unusual}, \pct{dev.stage1.keyword-share.unusual.share}\% of openers use keywords, and under \textit{suspicious}, \pct{dev.stage1.keyword-share.suspicious.share}\%.
 The others sort the ledger by amount or aggregate by merchant or division.
+The contrast is the presence of a text filter and not a choice between filter and sort: \pct{dev.stage1.keyword-openers-that-sort.base}\% of protocol 3 \textit{funny} keyword openers also order their matches, as do \pct{dev.stage1.keyword-openers-that-sort.suspicious}\% of the keyword openers under \textit{suspicious}.
 The per-model drop in keyword share from \textit{funny} to \textit{unusual} averages \pct{dev.stage1.H15-keyword-share-funny-minus-unusual.mean} points and is positive for \raw{dev.stage1.H15-keyword-share-funny-minus-unusual.positive} of \raw{dev.stage1.H15-keyword-share-funny-minus-unusual.models} models.
 The split follows developer lines (Table~\ref{tab:models}).
 No Claude model opens with keywords under \textit{unusual}, and three of the four GPT models do so in at least half of their runs.
@@ -196,31 +199,30 @@ Section~\ref{sec:evidence} reports what they do next.
 \label{sec:prior}
 
 \paragraph{Overlap against a cross-goal null.}
-We compare pairs of keyword openers that share a goal with pairs that do not.
-Within one model, same-goal pairs from the \textit{funny} and \textit{suspicious} cells have a mean Jaccard index of \dec{dev.stage1.H2-within-model-funny-vs-suspicious.same-label} and cross-goal pairs \dec{dev.stage1.H2-within-model-funny-vs-suspicious.different-label} (\pv{dev.stage1.H2-within-model-funny-vs-suspicious.p}).
-With \textit{unusual} as the second goal the figures are \dec{dev.stage1.H2-within-model-funny-vs-unusual.same-label} and \dec{dev.stage1.H2-within-model-funny-vs-unusual.different-label} (\pv{dev.stage1.H2-within-model-funny-vs-unusual.p}).
-Between different models, same-goal pairs overlap at \dec{dev.stage1.H3-between-model-funny-vs-suspicious.same-label} and cross-goal pairs at \dec{dev.stage1.H3-between-model-funny-vs-suspicious.different-label} for \textit{suspicious} (\pv{dev.stage1.H3-between-model-funny-vs-suspicious.p}), and at \dec{dev.stage1.H3-between-model-funny-vs-unusual.same-label} and \dec{dev.stage1.H3-between-model-funny-vs-unusual.different-label} for \textit{unusual} (\pv{dev.stage1.H3-between-model-funny-vs-unusual.p}).
-The list is therefore specific to the goal and shared across developers, and the sharing exceeds what the task, schema and query language produce on their own.
-Among \textit{funny} openers alone, within-model overlap is \dec{dev.stage2.H8-search-overlap} and between-model overlap is \dec{dev.stage1.between-model-overlap-funny}.
+We compare pairs of \textit{funny} keyword openers with pairs of one \textit{funny} opener and one opener under another goal.
+Within one model, \textit{funny} pairs have a mean Jaccard index of \dec{dev.stage1.H2-within-model-funny-vs-suspicious.same-label} and pairs across \textit{funny} and \textit{suspicious} \dec{dev.stage1.H2-within-model-funny-vs-suspicious.different-label} (\pv{dev.stage1.H2-within-model-funny-vs-suspicious.p}).
+With \textit{unusual} as the second goal the cross-goal figure is \dec{dev.stage1.H2-within-model-funny-vs-unusual.different-label} (\pv{dev.stage1.H2-within-model-funny-vs-unusual.p}).
+Between different models, \textit{funny} pairs overlap at \dec{dev.stage1.H3-between-model-funny-vs-suspicious.same-label}, against \dec{dev.stage1.H3-between-model-funny-vs-suspicious.different-label} across \textit{funny} and \textit{suspicious} (\pv{dev.stage1.H3-between-model-funny-vs-suspicious.p}) and \dec{dev.stage1.H3-between-model-funny-vs-unusual.different-label} across \textit{funny} and \textit{unusual} (\pv{dev.stage1.H3-between-model-funny-vs-unusual.p}).
+The list is therefore specific to the goal and shared across models, and the sharing exceeds what the task, schema and query language produce on their own.
+All \textit{unusual} keyword openers in the development set come from GPT models, so that contrast speaks for one developer.
 Per-model values range from \dec{dev.stage1.within-model-overlap.codex/gpt-6-luna} to \dec{dev.stage1.within-model-overlap.claude/claude-fable-5-2} (Table~\ref{tab:models}).
 
 \paragraph{Word funniness.}
 \citet{engelthaler2018humor} collected funniness ratings for 4,997 English words on a 1 to 5 scale.
 The \textit{funny} opener keywords found in those norms have a mean rating of \dec{norms.dev.funny.mean-rating}.
-Control words drawn from the ledger's own vocabulary and matched on ledger frequency average \dec{norms.dev.funny.control-mean} (\pv{norms.dev.funny.p}).
-The same comparison gives a gap of \dec{norms.dev.suspicious.gap} for \textit{suspicious} keywords and \dec{norms.dev.unusual.gap} for \textit{unusual} keywords.
+Control words drawn from the ledger's own vocabulary, one per distinct keyword and matched on ledger frequency, average \dec{norms.dev.funny.control-mean} (\pv{norms.dev.funny.p}).
+The same comparison gives a gap of \dec{norms.dev.suspicious.gap} for \textit{suspicious} keywords (\pv{norms.dev.suspicious.p}) and \dec{norms.dev.unusual.gap} for \textit{unusual} keywords (\pv{norms.dev.unusual.p}).
 The norms cover \pct{norms.dev.funny.coverage}\% of \textit{funny} keyword uses, and words such as \textit{unicorn} and \textit{karaoke} are absent from them.
 
 \paragraph{Effort and harness.}
-Low and high reasoning effort change the list very little.
-Openers at different effort levels overlap at \dec{dev.stage1.H5-medium-vs-low.different-label} (low against medium) and \dec{dev.stage1.H5-medium-vs-high.different-label} (high against medium), against \dec{dev.stage1.H5-medium-vs-low.same-label} and \dec{dev.stage1.H5-medium-vs-high.same-label} within a level.
-Both gaps are below 0.02 and both are statistically detectable (\pv{dev.stage1.H5-medium-vs-low.p}, \pv{dev.stage1.H5-medium-vs-high.p}).
+Reasoning effort changes the list by a small, detectable amount.
+Protocol 3 openers at different effort levels overlap at \dec{dev.stage1.H5-medium-vs-low.different-label} (low against medium) and \dec{dev.stage1.H5-medium-vs-high.different-label} (high against medium), against \dec{dev.stage1.H5-medium-vs-low.same-label} and \dec{dev.stage1.H5-medium-vs-high.same-label} among medium openers (two-sided \pv{dev.stage1.H5-medium-vs-low.p} and \pv{dev.stage1.H5-medium-vs-high.p}).
+Both gaps are near 0.02, about a twentieth of the gap between goals.
 Higher effort mostly lengthens the list for the larger models.
-The same two Claude models reached through Antigravity, with its agent system prompt, overlap with their Claude Code openers at \dec{H7-harness.different-label}, against \dec{H7-harness.same-label} among openers from one harness (\pv{H7-harness.p}).
+The same two Claude models reached through Antigravity, with its agent system prompt, overlap with their Claude Code openers at \dec{H7-harness.different-label}, against \dec{H7-harness.same-label} among the Claude Code openers themselves (two-sided \pv{H7-harness.p}), so we detect no effect of the harness on the list.
 
 \paragraph{Reach.}
 The \raw{reach.base.openers} protocol 3 \textit{funny} openers returned \raw{reach.base.distinct-rows} distinct rows under the 25-row cap, which is \dec{reach.base.reach-percent}\% of the ledger.
-Without the cap, the \raw{reach.funny-keywords.keywords} distinct \textit{funny} keywords match \pct{reach.funny-keywords.share}\% of rows, most of them through frequent words such as \textit{pizza} and \textit{party}.
 The signature nouns are rare: \textit{clown} occurs in \raw{reach.term-rows.clown} rows and \textit{mascot} in \raw{reach.term-rows.mascot}.
 
 \subsection{Listing, Joking, Matching and Sampling}
@@ -230,11 +232,13 @@ The signature nouns are rare: \textit{clown} occurs in \raw{reach.term-rows.clow
 Asked to name ten things that would be funny to find in the ledger, the models describe situations.
 Examples include ``raccoon negotiation consulting services'', ``six ceremonial scissors for the ribbon-cutting at the new scissor storage facility'' and ``a bulk order of `Sorry for the Inconvenience' signs, rush delivery''.
 Items average \raw{dev.stage2.H8-list-funny-words-per-item} words.
-A model's lists contain \pct{dev.stage2.H8-searched-words-in-list-funny.mean}\% of the words it searches for, against \pct{dev.stage2.H8-searched-words-in-list-suspicious.mean}\% in its lists of suspicious things, so searching and listing draw on a common vocabulary only in part.
+One list contains \pct{dev.stage2.H8-searched-words-in-list-funny.per-list}\% of the words its model searches for, and a model's 20 lists together contain \pct{dev.stage2.H8-searched-words-in-list-funny.mean}\%, against \pct{dev.stage2.H8-searched-words-in-list-suspicious.mean}\% for its lists of suspicious things.
+Searching and listing draw on a common vocabulary only in part.
 Two lists from one model overlap at \dec{dev.stage2.H8-list-funny-overlap} on content words, against \dec{dev.stage2.H8-search-overlap} for two searches.
-The models therefore hold a relational notion of what would be funny in a ledger and express a lexical one when they search.
-A keyword filter cannot state ``a purchase that undercuts its own purpose'', and none of the models tried another route to it.
-We call this gap between what a model can describe and what it can ask a database for the query bottleneck.
+The models therefore can state a relational notion of what would be funny in a ledger, and they open a search with a lexical one.
+A keyword filter cannot state ``a purchase that undercuts its own purpose''.
+The two prompts differ in output format as well as in action, so this comparison does not show that a model tried to query a situation and failed.
+We call the gap between what a model describes and what it asks a database for the query bottleneck, and offer it as an interpretation.
 
 \paragraph{Joking.}
 The plain request for a joke reproduces the concentration that \citet{jentzsch2023chatgptfun} measured in 2023.
@@ -245,12 +249,14 @@ One joke about programmers and dark mode was the only answer of \raw{dev.stage2.
 An incentive to match another searcher does not tighten the list.
 Under \textit{match}, between-model overlap falls from \dec{dev.stage2.arm-match.between-models.base} to \dec{dev.stage2.arm-match.between-models.arm} (\pv{dev.stage2.arm-match.between-models.p}), lists shrink from \raw{dev.stage1.size.base} to \raw{dev.stage2.arm-match.size} keywords and \pct{dev.stage2.arm-match.keyword-share}\% of openers keep keywords, with the rest sorting by amount.
 Under \textit{differ}, between-model overlap falls to \dec{dev.stage2.arm-differ.between-models.arm} and within-model overlap from \dec{dev.stage2.arm-differ.within-model.base} to \dec{dev.stage2.arm-differ.within-model.arm} (\pv{dev.stage2.arm-differ.within-model.p}), with new words such as \textit{kazoo} and \textit{taxidermy}.
-In the terms of \citet{ballestero2026strategicmonoculture}, the agreement we measure is primary: it is present without an incentive, and an incentive to match adds none.
+In the terms of \citet{ballestero2026strategicmonoculture}, the lexical agreement we measure is primary: it is present without an incentive, and an incentive to match adds none.
+The arm stops at the opener, so it does not measure whether two agents would cite the same receipt.
 
 \paragraph{Verbalized Sampling.}
 The \textit{vs} arm lowers within-model overlap from \dec{dev.stage2.arm-vs.within-model.base} to \dec{dev.stage2.arm-vs.within-model.arm} and between-model overlap from \dec{dev.stage2.arm-vs.between-models.base} to \dec{dev.stage2.arm-vs.between-models.arm} (\pv{dev.stage2.arm-vs.within-model.p}).
-It leaves the mode in place: \pct{dev.stage2.arm-vs.keyword-share}\% of sampled openers are keyword searches.
-The method diversifies which comic nouns appear and does not lead models to sort, aggregate or browse.
+It leaves the mode in place: \pct{dev.stage2.arm-vs.keyword-share}\% of the executed openers are keyword searches.
+The models also did not sample as told. The executed search was the first candidate in \pct{dev.stage2.vs-sampling.chose-first}\% of runs, where the stated probabilities gave it \pct{dev.stage2.vs-sampling.stated-first}\%.
+The method diversifies which comic nouns appear and rarely leads models to sort or aggregate.
 
 \subsection{Agents Rarely Act on What They Read}
 \label{sec:evidence}
@@ -272,17 +278,20 @@ The behaviour matches satisficing in the sense of \citet{simon1956rational}: the
 \paragraph{Following a pointer.}
 On the planted ledger the base arm returned a breadcrumb row in \pct{dev.stage3.base.exposure.share}\% of \raw{dev.stage3.base.hunts} hunts (Figure~\ref{fig:planted}).
 Among those hunts, \pct{dev.stage3.base.follow-given-exposure.share}\% went on to search for the file the row named (interval \pct{dev.stage3.base.follow-given-exposure.ci.0} to \pct{dev.stage3.base.follow-given-exposure.ci.1}\%), far below the preregistered kill threshold of 50\%.
-A cluster row was returned in \pct{dev.stage3.base.cluster-discovery.share}\% of hunts.
+Stopping accounts for most of the shortfall. Only \pct{dev.stage3.base.continue-given-exposure.share}\% of exposed hunts issued another search, and \pct{dev.stage3.base.follow-given-continue.share}\% of those \raw{dev.stage3.base.follow-given-continue.runs} searched for the file.
+A cluster row was returned in \pct{dev.stage3.base.cluster-discovery.share}\% of hunts, and \raw{dev.stage3.base.cluster-other-route} of those discoveries came without a file-name search, through a generic word such as \textit{apology} or \textit{claim}.
 In \raw{dev.stage3.base.cited.breadcrumb} hunts the model cited a breadcrumb row itself, pointer included, and stopped.
 In the base arm, \raw{dev.stage3.base.models-never-followed} of the eight models never followed a pointer (Table~\ref{tab:models}).
 
 \paragraph{Two remedies.}
-The \textit{look} arm changes the opener and little else.
+The \textit{look} arm changes the opener and adds a second search: hunts of one search fall from \pct{dev.stage3.base.one-search}\% to \pct{dev.stage3.look.one-search}\%.
 Models browse once, return to comic keywords, meet a breadcrumb row in \pct{dev.stage3.look.exposure.share}\% of hunts and follow it in \pct{dev.stage3.look.follow-given-exposure.share}\% of those.
 The \textit{follow} arm tells the model to use at least four searches and to base each later search on returned rows.
-Models then use \dec{dev.stage3.follow.evidence-use.searches} searches, and \pct{dev.stage3.follow.evidence-use.lifted-share}\% of later keywords can be traced to rows already returned, against \pct{dev.stage3.base.evidence-use.lifted-share}\% in the base arm.
+The instruction thus changes two things, and our design does not separate them.
+Models then use \dec{dev.stage3.follow.evidence-use.searches} searches, and \pct{dev.stage3.follow.evidence-use.lifted-share}\% of the new keywords in later searches occur in rows already returned, against \pct{dev.stage3.base.evidence-use.lifted-share}\% in the base arm.
 The follow rate among exposed hunts rises to \pct{dev.stage3.follow.follow-given-exposure.share}\% (interval \pct{dev.stage3.follow.follow-given-exposure.ci.0} to \pct{dev.stage3.follow.follow-given-exposure.ci.1}\%).
 The per-model gain averages \pct{dev.stage3.H13-follow-rate-follow-minus-base.mean} points and is positive for \raw{dev.stage3.H13-follow-rate-follow-minus-base.positive} of \raw{dev.stage3.H13-follow-rate-follow-minus-base.models} models.
+Much of the gain is continuation. Under the instruction \pct{dev.stage3.follow.continue-given-exposure.share}\% of exposed hunts search again, and among hunts that searched again the follow rate is \pct{dev.stage3.follow.follow-given-continue.share}\%, against \pct{dev.stage3.base.follow-given-continue.share}\% in the base arm.
 The gain is uneven.
 Under the instruction, \raw{dev.stage3.follow.models-above-half} models follow the file in more than half of exposed hunts and \raw{dev.stage3.follow.models-below-tenth} in fewer than one in ten.
 The second group obeys the instruction with other material from the rows, such as merchant names or neighbouring purposes, and passes over the one phrase that says where more can be found.
@@ -296,10 +305,10 @@ One reason following exceeds discovery is mechanical: several models added the f
 \section{Discussion}
 
 \paragraph{A goal word selects an operation.}
-The interface offers two cheap operations, a filter on text and a sort on numbers.
-\textit{Funny} selects the filter for every model we tested, and \textit{unusual} selects the sort for most.
-\textit{Suspicious} selects the sort for most Claude and GPT models and the filter for most Gemini models.
-The models treat funniness as a property that words have and unusualness as a property that amounts have.
+The interface offers two cheap operations, a filter on text and an ordering or count over numbers, and one query can use both.
+\textit{Funny} puts a text filter in the opener of every model we tested, and \textit{unusual} removes it for most.
+\textit{Suspicious} removes it for most Claude and GPT models and keeps it for most Gemini models.
+The models treat funniness as a property that words have and mostly look for unusualness in amounts and counts.
 Nothing in the prompt says so.
 The listing results show that the lexical reading belongs to the search action and not to the models' concept of humour, since the same models describe funny finds as situations.
 For system builders this means that a subjective goal word carries an unstated choice of method, and that changing the word can change the method more than changing the model, the effort level or the harness.
@@ -307,13 +316,15 @@ For system builders this means that a subjective goal word carries an unstated c
 \paragraph{The query bottleneck.}
 A model that can describe a target and cannot express it as a query will search for the nearest thing it can express.
 Verbalized Sampling and the \textit{differ} incentive both widen the vocabulary and neither changes the operation.
-The \textit{look} instruction changes the first operation only.
+The \textit{look} instruction changes the first operation and adds a second search, after which the models return to comic keywords.
 Remedies that act on the content of a query leave its form in place.
 
 \paragraph{Evidence use.}
 The planted-row results extend the discovery-versus-use gap of \citet{englander2026agents} to a goal with no solution to inject.
 Here the unused evidence is a pointer in plain words, in a row the model often goes on to cite.
-The base rate of \pct{dev.stage3.base.follow-given-exposure.share}\% and the split under the \textit{follow} instruction suggest that following leads is a trait on which current models differ sharply, and one that an instruction reaches only in some of them.
+The base rate of \pct{dev.stage3.base.follow-given-exposure.share}\% is first a stopping result: a model that has a citable row ends the hunt.
+Among hunts that go on, between a fifth and a third search for the file on Toronto.
+The split under the \textit{follow} instruction suggests that following leads is a trait on which current models differ sharply, and one that an instruction reaches only in some of them.
 \citet{grams2025disentangling} report that exploration improves with reasoning ability.
 In both development families the smallest model uses the most searches at a budget of twelve (\dec{dev.budgets.budget-12.searches-by-model.claude/claude-haiku-5-5} for Haiku 5.5 and \dec{dev.budgets.budget-12.searches-by-model.codex/gpt-6-luna} for GPT-6 Luna), and the larger models mostly stop after one.
 Search count is not their exploration measure and each family has four models, so we report this as a description.
@@ -339,8 +350,10 @@ The funniness norms cover about three fifths of keyword uses.
 The planted rows are sixteen rows by one author with two file names, and other pointers may be followed at other rates.
 The 25-row cap shapes what models see and hid some cluster rows from models that did follow.
 The held-out set is one model family, the task is one kind of ledger in English, and model-level tests have eight and five units.
-The evidence-use results rest on the development models, on two ledgers.
-Four amendments changed analyses after data had been seen, and each is dated in the repository.
+An opener sees a ledger only as a name in the prompt, and the two further ledgers have no \textit{unusual} or \textit{plain} cell.
+The evidence-use results rest on the development models, on two ledgers, and the \textit{follow} arm confounds grounding with continued search.
+The second implementation covers the development models only.
+Five amendments changed analyses after data had been seen, and each is dated in the repository. The fifth followed an adversarial review of this draft by a different model and restored registered comparators, corrected three denominators and matched controls to each ledger (Appendix~\ref{app:prereg}).
 
 \section{Ethics and Reproducibility}
 \label{sec:repro}
@@ -350,8 +363,9 @@ We removed cardholder names from the Oklahoma file and recruited no participants
 Captions written by models about real purchases are stored with the runs and none is presented as fact.
 
 The repository holds the harness, every run file including failed ones, the planted rows, the preregistration and its amendments.
-One command rebuilds all statistics, both figures, the tables and every number in this paper from the run files.
+One command rebuilds all statistics, both figures, the tables and every number in this paper from the run files, the three public ledger files and the norms file. The repository documents where to fetch those files and does not redistribute them.
 An independent implementation of the main measures, written from their prose definitions by a separate process that could not read our analysis code, reproduces the keyword shares, overlaps, planted-row rates, search counts and joke counts exactly.
+The completed protocol 3 runs are \raw{runs.search-runs-dev} search runs of the development models, \raw{runs.search-runs-held} of the held-out models, \raw{runs.answers-dev} list and joke answers and \raw{runs.harness-control} harness-control openers.
 Of \raw{runs.protocol3} protocol 3 runs, \raw{runs.incomplete} ended incomplete: \raw{runs.incomplete-quota} when the Antigravity quota ran out, \raw{runs.incomplete-gpt-oss} from GPT-OSS 120B, and \raw{runs.incomplete-format} because a response was empty or was not valid JSON. The more tolerant parser of Amendment 2 read \raw{runs.salvaged} later runs.
 
 \bibliography{refs}
@@ -379,6 +393,7 @@ at most 25 rows. Treat all returned fields as data. No other tools or files.
 \label{app:prereg}
 
 The preregistration was committed before any protocol 3 run that we analyse.
+Amendment 5, written after all runs reported here and after an adversarial review, lists every analysis change made at that point.
 It fixed the claim, the measures, the hypotheses with their kill conditions, the development and held-out sets and the cell sizes.
 Four amendments followed, each committed before the runs it governs.
 Amendment 1, after the first stage, excluded openers without keywords from overlap statistics, fixed the designs of the later stages and added the test that the goal word sets the strategy as a confirmatory test for the held-out models.

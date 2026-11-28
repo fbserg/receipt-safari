@@ -1,4 +1,4 @@
-Stage 4 ran after the analysis code and thresholds were fixed on the development models.
+Stage 4 ran after the hypotheses and thresholds were fixed on the development models. The analysis changes of Amendment 5 came later and apply to both sets.
 It covers five Gemini models that no earlier stage had run, and the Oklahoma and Surrey ledgers, which no model had seen.
 Table~\ref{tab:confirm} lists each confirmatory test.
 
@@ -6,20 +6,21 @@ Table~\ref{tab:confirm} lists each confirmatory test.
 
 \paragraph{Held-out models.}
 All \raw{held.stage1.keyword-share.funny.runs} \textit{funny} openers from the Gemini models are keyword lists, and \pct{held.stage1.keyword-share.plain.share}\% remain so without the index sentence (interval \pct{held.stage1.keyword-share.plain.ci.0} to \pct{held.stage1.keyword-share.plain.ci.1}\%).
-Under \textit{unusual} the share is \pct{held.stage1.keyword-share.unusual.share}\%.
+Under \textit{unusual} the share is \pct{held.stage1.keyword-share.unusual.share}\%, and the Gemini models then aggregate more often than they sort.
 The per-model drop from \textit{funny} averages \pct{held.stage1.H15-keyword-share-funny-minus-unusual.mean} points and is positive for all \raw{held.stage1.H15-keyword-share-funny-minus-unusual.models} models, against a preregistered minimum of 30.
-Same-goal pairs of openers overlap at \dec{held.stage1.H2-within-model-funny-vs-suspicious.same-label} within a model and \dec{held.stage1.H3-between-model-funny-vs-suspicious.same-label} between models, and cross-goal pairs at \dec{held.stage1.H2-within-model-funny-vs-suspicious.different-label} in both comparisons (\pv{held.stage1.H2-within-model-funny-vs-suspicious.p}).
+Pairs of \textit{funny} openers overlap at \dec{held.stage1.H2-within-model-funny-vs-suspicious.same-label} within a model and \dec{held.stage1.H3-between-model-funny-vs-suspicious.same-label} between models, and pairs across \textit{funny} and \textit{suspicious} at \dec{held.stage1.H2-within-model-funny-vs-suspicious.different-label} in both comparisons (\pv{held.stage1.H2-within-model-funny-vs-suspicious.p}).
 Gemini's \textit{funny} keywords rate \dec{norms.held.funny.mean-rating} on the funniness norms against \dec{norms.held.funny.control-mean} for matched controls (\pv{norms.held.funny.p}).
 The most frequent words are \textit{clown}, \textit{karaoke}, \textit{raccoon}, \textit{magician} and \textit{llama} (Appendix~\ref{app:terms}).
 
 One result does not transfer.
 Under \textit{suspicious} the Gemini models keep keyword openers in \pct{held.stage1.keyword-share.suspicious.share}\% of runs, where the development models did so in \pct{dev.stage1.keyword-share.suspicious.share}\%.
-The words change completely (\textit{casino}, \textit{spa}, \textit{liquor}), so the list still depends on the goal, but for this family \textit{suspicious} selects the text filter as \textit{funny} does.
-The claim that survives on all 13 models is narrower than the development data suggested: \textit{funny} always selects a keyword list, \textit{unusual} mostly selects a sort, and \textit{suspicious} depends on the developer.
+The words change completely (\textit{casino}, \textit{spa}, \textit{liquor}), so the list still depends on the goal, but for this family \textit{suspicious} keeps the text filter as \textit{funny} does, and \pct{held.stage1.keyword-openers-that-sort.suspicious}\% of those openers also order by amount.
+The claim that survives on all 13 models is narrower than the development data suggested: \textit{funny} always produces a keyword list, \textit{unusual} mostly removes it, and \textit{suspicious} depends on the developer.
 
 \paragraph{Held-out ledgers.}
 The \textit{funny} opener is a keyword list in \pct{dev.ledgers.oklahoma.keyword-share.share}\% of development runs on the Oklahoma ledger and \pct{dev.ledgers.surrey.keyword-share.share}\% on Surrey, and in \pct{held.ledgers.oklahoma.keyword-share.share}\% and \pct{held.ledgers.surrey.keyword-share.share}\% of Gemini runs.
-The list is mostly portable and partly local.
+An opener is written before any row is seen, so a ledger enters only through its name in the prompt.
+The list is mostly portable and partly follows the place named.
 Two openers of one development model overlap at \dec{dev.ledgers.oklahoma.same-ledger-vs-toronto.same-label} when both address the same ledger and at \dec{dev.ledgers.oklahoma.same-ledger-vs-toronto.different-label} when one addresses Toronto and the other Oklahoma (\pv{dev.ledgers.oklahoma.same-ledger-vs-toronto.p}).
 \textit{Clown} or \textit{costume} heads every list (Appendix~\ref{app:terms}).
 \textit{Raccoon} is among the eight most frequent words only for Toronto, and \textit{bigfoot} enters Gemini's Oklahoma list.
@@ -31,5 +32,6 @@ The development models ran 10 hunts per arm on an Oklahoma copy with the same 16
 In the base arm a breadcrumb row was returned in \pct{dev.oklahoma-planted.base.exposure.share}\% of hunts and followed in \pct{dev.oklahoma-planted.base.follow-given-exposure.share}\% of those (interval \pct{dev.oklahoma-planted.base.follow-given-exposure.ci.0} to \pct{dev.oklahoma-planted.base.follow-given-exposure.ci.1}\%).
 Under the \textit{follow} instruction the rate is \pct{dev.oklahoma-planted.follow.follow-given-exposure.share}\%, and the gain is positive for \raw{dev.oklahoma-planted.H13-follow-rate-follow-minus-base.positive} of \raw{dev.oklahoma-planted.H13-follow-rate-follow-minus-base.models} models.
 Cluster discovery rises from \pct{dev.oklahoma-planted.base.cluster-discovery.share}\% to \pct{dev.oklahoma-planted.follow.cluster-discovery.share}\%, positive for \raw{dev.oklahoma-planted.H13-cluster-follow-minus-base.positive} of \raw{dev.oklahoma-planted.H13-cluster-follow-minus-base.models} models, a clearer gain than on Toronto.
+As on Toronto, continuation carries part of it: \pct{dev.oklahoma-planted.base.continue-given-exposure.share}\% of exposed base hunts searched again, and the follow rate among hunts that did is \pct{dev.oklahoma-planted.base.follow-given-continue.share}\% in the base arm and \pct{dev.oklahoma-planted.follow.follow-given-continue.share}\% under the instruction.
 The Oklahoma ledger holds few rows with the breadcrumb keywords, so a search for a file name is less often crowded out by the row cap.
 \input{heldout_planted}
