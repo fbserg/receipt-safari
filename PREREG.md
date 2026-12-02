@@ -120,3 +120,9 @@ Every change below was made with the data in hand. None changes a hypothesis or 
 - Amendment 1 said Surrey's purpose field holds category labels and no free text. That was wrong: Surrey rows carry free-text descriptions. Surrey has openers only by that choice, and the reason given for it does not hold.
 - Stopping rule: the Gemini planted cells and part of two Gemini opener cells are below target because the Antigravity quota ended. The top-up is queued for the quota reset.
 - Stage 5: per-model lifted share is in `results.json`. The paper reports search counts by model as a description.
+
+## Supplement, 2 December 2026, 17:18 EST. CLI comparison
+
+The original two-CLI control measured word overlap under *funny*. The supplement asks whether the same named model changes its first search strategy when the goal changes under each CLI. Use Sonnet 5.5 and Opus 5.5, the two model IDs available through both Claude Code and Antigravity. Collect ten fresh opener attempts for each combination of model, CLI and goal (*funny*, *unusual*, *suspicious*). Interleave the conditions in shuffled blocks. Use the Toronto snapshot, medium effort and the protocol 3 prompt. The outcome is the share of first SQL statements with a keyword filter. Report counts for every cell, including missing first statements. Describe the funny-minus-unusual and funny-minus-suspicious contrasts within each model and CLI. Ten attempts per cell describe large changes. The design sets no equivalence threshold. These runs stay outside the original confirmatory tests.
+
+The original Gemini planted hunts resume against the same database hashes, model IDs, arms and targets. Antigravity 1.5.22 currently accepts Neon, Carbon and Hydrogen and rejects the registered Argon and Flash IDs. Keep the existing Argon and Flash observations and report coverage by model and arm. Resume their missing hunts if those IDs return to Antigravity. Use subscription CLIs throughout.
