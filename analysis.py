@@ -133,9 +133,11 @@ def share(runs: list[dict], test) -> dict:
                 by_model={m: float(np.mean(v)) for m, v in sorted(by_model.items())}, runs=len(runs))
 
 
-def paired(high: dict, low: dict) -> dict:
+def paired(high: dict, low: dict) -> dict | None:
     """Per-model difference between two shares, with an interval from resampling models and an exact sign test."""
     models = sorted(set(high["by_model"]) & set(low["by_model"]))
+    if not models:
+        return None
     diffs = np.array([high["by_model"][m] - low["by_model"][m] for m in models])
     boots = [RNG.choice(diffs, len(diffs)).mean() for _ in range(5000)]
     positive, nonzero = int((diffs > 0).sum()), int((diffs != 0).sum())
@@ -319,7 +321,8 @@ def stage3(cells: dict, prefix: str) -> dict:
         exposed = [o for o in outcomes if o["could_follow"]]
         follow_by_model = share(exposed, lambda o: o["followed"])["by_model"] if exposed else {}
         went_on = [o for o in exposed if o["continued"]]
-        out[arm] = dict(hunts=len(runs), exposure=share(outcomes, lambda o: o["exposed"]),
+        out[arm] = dict(hunts=len(runs), hunts_by_model=dict(Counter(r["model"] for r in runs)),
+                        exposure=share(outcomes, lambda o: o["exposed"]),
                         continue_given_exposure=share(exposed, lambda o: o["continued"]) if exposed else None,
                         follow_given_continue=share(went_on, lambda o: o["followed"]) if went_on else None,
                         cluster_by_name=sum(o["cluster_by_name"] for o in outcomes),
@@ -336,6 +339,7 @@ def stage3(cells: dict, prefix: str) -> dict:
         out["follow_given_continue_follow_minus_base"] = paired(out["follow"]["follow_given_continue"], out["base"]["follow_given_continue"])
     if "base" in out and "follow" in out and out["base"]["follow_given_exposure"] and out["follow"]["follow_given_exposure"]:
         out["H13_follow_rate_follow_minus_base"] = paired(out["follow"]["follow_given_exposure"], out["base"]["follow_given_exposure"])
+    if "base" in out and "follow" in out:
         out["H13_cluster_follow_minus_base"] = paired(out["follow"]["cluster_discovery"], out["base"]["cluster_discovery"])
     return out
 

@@ -11,13 +11,14 @@ ledgers:
 
 # Statistics from the run files. corpus.py needs the Toronto ledger and the word norms.
 analysis:
-    uv run -q analysis.py
-    uv run -q corpus.py > /dev/null
+    PYTHONHASHSEED=0 uv run -q analysis.py
+    PYTHONHASHSEED=0 uv run -q corpus.py > /dev/null
 
 # The second implementation of the main measures, standard library only
 verify:
     python3 -I verify.py
 
 paper: analysis
+    python3 cli_control.py table > paper/tab_cli.tex
     uv run -q paper/build.py
     cd paper && tectonic main.tex

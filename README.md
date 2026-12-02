@@ -50,14 +50,18 @@ python3 concepts.py
 
 ## The preregistered study
 
-`PREREG.md` fixes the claim, the hypotheses and their kill conditions, and records five dated amendments. Protocol 3 adds conditions to the same prompt: the goal word (funny, unusual, suspicious), the schema sentence, five instruction arms, the search budget, reasoning effort, two further ledgers and a ledger with planted rows. Gemini models run through the Antigravity CLI with a private home directory.
+`PREREG.md` fixes the claim, the hypotheses and their kill conditions, and records five dated amendments. A December supplement compares the same two Claude model IDs across Claude Code and Antigravity. Protocol 3 adds conditions to the same prompt: the goal word (funny, unusual, suspicious), the schema sentence, five instruction arms, the search budget, reasoning effort, two further ledgers and a ledger with planted rows. Gemini models run through the Antigravity CLI with a private home directory.
 
 ```sh
 just ledgers        # Toronto download, Oklahoma and Surrey builds, planted copies
 ./stages.sh 1       # stages 1 to 4, each tops up to its target
+python3 resume_planted.py neon carbon hydrogen   # resume planted hunts for available Gemini IDs
+python3 cli_control.py collect   # ten shuffled blocks for the matched CLI supplement
 just paper          # statistics, tables, figures and paper/main.pdf
 just verify         # second implementation of the main measures, standard library only
 ```
+
+`experiments/cli-control/` holds the supplemental attempts by block and goal. Claude Code 2.1.334 and Antigravity 1.5.22 ran the supplement. Its runs are excluded from the original analyses.
 
 `experiments/p3/` holds every protocol 3 run, failed ones included. `analysis.py` and `corpus.py` write `results.json`, `norms.json` and `reach.json` there, and `paper/build.py` turns those into every number, table and figure in `paper/main.tex`. `just paper` needs `uv`, `tectonic` and the files below.
 

@@ -106,10 +106,10 @@ def confirm_table(data: dict, norms: dict) -> str:
     s1 = lambda g, *path: _dig(g.get("stage1", {}), path)
     def follow(group, key, arm):
         cell = _dig(group.get(key, {}), (arm, "follow_given_exposure", "share"))
-        return "not run" if cell is None else f"{100 * cell:.0f}\\%"
+        return "---" if cell is None else f"{100 * cell:.0f}\\%"
     def gain(group, key, test="H13_follow_rate_follow_minus_base"):
         cell = group.get(key, {}).get(test)
-        return "not run" if cell is None else f"+{100 * cell['mean']:.0f} ({cell['positive']} of {cell['models']})"
+        return "---" if cell is None else f"{100 * cell['mean']:+.0f} ({cell['positive']} of {cell['models']})"
     two = lambda g, name: f"{s1(g, name, 'same_label'):.2f} / {s1(g, name, 'different_label'):.2f}"
     rows = [
         ("H1", "Keyword openers without the index sentence", "at least 80\\%",
@@ -131,7 +131,7 @@ def confirm_table(data: dict, norms: dict) -> str:
     body = "\n".join(" & ".join(r) + " \\\\" for r in rows)
     return ("\\begin{table*}[t]\n\\centering\\small\n\\begin{tabular}{lllll}\n\\toprule\n & Test & Rule & Development & Held-out models \\\\\n\\midrule\n"
             + body + "\n\\bottomrule\n\\end{tabular}\n\\caption{Confirmatory tests. The development column for the Oklahoma rows is itself a held-out ledger. "
-            "Gains are per-model means in points, with the number of models whose rate rose. H13 required both gains, so it holds on Oklahoma and only in part on Toronto.}\n\\label{tab:confirm}\n\\end{table*}\n")
+            "Gains are mean percentage-point differences among models with observations in both arms. Parentheses give the number whose rate rose. H13 required gains on both outcomes. A dash marks an unavailable estimate. Held-out planted results have partial coverage (Table~\\ref{tab:coverage}).}\n\\label{tab:confirm}\n\\end{table*}\n")
 
 
 def _dig(value, path):
@@ -140,6 +140,19 @@ def _dig(value, path):
             return None
         value = value[key]
     return value
+
+
+def coverage_table(held: dict) -> str:
+    lines = [r"\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lrrrrrr}\toprule",
+             r" & \multicolumn{3}{c}{Toronto} & \multicolumn{3}{c}{Oklahoma} \\",
+             r"Model & Base & Look & Follow & Base & Look & Follow \\", r"\midrule"]
+    for model in sorted(held["stage1"]["keyword_share"]["funny"]["by_model"]):
+        counts = [held[key].get(arm, {}).get("hunts_by_model", {}).get(model, 0)
+                  for key in ("stage3", "oklahoma_planted") for arm in ("base", "look", "follow")]
+        lines.append(" & ".join([NAMES[model].removeprefix("Gemini "), *map(str, counts)]) + r" \\")
+    lines.extend([r"\bottomrule\end{tabular}",
+                  r"\caption{Completed Gemini planted hunts. The target for each model and arm was 20 in Toronto and 10 in Oklahoma.}\label{tab:coverage}\end{table}"])
+    return "\n".join(lines) + "\n"
 
 
 def planted_table() -> str:
@@ -203,6 +216,9 @@ def planted_figure(data: dict) -> None:
         for a, (arm, colour, _) in enumerate(arms):
             for x, (step, _) in enumerate(steps):
                 cell = s3[arm][step]
+                if cell is None:
+                    ax.text(x + (a - 1) * 0.26, 0.03, "n/a", ha="center", fontsize=6)
+                    continue
                 low, high = cell["ci"]
                 ax.bar(x + (a - 1) * 0.26, cell["share"], width=0.24, color=colour, edgecolor=INK, linewidth=0.5)
                 ax.plot([x + (a - 1) * 0.26] * 2, [low, high], color=ACCENT, linewidth=1)
@@ -235,6 +251,7 @@ def main() -> None:
     (HERE / "tab_terms.tex").write_text(terms_table(data))
     (HERE / "tab_planted.tex").write_text(planted_table())
     (HERE / "tab_confirm.tex").write_text(confirm_table(data, data["norms"]))
+    (HERE / "tab_coverage.tex").write_text(coverage_table(data["held"]))
     strategy_figure(data)
     planted_figure(data)
     print("Wrote numbers.tex, tab_models.tex, fig_strategy.pdf, fig_planted.pdf")
