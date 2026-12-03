@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from concepts import strategy, terms, trajectory
+from resume_planted import MODELS as GEMINI_PLANTED_MODELS
 
 RNG = np.random.default_rng(20261127)
 SHUFFLES = 10_000
@@ -372,7 +373,6 @@ def main() -> None:
                              incomplete_format=len(unfinished) - len(quota) - len(oss),
                              completed=sum(len(v) for v in everything.values()) - len(unfinished),
                              search_runs_dev=sum(GROUPS["dev"](r) and "turns" in r and r.get("status") != "incomplete" for v in everything.values() for r in v),
-                             search_runs_held=sum(GROUPS["held"](r) and "turns" in r and r.get("status") != "incomplete" for v in everything.values() for r in v),
                              answers_dev=sum(GROUPS["dev"](r) and "turns" not in r for v in everything.values() for r in v),
                              harness_control=sum(r["model"].startswith("agy:claude") and r.get("status") != "incomplete" for v in everything.values() for r in v),
                              protocol2_openers=len(openers(protocol2)),
@@ -380,6 +380,14 @@ def main() -> None:
                              by_cell={k: len(v) for k, v in everything.items()}))
     for group, member in GROUPS.items():
         cells = {k: [r for r in v if member(r)] for k, v in everything.items()}
+        if group == "held":
+            planted_models = {f"agy:gemini-4-{name}" for name in GEMINI_PLANTED_MODELS}
+            for name, runs in cells.items():
+                if name.startswith(("planted-", "oklahoma-planted-")):
+                    cells[name] = [r for r in runs if r["model"] in planted_models]
+            results["runs"]["search_runs_held"] = sum(
+                "turns" in r and r.get("status") != "incomplete" for runs in cells.values() for r in runs
+            )
         funny3 = openers(cells["base"])
         funny = funny3 + (openers(protocol2) if group == "dev" else [])
         if not funny:

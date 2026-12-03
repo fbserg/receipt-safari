@@ -146,12 +146,12 @@ def coverage_table(held: dict) -> str:
     lines = [r"\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lrrrrrr}\toprule",
              r" & \multicolumn{3}{c}{Toronto} & \multicolumn{3}{c}{Oklahoma} \\",
              r"Model & Base & Look & Follow & Base & Look & Follow \\", r"\midrule"]
-    for model in sorted(held["stage1"]["keyword_share"]["funny"]["by_model"]):
+    for model in sorted(held["stage3"]["base"]["hunts_by_model"]):
         counts = [held[key].get(arm, {}).get("hunts_by_model", {}).get(model, 0)
                   for key in ("stage3", "oklahoma_planted") for arm in ("base", "look", "follow")]
         lines.append(" & ".join([NAMES[model].removeprefix("Gemini "), *map(str, counts)]) + r" \\")
     lines.extend([r"\bottomrule\end{tabular}",
-                  r"\caption{Completed Gemini planted hunts. Neon, Carbon and Hydrogen each have targets of 20 per Toronto arm and 10 per Oklahoma arm. Collection is closed for Argon and Flash.}\label{tab:coverage}\end{table}"])
+                  r"\caption{Gemini planted hunts included in the analysis. Each model has a target of 20 per Toronto arm and 10 per Oklahoma arm.}\label{tab:coverage}\end{table}"])
     return "\n".join(lines) + "\n"
 
 

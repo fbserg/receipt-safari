@@ -130,3 +130,7 @@ The original Gemini planted hunts resume against the same database hashes, model
 ### Amendment 6, 2 December 2026, 19:50 EST. Close Argon and Flash planted collection
 
 Antigravity rejected the registered Argon and Flash IDs when collection resumed. After inspecting the partial results, we closed their 160 unfilled planted hunts and retired the supplement's plan to retry them. The original design called for 450 Gemini planted hunts. Neon, Carbon and Hydrogen account for 270 of them, with 106 complete at this decision. We retain Argon's 20 completed Toronto base hunts in the pooled base results. Flash completed no planted hunts. All five models contribute their completed opener data. The paired arm comparisons use models observed in both arms.
+
+### Amendment 7, 2 December 2026, 19:52 EST. Use the three continuing models for all held-out planted estimates
+
+After inspecting the partial results, we revised Amendment 6 so the same three Gemini models contribute to the base, look and follow arms. Argon could only contribute Toronto base hunts. Its 20 completed hunts remain in the raw archive and are excluded from all reported planted results. Before exclusion, 17 of 76 eligible Toronto base hunts followed the file. The opener-only experiments retain all five Gemini models. The planted target remains 270 hunts across Neon, Carbon and Hydrogen.

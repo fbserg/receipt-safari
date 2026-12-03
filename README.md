@@ -50,7 +50,7 @@ python3 concepts.py
 
 ## The preregistered study
 
-`PREREG.md` fixes the claim, the hypotheses and their kill conditions, and records six dated amendments. A December supplement compares the same two Claude model IDs across Claude Code and Antigravity. Protocol 3 adds conditions to the same prompt: the goal word (funny, unusual, suspicious), the schema sentence, five instruction arms, the search budget, reasoning effort, two further ledgers and a ledger with planted rows. Gemini models run through the Antigravity CLI with a private home directory.
+`PREREG.md` fixes the claim, the hypotheses and their kill conditions, and records seven dated amendments. A December supplement compares the same two Claude model IDs across Claude Code and Antigravity. Protocol 3 adds conditions to the same prompt: the goal word (funny, unusual, suspicious), the schema sentence, five instruction arms, the search budget, reasoning effort, two further ledgers and a ledger with planted rows. Gemini models run through the Antigravity CLI with a private home directory.
 
 ```sh
 just ledgers        # Toronto download, Oklahoma and Surrey builds, planted copies
