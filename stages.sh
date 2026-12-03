@@ -46,8 +46,8 @@ case "$1" in
         cell "$ledger-suspicious" 20 0 "$dev $held" --ledger "$ledger" --goal suspicious
     done
     for arm in base look follow; do
-        cell "planted-$arm" 20 20 "$held" --arm "$arm" --db data/planted.sqlite
-        cell "oklahoma-planted-$arm" 10 10 "$dev $held" --arm "$arm" --ledger oklahoma --db data/oklahoma-planted.sqlite
+        cell "oklahoma-planted-$arm" 10 10 "$dev" --arm "$arm" --ledger oklahoma --db data/oklahoma-planted.sqlite
     done
+    python3 resume_planted.py neon carbon hydrogen
     ;;
 esac

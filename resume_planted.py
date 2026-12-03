@@ -8,7 +8,7 @@ from pathlib import Path
 
 from safari import fingerprint, hunt
 
-MODELS = ("neon", "carbon", "hydrogen", "argon", "flash")
+MODELS = ("neon", "carbon", "hydrogen")
 
 
 def missing(models):
@@ -24,7 +24,7 @@ def missing(models):
             if arm != "base":
                 condition["arm"] = arm
             for name in models:
-                model = "agy:gemini-3.8-flash" if name == "flash" else f"agy:gemini-4-{name}"
+                model = f"agy:gemini-4-{name}"
                 done = 0
                 for path in folder.glob(model.replace(":", "-") + "-*.json"):
                     run = json.loads(path.read_text())

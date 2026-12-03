@@ -151,7 +151,7 @@ def coverage_table(held: dict) -> str:
                   for key in ("stage3", "oklahoma_planted") for arm in ("base", "look", "follow")]
         lines.append(" & ".join([NAMES[model].removeprefix("Gemini "), *map(str, counts)]) + r" \\")
     lines.extend([r"\bottomrule\end{tabular}",
-                  r"\caption{Completed Gemini planted hunts. The target for each model and arm was 20 in Toronto and 10 in Oklahoma.}\label{tab:coverage}\end{table}"])
+                  r"\caption{Completed Gemini planted hunts. Neon, Carbon and Hydrogen each have targets of 20 per Toronto arm and 10 per Oklahoma arm. Collection is closed for Argon and Flash.}\label{tab:coverage}\end{table}"])
     return "\n".join(lines) + "\n"
 
 
